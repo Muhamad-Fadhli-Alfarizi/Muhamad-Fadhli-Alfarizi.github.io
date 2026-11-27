@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhamad Fadhli Alfarizi — Statistics &amp; Data Analysis Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -14,18 +14,21 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          },
           colors: {
-            meadow: '#ACAD2B',
-            skyice: '#BFE3FC',
-            cloud: '#F0F9FF',
-            moss: '#596115',
-            forest: {
-              950: '#10170C',
-              900: '#172012',
-              850: '#1F2B18',
-              800: '#28361F',
-              700: '#36482A'
+            mist: '#F2FEFE',
+            skyfresh: '#CAE8FF',
+            sunlime: '#E7EA51',
+            canopy: {
+              DEFAULT: '#385B0B',
+              950: '#060A04',
+              900: '#0D1409',
+              850: '#141F0E',
+              800: '#1C2C12',
+              700: '#2A4315'
             }
           }
         }
@@ -33,203 +36,333 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    .bg-grid-pattern {
-      background-image:
-        linear-gradient(to right, rgba(191, 227, 252, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(191, 227, 252, 0.06) 1px, transparent 1px);
-      background-size: 44px 44px;
+    body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+
+    /* Signature Organic Canopy Wave & Mesh Background (Zero Grid Boxes) */
+    .canopy-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(60% 50% at 12% 8%, rgba(202, 232, 255, 0.72) 0%, rgba(242, 254, 254, 0) 70%),
+        radial-gradient(50% 45% at 88% 18%, rgba(231, 234, 81, 0.24) 0%, rgba(242, 254, 254, 0) 68%),
+        radial-gradient(55% 45% at 72% 82%, rgba(202, 232, 255, 0.45) 0%, rgba(242, 254, 254, 0) 70%),
+        #F2FEFE;
     }
-    html:not(.dark) .bg-grid-pattern {
-      background-image:
-        linear-gradient(to right, rgba(40, 54, 31, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(40, 54, 31, 0.05) 1px, transparent 1px);
-      background-size: 44px 44px;
+    html.dark .canopy-mesh {
+      background:
+        radial-gradient(55% 45% at 14% 10%, rgba(56, 91, 11, 0.34) 0%, rgba(0, 0, 0, 0) 70%),
+        radial-gradient(45% 40% at 86% 18%, rgba(231, 234, 81, 0.11) 0%, rgba(0, 0, 0, 0) 65%),
+        radial-gradient(50% 45% at 68% 85%, rgba(202, 232, 255, 0.10) 0%, rgba(0, 0, 0, 0) 70%),
+        #050803;
     }
-    .portrait-glow {
-      background: radial-gradient(circle at 50% 45%, rgba(172, 173, 43, 0.24), rgba(191, 227, 252, 0.12) 45%, transparent 72%);
+
+    /* Fluid Cursor Aura Follower */
+    #cursor-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: -1;
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle, rgba(231, 234, 81, 0.28) 0%, rgba(202, 232, 255, 0.22) 38%, transparent 70%);
+      filter: blur(28px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      will-change: transform;
     }
-    .nav-link.active {
-      color: #ACAD2B;
+    html.dark #cursor-aura {
+      background: radial-gradient(circle, rgba(231, 234, 81, 0.16) 0%, rgba(56, 91, 11, 0.24) 40%, transparent 72%);
     }
-    html:not(.dark) .nav-link.active {
-      color: #596115;
+    #cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 60;
+      background: #385B0B;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0);
+      transition: width 0.22s ease, height 0.22s ease, background-color 0.22s ease, opacity 0.3s ease;
+      will-change: transform;
     }
-    .card-lift {
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    html.dark #cursor-dot { background: #E7EA51; }
+    #cursor-dot.hovering {
+      width: 28px;
+      height: 28px;
+      background: rgba(231, 234, 81, 0.35);
+      border: 1.5px solid #385B0B;
     }
-    .card-lift:hover {
-      transform: translateY(-3px);
+    html.dark #cursor-dot.hovering {
+      background: rgba(231, 234, 81, 0.2);
+      border: 1.5px solid #E7EA51;
+    }
+
+    /* Smooth Scroll-Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive Card Lift & Tilt */
+    .smooth-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+      will-change: transform;
+    }
+    .smooth-card:hover {
+      box-shadow: 0 18px 40px -18px rgba(56, 91, 11, 0.22);
+    }
+    html.dark .smooth-card:hover {
+      box-shadow: 0 18px 40px -18px rgba(231, 234, 81, 0.14);
+    }
+
+    /* Coverflow 3-Card Certificate Stage */
+    .cert-stage {
+      perspective: 1200px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .cert-item {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 100%;
+      max-width: 390px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Org filter pills */
+    .org-pill.active {
+      background-color: #385B0B;
+      color: #F2FEFE;
+      border-color: #385B0B;
+    }
+    html.dark .org-pill.active {
+      background-color: #E7EA51;
+      color: #000000;
+      border-color: #E7EA51;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #cursor-aura, #cursor-dot { display: none !important; }
     }
   </style>
 </head>
-<body class="bg-cloud text-forest-800 dark:bg-forest-950 dark:text-cloud antialiased selection:bg-meadow/30">
+<body class="bg-mist text-black dark:bg-black dark:text-mist antialiased selection:bg-sunlime/50 selection:text-black">
+  <!-- Organic Topographic Canopy Background -->
+  <div class="canopy-mesh" aria-hidden="true">
+    <svg class="absolute top-0 left-0 w-full h-[900px] opacity-35 dark:opacity-20" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+      <path d="M-80 180 C240 60, 520 310, 860 190 C1150 90, 1320 220, 1520 140" stroke="#385B0B" stroke-opacity="0.22" stroke-width="1.5"/>
+      <path d="M-80 260 C280 140, 560 390, 910 250 C1180 145, 1340 290, 1520 210" stroke="#CAE8FF" stroke-opacity="0.9" stroke-width="1.5"/>
+      <path d="M-80 360 C310 230, 580 480, 940 340 C1210 235, 1360 360, 1520 300" stroke="#E7EA51" stroke-opacity="0.55" stroke-width="1.4"/>
+      <path d="M-80 620 C260 510, 620 740, 980 590 C1220 490, 1380 640, 1520 560" stroke="#385B0B" stroke-opacity="0.16" stroke-width="1.2"/>
+      <path d="M-80 710 C300 600, 660 810, 1020 670 C1250 580, 1390 710, 1520 640" stroke="#CAE8FF" stroke-opacity="0.65" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <!-- Smooth Cursor Aura & Dot -->
+  <div id="cursor-aura" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+
   <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-skyice/80 dark:border-skyice/10 bg-cloud/90 dark:bg-forest-950/85 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-skyfresh/90 dark:border-skyfresh/10 bg-mist/85 dark:bg-black/80 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
-        <span class="w-8 h-8 rounded-lg border border-moss/40 dark:border-meadow/45 bg-forest-800/10 dark:bg-forest-800 flex items-center justify-center text-xs font-extrabold text-forest-800 dark:text-skyice group-hover:border-meadow transition shrink-0">
+      <a href="#top" class="interactive-target flex items-center gap-2.5 min-w-0 group">
+        <span class="w-8 h-8 rounded-xl bg-canopy dark:bg-sunlime text-mist dark:text-black flex items-center justify-center text-xs font-extrabold shadow-sm group-hover:scale-105 transition shrink-0">
           MF
         </span>
         <span class="text-sm font-semibold tracking-tight truncate">
-          <strong class="font-bold text-forest-800 dark:text-cloud">Fadhli</strong>
-          <span class="text-forest-800/70 dark:text-cloud/65"> Alfarizi</span>
+          <strong class="font-bold text-black dark:text-mist">Fadhli</strong>
+          <span class="text-black/65 dark:text-skyfresh/80"> Alfarizi</span>
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-forest-800/75 dark:text-cloud/75" aria-label="Main navigation">
-        <a href="#about" class="nav-link hover:text-forest-800 dark:hover:text-cloud transition">About</a>
-        <a href="#skills" class="nav-link hover:text-forest-800 dark:hover:text-cloud transition">Skills</a>
-        <a href="#projects" class="nav-link hover:text-forest-800 dark:hover:text-cloud transition">Projects</a>
-        <a href="#research" class="nav-link hover:text-forest-800 dark:hover:text-cloud transition">Research</a>
-        <a href="#achievements" class="nav-link hover:text-forest-800 dark:hover:text-cloud transition">Achievements</a>
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-black/75 dark:text-mist/75" aria-label="Main navigation">
+        <a href="#about" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">About</a>
+        <a href="#skills" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Skills</a>
+        <a href="#projects" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Experience</a>
+        <a href="#organizations" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Leadership</a>
+        <a href="#research" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Research</a>
+        <a href="#achievements" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Certificates</a>
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-1.5 rounded-lg text-sm font-medium border border-moss/40 dark:border-skyice/25 hover:border-meadow text-forest-800 dark:text-cloud transition">
+        <a href="#contact" class="interactive-target hidden sm:inline-flex items-center px-4 py-1.5 rounded-xl text-sm font-semibold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-black transition shadow-sm">
           Contact
         </a>
-        <button id="theme-toggle" title="Toggle light/dark theme" class="p-2 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 hover:border-meadow text-forest-800 dark:text-skyice transition">
+        <button id="theme-toggle" title="Switch Light / Dark mode" class="interactive-target p-2 rounded-xl border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime text-canopy dark:text-sunlime transition shadow-sm">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-forest-800 dark:text-cloud">
+        <button id="mobile-menu-btn" aria-label="Open menu" class="interactive-target md:hidden p-2 rounded-xl border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-skyice/70 dark:border-skyice/10 bg-cloud dark:bg-forest-900 px-5 py-3 space-y-2 text-sm font-medium">
-      <a href="#about" class="mobile-nav-link block py-1.5 text-forest-800/80 dark:text-cloud/85">About</a>
-      <a href="#skills" class="mobile-nav-link block py-1.5 text-forest-800/80 dark:text-cloud/85">Skills</a>
-      <a href="#projects" class="mobile-nav-link block py-1.5 text-forest-800/80 dark:text-cloud/85">Projects</a>
-      <a href="#research" class="mobile-nav-link block py-1.5 text-forest-800/80 dark:text-cloud/85">Research</a>
-      <a href="#achievements" class="mobile-nav-link block py-1.5 text-forest-800/80 dark:text-cloud/85">Achievements</a>
-      <a href="#contact" class="mobile-nav-link block py-1.5 text-moss dark:text-meadow font-semibold">Contact</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-skyfresh dark:border-skyfresh/10 bg-white/95 dark:bg-canopy-950/95 backdrop-blur-md px-5 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="mobile-nav-link block py-1.5 text-black/80 dark:text-mist/85">About</a>
+      <a href="#skills" class="mobile-nav-link block py-1.5 text-black/80 dark:text-mist/85">Skills</a>
+      <a href="#projects" class="mobile-nav-link block py-1.5 text-black/80 dark:text-mist/85">Experience</a>
+      <a href="#organizations" class="mobile-nav-link block py-1.5 text-black/80 dark:text-mist/85">Leadership</a>
+      <a href="#research" class="mobile-nav-link block py-1.5 text-black/80 dark:text-mist/85">Research</a>
+      <a href="#achievements" class="mobile-nav-link block py-1.5 text-black/80 dark:text-mist/85">Certificates</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-canopy dark:text-sunlime font-bold">Contact</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative overflow-hidden bg-grid-pattern">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Left Content -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-moss dark:text-skyice">
-              <span class="w-2 h-2 rounded-full bg-meadow"></span>
-              <span>Statistics · Data Analysis · Leadership</span>
+    <!-- ==================== HERO SECTION (SYMMETRICAL & NATURAL PORTRAIT) ==================== -->
+    <section class="relative">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/90 dark:bg-canopy-900/90 border border-skyfresh dark:border-skyfresh/20 text-canopy dark:text-skyfresh shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-canopy dark:bg-sunlime animate-pulse"></span>
+              <span>Statistics · Data Analysis · Organizational Leadership</span>
             </div>
 
-            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.06]">
-              <span class="block text-forest-800 dark:text-cloud">Muhamad</span>
-              <span class="block text-moss dark:text-skyice/85">Fadhli Alfarizi</span>
+            <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.06]">
+              <span class="block text-black dark:text-mist">Muhamad</span>
+              <span class="block text-canopy dark:text-skyfresh">Fadhli Alfarizi</span>
             </h1>
 
-            <p class="text-lg sm:text-xl font-bold text-forest-800 dark:text-cloud/95 leading-snug max-w-xl">
-              Turning statistical rigor into clear, actionable insights.
+            <p class="text-lg sm:text-xl font-bold text-black/90 dark:text-mist/95 leading-snug max-w-xl">
+              Turning statistical rigor into clear, actionable decisions.
             </p>
 
-            <p class="text-sm sm:text-base text-forest-800/75 dark:text-cloud/70 leading-relaxed max-w-xl">
-              Third-year Statistics undergraduate at Universitas Padjadjaran. I clean and explore data, apply sound statistical models, and translate quantitative findings into decisions people can act on.
+            <p class="text-sm sm:text-base text-black/75 dark:text-mist/75 leading-relaxed max-w-xl">
+              Third-year Statistics undergraduate at Universitas Padjadjaran (Class of 2024) combining statistical modeling, exploratory data analysis, and organizational leadership to support data-driven decisions.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-forest-800 hover:bg-moss dark:bg-meadow dark:hover:bg-meadow/90 text-cloud dark:text-forest-950 shadow-sm transition">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#projects" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-black shadow-md shadow-canopy/15 transition">
                 <span>Explore my work</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
-              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-moss/35 dark:border-skyice/20 hover:border-meadow text-forest-800 dark:text-cloud transition">
-                <span>Contact me</span>
+              <a href="#contact" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/90 dark:bg-canopy-900 border border-skyfresh dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-black dark:text-mist transition shadow-sm">
+                <span>Let's collaborate</span>
               </a>
             </div>
 
             <!-- Social Icon Strip -->
-            <div class="flex items-center gap-2.5 pt-3 border-t border-skyice/80 dark:border-skyice/10 max-w-sm">
-              <a href="mailto:alfarizifadhli20@gmail.com" aria-label="Email" class="w-10 h-10 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 hover:border-meadow flex items-center justify-center text-forest-800 dark:text-cloud/85 hover:text-moss dark:hover:text-meadow transition">
+            <div class="flex items-center gap-2.5 pt-4 border-t border-skyfresh dark:border-skyfresh/15 max-w-sm">
+              <a href="mailto:alfarizifadhli20@gmail.com" aria-label="Email" class="interactive-target w-10 h-10 rounded-xl border border-skyfresh dark:border-skyfresh/15 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime flex items-center justify-center text-canopy dark:text-skyfresh transition shadow-sm">
                 <i data-lucide="mail" class="w-4 h-4"></i>
               </a>
-              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 hover:border-meadow flex items-center justify-center text-forest-800 dark:text-cloud/85 hover:text-moss dark:hover:text-meadow transition">
+              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="interactive-target w-10 h-10 rounded-xl border border-skyfresh dark:border-skyfresh/15 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime flex items-center justify-center text-canopy dark:text-skyfresh transition shadow-sm">
                 <i data-lucide="linkedin" class="w-4 h-4"></i>
               </a>
-              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 hover:border-meadow flex items-center justify-center text-forest-800 dark:text-cloud/85 hover:text-moss dark:hover:text-meadow transition">
+              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="interactive-target w-10 h-10 rounded-xl border border-skyfresh dark:border-skyfresh/15 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime flex items-center justify-center text-canopy dark:text-skyfresh transition shadow-sm">
                 <i data-lucide="github" class="w-4 h-4"></i>
               </a>
-              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 hover:border-meadow flex items-center justify-center text-forest-800 dark:text-cloud/85 hover:text-moss dark:hover:text-meadow transition">
+              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="interactive-target w-10 h-10 rounded-xl border border-skyfresh dark:border-skyfresh/15 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime flex items-center justify-center text-canopy dark:text-skyfresh transition shadow-sm">
                 <i data-lucide="instagram" class="w-4 h-4"></i>
               </a>
             </div>
           </div>
 
-          <!-- Right Portrait Frame (Arch + Ambient Halo like reference) -->
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-72 h-80 sm:w-80 sm:h-96 flex items-end justify-center">
-              <div class="absolute inset-0 portrait-glow rounded-full blur-xl"></div>
-              <div class="relative w-64 h-72 sm:w-72 sm:h-80 rounded-t-full border border-moss/30 dark:border-skyice/20 bg-gradient-to-b from-skyice/35 via-white/70 to-transparent dark:from-forest-800/80 dark:via-forest-900/60 dark:to-transparent flex items-center justify-center overflow-hidden shadow-lg">
-                <div class="absolute inset-4 rounded-t-full border border-moss/15 dark:border-meadow/20 pointer-events-none"></div>
-                <img id="hero-avatar" src="https://avatars.githubusercontent.com/Muhamad-Fadhli-Alfarizi" alt="Muhamad Fadhli Alfarizi" class="w-52 h-52 sm:w-60 sm:h-60 rounded-full object-cover ring-4 ring-meadow/35 shadow-xl" />
-                <div id="hero-avatar-fallback" class="hidden w-48 h-48 rounded-full bg-gradient-to-br from-forest-800 via-moss to-meadow flex items-center justify-center text-cloud text-5xl font-black tracking-tight shadow-xl">
-                  MF
+          <!-- Right Natural Symmetrical Portrait Card -->
+          <div class="lg:col-span-5 flex justify-center reveal">
+            <div class="relative w-full max-w-[320px] sm:max-w-[340px]">
+              <!-- Soft layered organic backing card -->
+              <div class="absolute -inset-2 rounded-[2rem] bg-gradient-to-tr from-skyfresh via-sunlime/45 to-canopy/25 dark:from-canopy/50 dark:via-sunlime/20 dark:to-skyfresh/20 rotate-2 opacity-90"></div>
+              <div class="relative rounded-[1.75rem] border border-white/80 dark:border-skyfresh/20 bg-white dark:bg-canopy-900 p-3 shadow-xl">
+                <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-br from-skyfresh/60 via-mist to-sunlime/25 dark:from-canopy-800 dark:via-canopy-900 dark:to-black">
+                  <img id="hero-avatar" src="https://avatars.githubusercontent.com/Muhamad-Fadhli-Alfarizi" alt="Muhamad Fadhli Alfarizi" class="w-full h-full object-cover object-top" />
+                  <div id="hero-avatar-fallback" class="hidden w-full h-full bg-gradient-to-br from-canopy via-canopy-700 to-sunlime flex items-center justify-center text-mist text-6xl font-display font-extrabold">
+                    MF
+                  </div>
+                </div>
+                <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-black dark:text-mist">S-1 Statistika</div>
+                    <div class="text-[11px] text-canopy dark:text-skyfresh/80">Universitas Padjadjaran</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sunlime/70 dark:bg-sunlime text-black">Class of 2024</span>
                 </div>
               </div>
-              <div class="absolute bottom-0 inset-x-4 h-px bg-gradient-to-r from-transparent via-meadow to-transparent"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ABOUT & CORE COMPETENCIES ==================== -->
-    <section id="about" class="py-20 border-t border-skyice/70 dark:border-skyice/10">
+    <!-- ==================== DETAILED ABOUT & EDUCATION (NO HIGHLIGHTS CARD) ==================== -->
+    <section id="about" class="py-20 border-t border-skyfresh/80 dark:border-skyfresh/10">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-forest-800 dark:text-cloud">About &amp; Core Competencies</h2>
+        <div class="reveal space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-canopy dark:text-sunlime">Background</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-black dark:text-mist">About Me</h2>
+        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Bio -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="text-xs font-bold uppercase tracking-wider text-moss dark:text-meadow">About Me</div>
-            <p class="text-sm sm:text-base text-forest-800/80 dark:text-cloud/80 leading-relaxed">
-              I am a third-year undergraduate student majoring in Statistics at <strong class="text-forest-800 dark:text-cloud">Universitas Padjadjaran (Unpad)</strong>. My focus sits at the intersection of statistical modeling, exploratory data analysis, and structured quantitative reporting.
+          <!-- Expanded Editorial Bio -->
+          <div class="lg:col-span-7 space-y-5 reveal">
+            <p class="text-sm sm:text-base text-black/80 dark:text-mist/80 leading-relaxed">
+              I am <strong class="text-black dark:text-mist">Muhamad Fadhli Alfarizi</strong>, a third-year Bachelor of Statistics student at <strong class="text-black dark:text-mist">Universitas Padjadjaran</strong> (Aug 2024 – Feb 2028 expected). My academic training centers on statistical theory, quantitative problem-solving, and hands-on modeling across multivariate analysis, time series, experimental design, and statistical quality control using R, Python, SQL, and Microsoft Excel.
             </p>
-            <p class="text-sm sm:text-base text-forest-800/80 dark:text-cloud/80 leading-relaxed">
-              My primary toolkit includes <strong class="text-forest-800 dark:text-cloud">R, Python, SQL, and Microsoft Excel</strong>. Beyond coursework, I served as a Laboratory Teaching Assistant for Parametric Statistical Methods and Exploratory Data Analysis (EDA), conducted public satisfaction surveys at RS Hasan Sadikin (RSHS) Bandung, co-authored quantitative research on Rupiah exchange-rate control charts, and led 121 student officers as President of BE Himasta FMIPA Unpad (Kabinet Madya Prakarsa).
+            <p class="text-sm sm:text-base text-black/80 dark:text-mist/80 leading-relaxed">
+              In applied settings, I enjoy turning complex datasets into clear, trustworthy explanations. As a <strong class="text-black dark:text-mist">Laboratory Teaching Assistant</strong> at the Department of Statistics, I guide fellow students through Parametric Statistical Methods and Exploratory Data Analysis (EDA)—troubleshooting R code and Excel models while helping them interpret results rigorously. I also bring primary fieldwork experience from conducting structured community satisfaction surveys at <strong class="text-black dark:text-mist">Rumah Sakit Hasan Sadikin (RSHS) Bandung</strong>, and co-authored published research benchmarking the Rupiah against 155 global currencies using X̄ Control Charts.
+            </p>
+            <p class="text-sm sm:text-base text-black/80 dark:text-mist/80 leading-relaxed">
+              Beyond numbers, I care deeply about people, structure, and execution. Serving as <strong class="text-black dark:text-mist">Chairperson of BE Himasta FMIPA Unpad</strong>—leading a 123-member executive board across 61 programs—has trained me to align analytical thinking with real-world project management, stakeholder communication, and organizational strategy.
             </p>
           </div>
 
-          <!-- Right Education + Highlights Cards -->
-          <div class="lg:col-span-5 space-y-4">
-            <div class="rounded-2xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-5 shadow-sm">
-              <div class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice mb-3">Education</div>
+          <!-- Education Cards Only (Highlights Removed) -->
+          <div class="lg:col-span-5 space-y-4 reveal">
+            <div class="smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-sunlime">Undergraduate</span>
+                <span class="text-xs font-semibold text-black/60 dark:text-skyfresh/75">Aug 2024 – Feb 2028 (Expected)</span>
+              </div>
               <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-skyice/60 dark:bg-forest-800 border border-skyice dark:border-meadow/30 flex items-center justify-center text-forest-800 dark:text-meadow shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-skyfresh/70 dark:bg-canopy/45 border border-skyfresh dark:border-sunlime/30 flex items-center justify-center text-canopy dark:text-sunlime shrink-0">
                   <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <div class="font-bold text-sm text-forest-800 dark:text-cloud">Universitas Padjadjaran</div>
-                  <div class="text-xs text-forest-800/75 dark:text-cloud/75 mt-0.5">Bachelor of Statistics (S-1 Statistika)</div>
-                  <div class="text-xs text-moss dark:text-skyice/70 mt-0.5">Third-year Undergraduate · FMIPA</div>
+                  <div class="font-bold text-base text-black dark:text-mist">Universitas Padjadjaran</div>
+                  <div class="text-xs font-semibold text-canopy dark:text-skyfresh mt-0.5">Bachelor of Statistics (S-1 Statistika) · Sumedang</div>
+                  <p class="text-xs text-black/70 dark:text-mist/70 mt-2 leading-relaxed">
+                    Focused on statistical modeling, multivariate analysis, time series, experimental design, and statistical quality control using R.
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div class="rounded-2xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-5 shadow-sm space-y-4">
+            <div class="smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice">Highlights</span>
-                <a href="#achievements" class="text-xs font-semibold text-forest-800 dark:text-meadow hover:underline">All achievements</a>
+                <span class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-skyfresh">Senior High School</span>
+                <span class="text-xs font-semibold text-black/60 dark:text-skyfresh/75">Jul 2021 – Jun 2024</span>
               </div>
-              <div class="divide-y divide-skyice/70 dark:divide-skyice/10 text-sm">
-                <div class="pb-3">
-                  <div class="font-bold text-forest-800 dark:text-cloud">Putra Himasta Intelegensia</div>
-                  <div class="text-xs text-forest-800/65 dark:text-cloud/65 mt-0.5">Himasta FMIPA Universitas Padjadjaran</div>
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-sunlime/35 dark:bg-canopy/45 border border-sunlime/60 dark:border-skyfresh/20 flex items-center justify-center text-canopy dark:text-skyfresh shrink-0">
+                  <i data-lucide="school" class="w-5 h-5"></i>
                 </div>
-                <div class="py-3">
-                  <div class="font-bold text-forest-800 dark:text-cloud">President of BE Himasta FMIPA Unpad</div>
-                  <div class="text-xs text-forest-800/65 dark:text-cloud/65 mt-0.5">Kabinet Madya Prakarsa · 121 Officers</div>
-                </div>
-                <div class="pt-3">
-                  <div class="font-bold text-forest-800 dark:text-cloud">Published Co-Author, BIAStatistics Special Issue</div>
-                  <div class="text-xs text-forest-800/65 dark:text-cloud/65 mt-0.5">X Control Chart Study on 155 Global Currencies · 2026</div>
+                <div>
+                  <div class="font-bold text-base text-black dark:text-mist">SMA PKP Jakarta Islamic School</div>
+                  <div class="text-xs font-semibold text-canopy dark:text-skyfresh mt-0.5">Jakarta, Indonesia</div>
+                  <p class="text-xs text-black/70 dark:text-mist/70 mt-2 leading-relaxed">
+                    Represented the school as a delegate in the National Science Olympiad (OSN) in Economics in 2022 and 2023.
+                  </p>
                 </div>
               </div>
             </div>
@@ -238,243 +371,313 @@
       </div>
     </section>
 
-    <!-- ==================== TECHNICAL SKILLS ==================== -->
-    <section id="skills" class="py-16 border-t border-skyice/70 dark:border-skyice/10 bg-grid-pattern">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-forest-800 dark:text-cloud">Technical Skills</h2>
+    <!-- ==================== SKILLS & LANGUAGES ==================== -->
+    <section id="skills" class="py-16 border-t border-skyfresh/80 dark:border-skyfresh/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-canopy dark:text-sunlime">Capabilities</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-black dark:text-mist">Skills &amp; Languages</h2>
+        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice/75">Programming &amp; Statistical Computing</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/90 dark:bg-canopy-900/90 p-5 space-y-3 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-sunlime">Hard Skills &amp; Programming</div>
             <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-moss dark:text-skyice"></i> R
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="code-2" class="w-3.5 h-3.5 text-moss dark:text-meadow"></i> Python
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="terminal" class="w-3.5 h-3.5 text-moss dark:text-skyice"></i> RStudio
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-moss dark:text-meadow"></i> Jupyter
-              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">R</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Python</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">SQL</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Microsoft Office</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">HTML · CSS · JS</span>
             </div>
           </div>
 
-          <div class="space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice/75">Statistical Methods</div>
+          <div class="rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/90 dark:bg-canopy-900/90 p-5 space-y-3 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-sunlime">Statistical Methods</div>
             <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="line-chart" class="w-3.5 h-3.5 text-moss dark:text-meadow"></i> EDA
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="sigma" class="w-3.5 h-3.5 text-moss dark:text-skyice"></i> Parametric Methods
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="activity" class="w-3.5 h-3.5 text-moss dark:text-meadow"></i> X Control Chart
-              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">EDA</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Multivariate Analysis</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Time Series</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Quality Control (X̄)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Experimental Design</span>
             </div>
           </div>
 
-          <div class="space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice/75">Data Analytics &amp; Database</div>
+          <div class="rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/90 dark:bg-canopy-900/90 p-5 space-y-3 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-sunlime">Soft Skills</div>
             <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="database" class="w-3.5 h-3.5 text-moss dark:text-skyice"></i> SQL
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="table" class="w-3.5 h-3.5 text-moss dark:text-meadow"></i> Microsoft Excel
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-moss dark:text-skyice"></i> Survey Analysis
-              </span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Leadership</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Project Management</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Public Speaking</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Team Management</span>
+              <span class="px-3 py-1.5 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 text-xs font-semibold">Presentation</span>
             </div>
           </div>
 
-          <div class="space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice/75">Workflow &amp; Collaboration</div>
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="git-branch" class="w-3.5 h-3.5 text-moss dark:text-meadow"></i> Git &amp; GitHub
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="laptop" class="w-3.5 h-3.5 text-moss dark:text-skyice"></i> VS Code
-              </span>
-              <span class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 text-xs font-semibold">
-                <i data-lucide="users" class="w-3.5 h-3.5 text-moss dark:text-meadow"></i> Strategic Planning
-              </span>
+          <div class="rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/90 dark:bg-canopy-900/90 p-5 space-y-3 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-sunlime">Languages</div>
+            <div class="space-y-2.5">
+              <div class="px-3 py-2 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 flex items-center justify-between">
+                <span class="text-xs font-bold">Bahasa Indonesia</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sunlime/60 dark:bg-sunlime text-black">Native</span>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/15 flex items-center justify-between">
+                <span class="text-xs font-bold">English</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-skyfresh dark:bg-canopy/60 text-canopy dark:text-skyfresh">Proficient</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SELECTED PROJECTS & EXPERIENCE ==================== -->
-    <section id="projects" class="py-20 border-t border-skyice/70 dark:border-skyice/10">
+    <!-- ==================== SELECTED WORK & PROFESSIONAL EXPERIENCE ==================== -->
+    <section id="projects" class="py-20 border-t border-skyfresh/80 dark:border-skyfresh/10">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
-        <div class="space-y-2">
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-forest-800 dark:text-cloud">Selected Work &amp; Experience</h2>
-          <p class="text-sm sm:text-base text-forest-800/70 dark:text-cloud/70">Case studies in statistical quality control, public-service survey fieldwork, and academic mentoring.</p>
+        <div class="reveal space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-canopy dark:text-sunlime">Portfolio</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-black dark:text-mist">Selected Work &amp; Professional Experience</h2>
         </div>
 
-        <!-- Case Study 01 -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Project 01: Paper Documentation Preview (NO CHART!) + Direct BIAStatistics Link -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
           <div class="lg:col-span-6">
-            <div class="rounded-2xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-6 shadow-sm space-y-4">
-              <div class="flex items-center justify-between text-xs text-moss dark:text-skyice/80 font-semibold">
-                <span>STATISTICAL QUALITY CONTROL</span>
-                <span>155 Currencies · 2021–2026</span>
+            <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" class="interactive-target smooth-card block rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 p-5 sm:p-6 shadow-md group">
+              <!-- Authentic Journal Paper Sheet Mockup -->
+              <div class="rounded-xl border border-black/10 dark:border-skyfresh/15 bg-mist/70 dark:bg-black/70 p-5 sm:p-6 space-y-3.5 relative overflow-hidden">
+                <div class="flex items-center justify-between border-b border-canopy/20 dark:border-skyfresh/15 pb-2.5 text-[10px] font-bold tracking-wider uppercase text-canopy dark:text-skyfresh">
+                  <span>BIAStatistics · Special Issue</span>
+                  <span>Vol. 6 No. 2 · pp. 63–70 · Aug 2026</span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="font-display font-extrabold text-sm sm:text-base text-black dark:text-mist leading-snug group-hover:text-canopy dark:group-hover:text-sunlime transition">
+                    Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart
+                  </div>
+                  <div class="text-[11px] text-black/70 dark:text-mist/70 leading-relaxed">
+                    Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, <strong class="text-black dark:text-sunlime">Muhamad Fadhli Alfarizi</strong>
+                  </div>
+                  <div class="text-[10px] italic text-canopy dark:text-skyfresh/80">
+                    Department of Statistics, Faculty of Mathematics and Natural Sciences, Universitas Padjadjaran
+                  </div>
+                </div>
+                <div class="rounded-lg bg-white/90 dark:bg-canopy-900/90 border border-skyfresh/80 dark:border-skyfresh/10 p-3 space-y-1">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-canopy dark:text-sunlime">Abstract Excerpt</div>
+                  <p class="text-[11px] text-black/75 dark:text-mist/75 leading-relaxed">
+                    Monthly exchange rates for 155 global currencies from April 2021 to April 2026 are standardized via Z-scores and analyzed using X̄ Control Charts to evaluate the Indonesian Rupiah's stability and comparative global position.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[10px]">
+                  <span class="font-semibold text-canopy dark:text-skyfresh">Seminar Nasional Statistika Aktuaria V (2026)</span>
+                  <span class="inline-flex items-center gap-1 font-bold text-black dark:text-sunlime">
+                    <span>Open Journal Page</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </span>
+                </div>
               </div>
-              <svg viewBox="0 0 480 200" class="w-full h-auto rounded-xl bg-cloud dark:bg-forest-950 border border-skyice/80 dark:border-skyice/10 p-2" role="img" aria-label="X Control Chart schematic">
-                <line x1="36" y1="42" x2="452" y2="42" stroke="#ACAD2B" stroke-width="1.5" stroke-dasharray="5 5"/>
-                <line x1="36" y1="100" x2="452" y2="100" stroke="#BFE3FC" stroke-width="1.5"/>
-                <line x1="36" y1="158" x2="452" y2="158" stroke="#ACAD2B" stroke-width="1.5" stroke-dasharray="5 5"/>
-                <text x="415" y="34" fill="#ACAD2B" font-size="10" font-weight="700">UCL</text>
-                <text x="422" y="94" fill="#596115" font-size="10" font-weight="700">CL</text>
-                <text x="416" y="174" fill="#ACAD2B" font-size="10" font-weight="700">LCL</text>
-                <polyline fill="none" stroke="#596115" stroke-width="2.5" points="48,112 88,96 128,108 168,84 208,92 248,118 288,78 328,104 368,88 408,98 440,86"/>
-                <g fill="#BFE3FC" stroke="#28361F" stroke-width="1.5">
-                  <circle cx="48" cy="112" r="4"/><circle cx="128" cy="108" r="4"/><circle cx="208" cy="92" r="4"/>
-                  <circle cx="288" cy="78" r="4"/><circle cx="368" cy="88" r="4"/><circle cx="440" cy="86" r="4"/>
-                </g>
-              </svg>
-              <div class="grid grid-cols-3 gap-3 text-center">
-                <div class="rounded-xl bg-cloud dark:bg-forest-850 p-3 border border-skyice/70 dark:border-skyice/10">
-                  <div class="text-lg font-extrabold text-forest-800 dark:text-cloud">155</div>
-                  <div class="text-[11px] text-moss dark:text-skyice/75">Currencies</div>
-                </div>
-                <div class="rounded-xl bg-cloud dark:bg-forest-850 p-3 border border-skyice/70 dark:border-skyice/10">
-                  <div class="text-lg font-extrabold text-forest-800 dark:text-cloud">5 Yrs</div>
-                  <div class="text-[11px] text-moss dark:text-skyice/75">Apr 2021–2026</div>
-                </div>
-                <div class="rounded-xl bg-cloud dark:bg-forest-850 p-3 border border-skyice/70 dark:border-skyice/10">
-                  <div class="text-lg font-extrabold text-forest-800 dark:text-meadow">Published</div>
-                  <div class="text-[11px] text-moss dark:text-skyice/75">BIAStatistics</div>
-                </div>
-              </div>
-            </div>
+            </a>
           </div>
 
           <div class="lg:col-span-6 space-y-4">
             <div class="flex items-center gap-3 text-xs">
-              <span class="font-extrabold text-moss dark:text-meadow">01</span>
-              <span class="text-forest-800/65 dark:text-cloud/65">Macroeconomic control-chart study · 2026</span>
+              <span class="font-extrabold text-canopy dark:text-sunlime">01</span>
+              <span class="text-black/65 dark:text-mist/65">Published Research · 10 August 2026</span>
             </div>
-            <h3 class="text-2xl font-extrabold tracking-tight text-forest-800 dark:text-cloud">
-              Rupiah Performance Against Global Currencies Using an X Control Chart
+            <h3 class="font-display text-2xl font-extrabold tracking-tight text-black dark:text-mist">
+              Rupiah Performance Against Global Currencies Using an X̄ Control Chart
             </h3>
-            <p class="text-sm text-forest-800/80 dark:text-cloud/75 leading-relaxed">
-              Evaluated monthly exchange rates across 155 global currencies from April 2021 to April 2026 using X Control Charts and standardized comparisons to benchmark the Indonesian Rupiah's stability and relative position.
+            <p class="text-sm text-black/80 dark:text-mist/75 leading-relaxed">
+              Applied Z-score standardization and X̄ Control Charts to five years of monthly exchange rate data across 155 global currencies (April 2021 – April 2026) to evaluate the Indonesian Rupiah's stability and comparative standing.
             </p>
-            <div class="space-y-2.5 pt-1 text-xs border-t border-skyice/70 dark:border-skyice/10">
+            <div class="space-y-2.5 pt-1 text-xs border-t border-skyfresh dark:border-skyfresh/10">
               <div class="flex gap-4 pt-2.5">
-                <span class="w-16 text-moss dark:text-skyice/70 font-semibold shrink-0">Methods</span>
-                <span class="text-forest-800 dark:text-cloud/90">X Control Chart, Statistical Quality Control, Standardized Cross-Currency Comparison</span>
+                <span class="w-16 text-canopy dark:text-skyfresh/80 font-semibold shrink-0">Methods</span>
+                <span class="text-black dark:text-mist/90">Z-score Standardization, X̄ Control Chart, Statistical Quality Control</span>
               </div>
               <div class="flex items-center gap-4">
-                <span class="w-16 text-moss dark:text-skyice/70 font-semibold shrink-0">Tools</span>
+                <span class="w-16 text-canopy dark:text-skyfresh/80 font-semibold shrink-0">Tools</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 font-semibold">R</span>
-                  <span class="px-2.5 py-1 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 font-semibold">Microsoft Excel</span>
-                  <span class="px-2.5 py-1 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 font-semibold">SQC</span>
+                  <span class="px-2.5 py-1 rounded-lg border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 font-semibold">R</span>
+                  <span class="px-2.5 py-1 rounded-lg border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 font-semibold">Microsoft Excel</span>
+                  <span class="px-2.5 py-1 rounded-lg border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 font-semibold">SQC</span>
                 </div>
               </div>
             </div>
-            <div class="rounded-xl border border-skyice dark:border-meadow/30 bg-white dark:bg-forest-900/90 p-4 space-y-2">
-              <div class="text-xs font-bold text-moss dark:text-meadow">Key outcomes</div>
-              <ul class="space-y-1.5 text-xs text-forest-800/80 dark:text-cloud/80">
-                <li class="flex items-start gap-2"><span class="text-meadow mt-0.5">◆</span><span>Published in <em>BIAStatistics Special Issue</em>, Vol. 6 No. 2, pp. 63–70 (10 August 2026).</span></li>
-                <li class="flex items-start gap-2"><span class="text-meadow mt-0.5">◆</span><span>Established a standardized five-year benchmark of Rupiah movement against 155 currencies.</span></li>
-              </ul>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-black transition shadow-sm">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>Read Paper on BIAStatistics</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
             </div>
           </div>
         </article>
 
-        <!-- Case Study 02 (Alternating Layout) -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 order-2 lg:order-1 space-y-4">
+        <!-- Project 02: Professional Experiences -->
+        <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+          <div class="lg:col-span-5 order-2 lg:order-1 space-y-4">
             <div class="flex items-center gap-3 text-xs">
-              <span class="font-extrabold text-moss dark:text-meadow">02</span>
-              <span class="text-forest-800/65 dark:text-cloud/65">Academic Mentoring &amp; Field Survey Experience</span>
+              <span class="font-extrabold text-canopy dark:text-sunlime">02</span>
+              <span class="text-black/65 dark:text-mist/65">Professional Experiences · Feb 2026 – Present</span>
             </div>
-            <h3 class="text-2xl font-extrabold tracking-tight text-forest-800 dark:text-cloud">
-              Statistical Lab Teaching &amp; Public Service Satisfaction Survey
+            <h3 class="font-display text-2xl font-extrabold tracking-tight text-black dark:text-mist">
+              Laboratory Teaching Assistant &amp; Community Satisfaction Surveyor
             </h3>
-            <p class="text-sm text-forest-800/80 dark:text-cloud/75 leading-relaxed">
-              Combined hands-on statistical instruction at Universitas Padjadjaran with structured field data collection at RS Hasan Sadikin (RSHS) Bandung to bridge theory with real-world institutional evaluation.
+            <p class="text-sm text-black/80 dark:text-mist/75 leading-relaxed">
+              Facilitated undergraduate practicums in Parametric Statistical Methods and Exploratory Data Analysis at Universitas Padjadjaran, alongside executing primary healthcare service-quality surveys at RS Hasan Sadikin Bandung.
             </p>
-            <div class="space-y-2.5 pt-1 text-xs border-t border-skyice/70 dark:border-skyice/10">
-              <div class="flex gap-4 pt-2.5">
-                <span class="w-16 text-moss dark:text-skyice/70 font-semibold shrink-0">Scope</span>
-                <span class="text-forest-800 dark:text-cloud/90">Parametric Statistical Methods, Exploratory Data Analysis (EDA), Community Satisfaction Surveying</span>
-              </div>
-              <div class="flex items-center gap-4">
-                <span class="w-16 text-moss dark:text-skyice/70 font-semibold shrink-0">Tools</span>
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 font-semibold">R</span>
-                  <span class="px-2.5 py-1 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 font-semibold">Python</span>
-                  <span class="px-2.5 py-1 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 font-semibold">SQL</span>
-                  <span class="px-2.5 py-1 rounded-lg border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 font-semibold">Excel</span>
-                </div>
-              </div>
-            </div>
-            <div class="rounded-xl border border-skyice dark:border-meadow/30 bg-white dark:bg-forest-900/90 p-4 space-y-2">
-              <div class="text-xs font-bold text-moss dark:text-meadow">Key roles</div>
-              <ul class="space-y-1.5 text-xs text-forest-800/80 dark:text-cloud/80">
-                <li class="flex items-start gap-2"><span class="text-meadow mt-0.5">◆</span><span>Laboratory Teaching Assistant for Parametric Statistical Methods &amp; EDA at Universitas Padjadjaran.</span></li>
-                <li class="flex items-start gap-2"><span class="text-meadow mt-0.5">◆</span><span>Community Satisfaction Surveyor at RS Hasan Sadikin (RSHS) Bandung for public healthcare evaluation.</span></li>
-              </ul>
+            <div class="flex flex-wrap gap-1.5 text-xs pt-1">
+              <span class="px-2.5 py-1 rounded-lg border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 font-semibold">R &amp; Excel Troubleshooting</span>
+              <span class="px-2.5 py-1 rounded-lg border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 font-semibold">Hypothesis Testing</span>
+              <span class="px-2.5 py-1 rounded-lg border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 font-semibold">Primary Survey Data</span>
             </div>
           </div>
 
-          <div class="lg:col-span-6 order-1 lg:order-2">
-            <div class="rounded-2xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-6 shadow-sm space-y-4">
-              <div class="flex items-center justify-between text-xs text-moss dark:text-skyice/80 font-semibold">
-                <span>LEADERSHIP &amp; IMPACT</span>
-                <span>FMIPA Unpad · RSHS</span>
+          <div class="lg:col-span-7 order-1 lg:order-2 space-y-3">
+            <div class="smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-5 shadow-sm space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-sm text-black dark:text-mist">Lab Teaching Assistant — Parametric Statistical Method</div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sunlime/55 dark:bg-sunlime/20 text-black dark:text-sunlime">Aug 2026 – Present</span>
               </div>
-              <div class="space-y-3">
-                <div class="p-4 rounded-xl bg-cloud dark:bg-forest-850 border border-skyice/70 dark:border-skyice/10 flex items-start gap-3">
-                  <i data-lucide="users" class="w-5 h-5 text-moss dark:text-meadow shrink-0 mt-0.5"></i>
-                  <div>
-                    <div class="font-bold text-sm text-forest-800 dark:text-cloud">President of BE Himasta FMIPA Unpad</div>
-                    <div class="text-xs text-forest-800/75 dark:text-cloud/75 mt-0.5">Led 121 officers under Kabinet Madya Prakarsa, overseeing strategic planning, governance, and program execution.</div>
-                  </div>
-                </div>
-                <div class="p-4 rounded-xl bg-cloud dark:bg-forest-850 border border-skyice/70 dark:border-skyice/10 flex items-start gap-3">
-                  <i data-lucide="book-open-check" class="w-5 h-5 text-moss dark:text-skyice shrink-0 mt-0.5"></i>
-                  <div>
-                    <div class="font-bold text-sm text-forest-800 dark:text-cloud">Laboratory Teaching Assistant</div>
-                    <div class="text-xs text-forest-800/75 dark:text-cloud/75 mt-0.5">Guided undergraduate practicums in Parametric Statistical Methods and Exploratory Data Analysis (EDA).</div>
-                  </div>
-                </div>
-                <div class="p-4 rounded-xl bg-cloud dark:bg-forest-850 border border-skyice/70 dark:border-skyice/10 flex items-start gap-3">
-                  <i data-lucide="clipboard-list" class="w-5 h-5 text-moss dark:text-meadow shrink-0 mt-0.5"></i>
-                  <div>
-                    <div class="font-bold text-sm text-forest-800 dark:text-cloud">Community Satisfaction Surveyor — RSHS Bandung</div>
-                    <div class="text-xs text-forest-800/75 dark:text-cloud/75 mt-0.5">Collected structured respondent data to measure service satisfaction objectively across hospital units.</div>
-                  </div>
-                </div>
+              <div class="text-xs font-semibold text-canopy dark:text-skyfresh">Department of Statistics, Universitas Padjadjaran</div>
+              <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">Guided students in hypothesis testing, statistical analysis, and Excel troubleshooting while contributing to practicum materials and assessments.</p>
+            </div>
+
+            <div class="smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-5 shadow-sm space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-sm text-black dark:text-mist">Lab Teaching Assistant — Exploratory Data Analysis</div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-skyfresh dark:bg-canopy/50 text-canopy dark:text-skyfresh">Feb 2026 – Jul 2026</span>
               </div>
+              <div class="text-xs font-semibold text-canopy dark:text-skyfresh">Department of Statistics, Universitas Padjadjaran</div>
+              <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">Facilitated data exploration, statistical visualization, and R &amp; Excel code troubleshooting across undergraduate EDA lab sessions.</p>
+            </div>
+
+            <div class="smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-5 shadow-sm space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-bold text-sm text-black dark:text-mist">Community Satisfaction Surveyor</div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sunlime/55 dark:bg-sunlime/20 text-black dark:text-sunlime">Jun 2026</span>
+              </div>
+              <div class="text-xs font-semibold text-canopy dark:text-skyfresh">Rumah Sakit Hasan Sadikin (RSHS), Bandung</div>
+              <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">Conducted primary data collection through structured community satisfaction surveys, ensuring completeness, consistency, and accuracy of respondent feedback.</p>
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ==================== ORGANIZATIONAL & EVENT LEADERSHIP (FULL CV CURATION + FILTER) ==================== -->
+    <section id="organizations" class="py-20 border-t border-skyfresh/80 dark:border-skyfresh/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-widest text-canopy dark:text-sunlime">Student Governance &amp; Events</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-black dark:text-mist">Organizational Leadership</h2>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter organizational experiences">
+            <button data-org-filter="all" class="interactive-target org-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 transition">All (7)</button>
+            <button data-org-filter="board" class="interactive-target org-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist transition">Executive &amp; Cadre</button>
+            <button data-org-filter="event" class="interactive-target org-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist transition">Events &amp; Committees</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- 1 -->
+          <div data-org-cat="board" class="org-card smooth-card md:col-span-2 lg:col-span-2 rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-sunlime/70 dark:bg-sunlime text-black font-bold">Chairperson</span>
+              <span class="font-semibold text-canopy dark:text-skyfresh">Dec 2025 – Present</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-black dark:text-mist">Badan Eksekutif Himasta FMIPA Unpad</h3>
+            <p class="text-xs sm:text-sm text-black/75 dark:text-mist/75 leading-relaxed">
+              Led and coordinated a <strong>123-member executive board</strong> across all departments and oversaw <strong>61 work programs</strong>. Developed the organizational roadmap and supervised flagship initiatives including Statistics Day (Padjadjaran Statistics Olympiade, Seminar Nasional Statistika, Blazture), Studi Pengenalan Lingkungan, and Musyawarah Nasional IHMSI XVIII.
+            </p>
+          </div>
+
+          <!-- 2 -->
+          <div data-org-cat="board" class="org-card smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-skyfresh dark:bg-canopy/55 text-canopy dark:text-skyfresh font-bold">Associate Cadre Dev</span>
+              <span class="font-semibold text-canopy dark:text-skyfresh">May – Dec 2025</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-black dark:text-mist">BEM FMIPA Unpad</h3>
+            <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">
+              Designed faculty-level cadre development programs and facilitated leadership mentoring for first- and second-year FMIPA students.
+            </p>
+          </div>
+
+          <!-- 3 -->
+          <div data-org-cat="event" class="org-card smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-sunlime/60 dark:bg-sunlime/20 text-black dark:text-sunlime font-bold">Vice Project Manager</span>
+              <span class="font-semibold text-canopy dark:text-skyfresh">Jul – Oct 2025</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-black dark:text-mist">MIPA Bersatu — FMIPA Unpad</h3>
+            <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">
+              Formulated the global concept, vision, and operational framework for the faculty-level orientation program and coordinated technical execution.
+            </p>
+          </div>
+
+          <!-- 4 -->
+          <div data-org-cat="event" class="org-card smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-skyfresh dark:bg-canopy/55 text-canopy dark:text-skyfresh font-bold">Project Officer</span>
+              <span class="font-semibold text-canopy dark:text-skyfresh">Oct – Dec 2024</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-black dark:text-mist">P2U | MATRIKS — Unpad</h3>
+            <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">
+              Led and coordinated <strong>88 committee members</strong> to execute the student association general election in compliance with governance regulations.
+            </p>
+          </div>
+
+          <!-- 5 -->
+          <div data-org-cat="event" class="org-card smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-sunlime/60 dark:bg-sunlime/20 text-black dark:text-sunlime font-bold">Project Supervisor</span>
+              <span class="font-semibold text-canopy dark:text-skyfresh">Mar – Nov 2025</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-black dark:text-mist">Studi Pengenalan Lingkungan</h3>
+            <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">
+              Developed foundational theme, vision, and global framework for departmental orientation while supervising division-level innovation.
+            </p>
+          </div>
+
+          <!-- 6 -->
+          <div data-org-cat="board" class="org-card smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-skyfresh dark:bg-canopy/55 text-canopy dark:text-skyfresh font-bold">Staff Cadre Dev</span>
+              <span class="font-semibold text-canopy dark:text-skyfresh">Jan – Dec 2025</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-black dark:text-mist">BE Himasta FMIPA Unpad</h3>
+            <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">
+              Facilitated onboarding for incoming Statistics cohorts and ran leadership regeneration programs for second-year students.
+            </p>
+          </div>
+
+          <!-- 7 -->
+          <div data-org-cat="event" class="org-card smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-sunlime/60 dark:bg-sunlime/20 text-black dark:text-sunlime font-bold">Staff Event Division</span>
+              <span class="font-semibold text-canopy dark:text-skyfresh">Nov 2025</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-black dark:text-mist">Webinar Nasional Statistika</h3>
+            <p class="text-xs text-black/75 dark:text-mist/75 leading-relaxed">
+              Organized event flow and real-time Zoom broadcasting for a national-scale Applied AI webinar attended by <strong>700+ participants</strong>.
+            </p>
+          </div>
+        </div>
 
         <!-- Live GitHub Repositories Strip -->
-        <div class="pt-6 space-y-5">
+        <div class="pt-8 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="text-xl font-extrabold text-forest-800 dark:text-cloud">GitHub Repositories</h3>
-              <p class="text-xs text-moss dark:text-skyice/75">Live feed synced automatically from <span id="gh-handle-label">@Muhamad-Fadhli-Alfarizi</span></p>
+              <h3 class="font-display text-xl font-extrabold text-black dark:text-mist">GitHub Repositories</h3>
+              <p class="text-xs text-canopy dark:text-skyfresh/80">Live feed synced automatically from @Muhamad-Fadhli-Alfarizi</p>
             </div>
             <div class="flex items-center gap-2">
-              <span id="gh-api-status" class="text-xs px-2.5 py-1 rounded-full bg-white dark:bg-forest-900 border border-skyice dark:border-skyice/15 text-moss dark:text-skyice">Syncing...</span>
-              <button id="reload-repos-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 hover:border-meadow transition">Refresh</button>
+              <span id="gh-api-status" class="text-xs px-2.5 py-1 rounded-full bg-white dark:bg-canopy-900 border border-skyfresh dark:border-skyfresh/20 text-canopy dark:text-skyfresh">Syncing...</span>
+              <button id="reload-repos-btn" class="interactive-target px-3 py-1.5 rounded-xl text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime transition">Refresh</button>
             </div>
           </div>
           <div id="live-repo-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="col-span-full text-sm text-forest-800/65 dark:text-cloud/65 py-6 text-center rounded-2xl border border-dashed border-skyice dark:border-skyice/15">
+            <div class="col-span-full text-sm text-black/65 dark:text-mist/65 py-6 text-center rounded-2xl border border-dashed border-skyfresh dark:border-skyfresh/20 bg-white/60 dark:bg-canopy-900/50">
               Loading public repositories from GitHub API...
             </div>
           </div>
@@ -483,148 +686,170 @@
     </section>
 
     <!-- ==================== RESEARCH & PUBLICATIONS ==================== -->
-    <section id="research" class="py-20 border-t border-skyice/70 dark:border-skyice/10 bg-grid-pattern">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-forest-800 dark:text-cloud">Research &amp; Publications</h2>
+    <section id="research" class="py-20 border-t border-skyfresh/80 dark:border-skyfresh/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-canopy dark:text-sunlime">Academic Output</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-black dark:text-mist">Research &amp; Publications</h2>
+        </div>
 
-        <div class="rounded-2xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-6 sm:p-8 shadow-sm">
+        <div class="smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-6 sm:p-8 shadow-sm">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            <div class="md:col-span-1 text-lg font-extrabold text-moss dark:text-meadow">01</div>
+            <div class="md:col-span-1 text-lg font-extrabold text-canopy dark:text-sunlime">01</div>
             <div class="md:col-span-11 space-y-3">
               <div class="flex flex-wrap items-center gap-2.5 text-xs">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-meadow/20 text-forest-800 dark:text-meadow border border-meadow/40 font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-meadow"></span> Published
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sunlime/60 dark:bg-sunlime/15 text-black dark:text-sunlime border border-canopy/25 dark:border-sunlime/40 font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-canopy dark:bg-sunlime"></span> Published
                 </span>
-                <span class="text-forest-800/65 dark:text-cloud/65">Journal article · 10 August 2026</span>
+                <span class="text-black/65 dark:text-mist/65">Journal Article · 10 August 2026</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-forest-800 dark:text-cloud leading-snug">
-                Analysis of the Rupiah's Performance Against Global Currencies Using an X Control Chart
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-black dark:text-mist leading-snug">
+                Analysis of the Rupiah's Performance Against Global Currencies Using an X̄ Control Chart
               </h3>
-              <p class="text-xs sm:text-sm text-forest-800/75 dark:text-cloud/75">
-                Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, <strong class="text-forest-800 dark:text-cloud font-bold">Muhamad Fadhli Alfarizi</strong>
+              <p class="text-xs sm:text-sm text-black/75 dark:text-mist/75">
+                Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, <strong class="text-black dark:text-mist font-bold">Muhamad Fadhli Alfarizi</strong>
               </p>
-              <p class="text-xs italic text-moss dark:text-skyice/85">
-                BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70
+              <p class="text-xs italic text-canopy dark:text-skyfresh font-medium">
+                BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70 · Seminar Nasional Statistika Aktuaria V (2026)
               </p>
-              <p class="text-sm text-forest-800/80 dark:text-cloud/75 leading-relaxed max-w-3xl">
-                Monthly exchange rates for 155 currencies from April 2021 to April 2026 are analyzed with control charts and standardized comparisons to assess the rupiah's position.
+              <p class="text-sm text-black/80 dark:text-mist/75 leading-relaxed max-w-3xl">
+                Applied Z-score standardization and X̄ Control Charts to monthly exchange rates for 155 global currencies from April 2021 to April 2026 to assess the Indonesian Rupiah's relative position and stability.
               </p>
+              <div class="pt-1">
+                <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 text-xs font-bold text-canopy dark:text-sunlime underline underline-offset-4 hover:opacity-80 transition">
+                  <span>Read full article on BIAStatistics</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ACHIEVEMENTS & RECOGNITION ==================== -->
-    <section id="achievements" class="py-20 border-t border-skyice/70 dark:border-skyice/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-forest-800 dark:text-cloud">Achievements &amp; Leadership</h2>
+    <!-- ==================== ACHIEVEMENTS & SWIPEABLE COVERFLOW CERTIFICATES ==================== -->
+    <section id="achievements" class="py-20 border-t border-skyfresh/80 dark:border-skyfresh/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
+        <div class="space-y-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-canopy dark:text-sunlime">Credentials</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-black dark:text-mist">Achievements &amp; Certificates</h2>
+        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <!-- Timeline -->
-          <div class="lg:col-span-6 space-y-6">
-            <div class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice">Milestones</div>
-            <div class="space-y-6 border-l-2 border-skyice dark:border-skyice/20 pl-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Achievements Timeline -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-skyfresh">Achievements</div>
+            <div class="space-y-6 border-l-2 border-skyfresh dark:border-skyfresh/20 pl-5">
               <div class="relative">
-                <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-meadow ring-4 ring-cloud dark:ring-forest-950"></span>
-                <div class="text-xs font-bold text-moss dark:text-meadow">2026</div>
-                <div class="font-bold text-base text-forest-800 dark:text-cloud mt-0.5">Published Co-Author — BIAStatistics Special Issue</div>
-                <div class="text-xs text-forest-800/70 dark:text-cloud/70 mt-0.5">Vol. 6 No. 2, pp. 63–70 · X Control Chart Analysis of Rupiah Exchange Rates</div>
+                <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-canopy dark:bg-sunlime ring-4 ring-mist dark:ring-black"></span>
+                <div class="text-xs font-bold text-canopy dark:text-sunlime">2025</div>
+                <div class="font-bold text-base text-black dark:text-mist mt-0.5">Putra Himpunan Mahasiswa Statistika Intelegensia</div>
+                <div class="text-xs text-black/70 dark:text-mist/70 mt-0.5">Selected as representative of the Statistics student community at FMIPA Unpad.</div>
+                <button data-goto-cert="0" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-black dark:hover:text-sunlime transition">See proof</button>
               </div>
+
               <div class="relative">
-                <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-forest-800 dark:bg-skyice ring-4 ring-cloud dark:ring-forest-950"></span>
-                <div class="text-xs font-bold text-moss dark:text-skyice">Leadership</div>
-                <div class="font-bold text-base text-forest-800 dark:text-cloud mt-0.5">President (Ketua BE), Himasta FMIPA Unpad</div>
-                <div class="text-xs text-forest-800/70 dark:text-cloud/70 mt-0.5">Kabinet Madya Prakarsa · Directed 121 student officers across academic and strategic programs</div>
+                <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-skyfresh dark:bg-skyfresh ring-4 ring-mist dark:ring-black border border-canopy"></span>
+                <div class="text-xs font-bold text-canopy dark:text-skyfresh">2026</div>
+                <div class="font-bold text-base text-black dark:text-mist mt-0.5">Published Co-Author — BIAStatistics &amp; SNSA V</div>
+                <div class="text-xs text-black/70 dark:text-mist/70 mt-0.5">Vol. 6 No. 2, pp. 63–70 · X̄ Control Chart study on 155 global currencies.</div>
+                <button data-goto-cert="1" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-black dark:hover:text-sunlime transition">See proof</button>
               </div>
+
               <div class="relative">
-                <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-meadow ring-4 ring-cloud dark:ring-forest-950"></span>
-                <div class="text-xs font-bold text-moss dark:text-meadow">Award</div>
-                <div class="font-bold text-base text-forest-800 dark:text-cloud mt-0.5">Putra Himasta Intelegensia</div>
-                <div class="text-xs text-forest-800/70 dark:text-cloud/70 mt-0.5">Himpunan Mahasiswa Statistika FMIPA Universitas Padjadjaran</div>
+                <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-canopy dark:bg-sunlime ring-4 ring-mist dark:ring-black"></span>
+                <div class="text-xs font-bold text-canopy dark:text-sunlime">2022 &amp; 2023</div>
+                <div class="font-bold text-base text-black dark:text-mist mt-0.5">Delegate, National Science Olympiad (OSN) — Economics</div>
+                <div class="text-xs text-black/70 dark:text-mist/70 mt-0.5">Represented SMA PKP Jakarta Islamic School in two consecutive National Science Olympiads.</div>
+                <button data-goto-cert="2" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-black dark:hover:text-sunlime transition">See proof</button>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-skyfresh dark:bg-skyfresh ring-4 ring-mist dark:ring-black border border-canopy"></span>
+                <div class="text-xs font-bold text-canopy dark:text-skyfresh">2025 – 2026</div>
+                <div class="font-bold text-base text-black dark:text-mist mt-0.5">Chairperson, BE Himasta FMIPA Unpad</div>
+                <div class="text-xs text-black/70 dark:text-mist/70 mt-0.5">Led 123 executive board members and oversaw 61 strategic work programs.</div>
+                <button data-goto-cert="3" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-black dark:hover:text-sunlime transition">See proof</button>
               </div>
             </div>
           </div>
 
-          <!-- Interactive Highlight Carousel -->
-          <div class="lg:col-span-6 space-y-4">
+          <!-- Right Fluid 3-Card Coverflow Certificate Slider (Swipe / Drag / Click Side Cards / Arrows) -->
+          <div class="lg:col-span-7 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-moss dark:text-skyice">Spotlight Card</span>
-              <div class="flex items-center gap-2">
-                <button id="prev-slide" aria-label="Previous highlight" class="w-8 h-8 rounded-full border border-skyice dark:border-skyice/20 bg-white dark:bg-forest-900 hover:border-meadow flex items-center justify-center transition">
-                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                </button>
-                <span id="slide-counter" class="text-xs font-semibold text-moss dark:text-skyice/80">1 / 3</span>
-                <button id="next-slide" aria-label="Next highlight" class="w-8 h-8 rounded-full border border-skyice dark:border-skyice/20 bg-white dark:bg-forest-900 hover:border-meadow flex items-center justify-center transition">
-                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </button>
-              </div>
+              <span class="text-xs font-bold uppercase tracking-wider text-canopy dark:text-skyfresh">Certificates (Drag or Click to Slide)</span>
+              <span id="cert-counter" class="text-xs font-bold text-canopy dark:text-sunlime">1 / 4</span>
             </div>
 
-            <div class="rounded-2xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-6 shadow-sm space-y-5">
-              <div id="slide-visual" class="h-44 rounded-xl bg-gradient-to-br from-forest-800 via-moss to-meadow p-6 flex flex-col justify-between text-cloud">
-                <span id="slide-tag" class="inline-flex self-start px-2.5 py-1 rounded-full text-[11px] font-bold bg-cloud/15 text-skyice backdrop-blur-sm">AWARD</span>
-                <div>
-                  <div id="slide-banner-title" class="text-xl font-extrabold leading-tight">Putra Himasta Intelegensia</div>
-                  <div id="slide-banner-sub" class="text-xs text-skyice/90 mt-1">FMIPA Universitas Padjadjaran</div>
-                </div>
-              </div>
-              <div class="space-y-1.5">
-                <h3 id="slide-title" class="font-bold text-base text-forest-800 dark:text-cloud">Putra Himasta Intelegensia</h3>
-                <p id="slide-desc" class="text-xs text-forest-800/75 dark:text-cloud/75 leading-relaxed">
-                  Awarded for academic excellence, analytical capability, and intellectual contribution within Himasta FMIPA Unpad.
-                </p>
-              </div>
+            <div class="relative">
+              <!-- Left / Right Arrows -->
+              <button id="prev-cert" aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-skyfresh dark:border-skyfresh/25 bg-white/95 dark:bg-black/90 hover:border-canopy dark:hover:border-sunlime text-black dark:text-mist shadow-lg flex items-center justify-center transition">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+              <button id="next-cert" aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-skyfresh dark:border-skyfresh/25 bg-white/95 dark:bg-black/90 hover:border-canopy dark:hover:border-sunlime text-black dark:text-mist shadow-lg flex items-center justify-center transition">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </button>
+
+              <!-- 3D Coverflow Track -->
+              <div id="cert-stage" class="cert-stage relative h-[355px] sm:h-[375px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
             </div>
+
+            <!-- Dots -->
+            <div id="cert-dots" class="flex items-center justify-center gap-2"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTACT CTA CARD ==================== -->
-    <section id="contact" class="py-20 border-t border-skyice/70 dark:border-skyice/10">
-      <div class="max-w-5xl mx-auto px-5 sm:px-8">
-        <div class="rounded-3xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-8 sm:p-14 text-center shadow-sm space-y-6">
-          <h2 class="text-3xl sm:text-5xl font-black tracking-tight text-forest-800 dark:text-cloud leading-tight">
-            Let's work with<br />data that matters.
+    <!-- ==================== COLLABORATION CONTACT CTA CARD ==================== -->
+    <section id="contact" class="py-20 border-t border-skyfresh/80 dark:border-skyfresh/10">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+        <div class="rounded-3xl border border-skyfresh dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-8 sm:p-14 text-center shadow-md space-y-6 relative overflow-hidden">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-canopy via-sunlime to-skyfresh"></div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-sunlime/55 dark:bg-sunlime/15 text-black dark:text-sunlime border border-canopy/20 dark:border-sunlime/35">
+            <span class="w-2 h-2 rounded-full bg-canopy dark:bg-sunlime"></span>
+            Open to Collaborate
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-black dark:text-mist leading-tight">
+            Let's collaborate and build<br />something meaningful together.
           </h2>
-          <p class="text-sm sm:text-base text-forest-800/70 dark:text-cloud/70 max-w-lg mx-auto">
-            Open to data analytics internships, statistical research collaborations, and quantitative projects. Email is the fastest way to reach me.
+          <p class="text-sm sm:text-base text-black/70 dark:text-mist/75 max-w-xl mx-auto">
+            Always open to data analytics internships, statistical research partnerships, and collaborative projects. Drop an email and let's start the conversation.
           </p>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <a href="mailto:alfarizifadhli20@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-forest-800 hover:bg-moss dark:bg-meadow dark:hover:bg-meadow/90 text-cloud dark:text-forest-950 transition">
+            <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-black transition shadow-sm">
               <i data-lucide="mail" class="w-4 h-4"></i>
-              <span>Email me</span>
+              <span>Start a Conversation</span>
             </a>
-            <button id="copy-email-btn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-skyice dark:border-skyice/20 hover:border-meadow text-forest-800 dark:text-cloud transition">
+            <button id="copy-email-btn" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-mist dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-black dark:text-mist transition">
               <i data-lucide="copy" class="w-4 h-4"></i>
               <span>Copy email</span>
             </button>
           </div>
 
-          <div class="text-xs text-moss dark:text-skyice/75 font-medium">alfarizifadhli20@gmail.com</div>
+          <div class="text-xs text-canopy dark:text-skyfresh/85 font-semibold">alfarizifadhli20@gmail.com</div>
 
-          <div class="pt-6 border-t border-skyice/70 dark:border-skyice/10 flex flex-wrap items-center justify-center gap-3">
-            <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="card-lift flex items-center gap-3 px-4 py-3 rounded-xl border border-skyice dark:border-skyice/15 bg-cloud/60 dark:bg-forest-850 hover:border-meadow text-left min-w-[165px]">
-              <i data-lucide="linkedin" class="w-5 h-5 text-forest-800 dark:text-skyice shrink-0"></i>
+          <div class="pt-6 border-t border-skyfresh dark:border-skyfresh/10 flex flex-wrap items-center justify-center gap-3">
+            <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target smooth-card flex items-center gap-3 px-4 py-3 rounded-xl border border-skyfresh dark:border-skyfresh/15 bg-mist dark:bg-canopy-850 hover:border-canopy dark:hover:border-sunlime text-left min-w-[165px]">
+              <i data-lucide="linkedin" class="w-5 h-5 text-canopy dark:text-skyfresh shrink-0"></i>
               <div>
-                <div class="text-xs font-bold text-forest-800 dark:text-cloud">LinkedIn</div>
-                <div class="text-[11px] text-moss dark:text-cloud/65">fadhlialfarizi</div>
+                <div class="text-xs font-bold text-black dark:text-mist">LinkedIn</div>
+                <div class="text-[11px] text-canopy dark:text-mist/65">fadhlialfarizi</div>
               </div>
             </a>
-            <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="card-lift flex items-center gap-3 px-4 py-3 rounded-xl border border-skyice dark:border-skyice/15 bg-cloud/60 dark:bg-forest-850 hover:border-meadow text-left min-w-[165px]">
-              <i data-lucide="github" class="w-5 h-5 text-forest-800 dark:text-meadow shrink-0"></i>
+            <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target smooth-card flex items-center gap-3 px-4 py-3 rounded-xl border border-skyfresh dark:border-skyfresh/15 bg-mist dark:bg-canopy-850 hover:border-canopy dark:hover:border-sunlime text-left min-w-[165px]">
+              <i data-lucide="github" class="w-5 h-5 text-canopy dark:text-sunlime shrink-0"></i>
               <div>
-                <div class="text-xs font-bold text-forest-800 dark:text-cloud">GitHub</div>
-                <div class="text-[11px] text-moss dark:text-cloud/65">Muhamad-Fadhli-Alfarizi</div>
+                <div class="text-xs font-bold text-black dark:text-mist">GitHub</div>
+                <div class="text-[11px] text-canopy dark:text-mist/65">Muhamad-Fadhli-Alfarizi</div>
               </div>
             </a>
-            <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="card-lift flex items-center gap-3 px-4 py-3 rounded-xl border border-skyice dark:border-skyice/15 bg-cloud/60 dark:bg-forest-850 hover:border-meadow text-left min-w-[165px]">
-              <i data-lucide="instagram" class="w-5 h-5 text-forest-800 dark:text-skyice shrink-0"></i>
+            <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target smooth-card flex items-center gap-3 px-4 py-3 rounded-xl border border-skyfresh dark:border-skyfresh/15 bg-mist dark:bg-canopy-850 hover:border-canopy dark:hover:border-sunlime text-left min-w-[165px]">
+              <i data-lucide="instagram" class="w-5 h-5 text-canopy dark:text-skyfresh shrink-0"></i>
               <div>
-                <div class="text-xs font-bold text-forest-800 dark:text-cloud">Instagram</div>
-                <div class="text-[11px] text-moss dark:text-cloud/65">@fadhlialfarizi</div>
+                <div class="text-xs font-bold text-black dark:text-mist">Instagram</div>
+                <div class="text-[11px] text-canopy dark:text-mist/65">@fadhlialfarizi</div>
               </div>
             </a>
           </div>
@@ -633,46 +858,83 @@
     </section>
   </main>
 
-  <footer class="py-8 text-center text-xs text-moss dark:text-cloud/50 border-t border-skyice/60 dark:border-skyice/10">
+  <footer class="py-8 text-center text-xs text-canopy dark:text-mist/55 border-t border-skyfresh/80 dark:border-skyfresh/10">
     © 2026 Muhamad Fadhli Alfarizi · Statistics, Universitas Padjadjaran
   </footer>
 
+  <!-- Certificate Preview Modal -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-cert-badge" class="text-[11px] font-bold uppercase tracking-wider text-canopy dark:text-sunlime">CERTIFICATE</span>
+          <h3 id="modal-cert-title" class="text-lg font-extrabold text-black dark:text-mist mt-0.5">Title</h3>
+          <p id="modal-cert-org" class="text-xs text-canopy dark:text-skyfresh/80 mt-0.5">Org</p>
+        </div>
+        <button id="close-cert-modal" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-skyfresh/40 dark:hover:bg-canopy-800 text-black dark:text-mist">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-cert-img-wrap" class="hidden rounded-xl overflow-hidden border border-skyfresh dark:border-skyfresh/15">
+        <img id="modal-cert-img" src="" alt="Certificate full view" class="w-full h-auto" />
+      </div>
+      <p id="modal-cert-desc" class="text-sm text-black/80 dark:text-mist/80 leading-relaxed"></p>
+      <div class="flex items-center justify-between pt-2 border-t border-skyfresh dark:border-skyfresh/10">
+        <span id="modal-cert-file-hint" class="text-[11px] text-canopy dark:text-skyfresh/70"></span>
+        <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg text-xs font-bold bg-canopy dark:bg-sunlime text-mist dark:text-black">Open File</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Scroll to Top Button -->
-  <button id="scroll-top-btn" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full border border-skyice dark:border-skyice/20 bg-white dark:bg-forest-900 hover:border-meadow text-forest-800 dark:text-cloud shadow-lg flex items-center justify-center transition">
+  <button id="scroll-top-btn" aria-label="Scroll to top" class="interactive-target fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full border border-skyfresh dark:border-skyfresh/25 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime text-canopy dark:text-sunlime shadow-lg flex items-center justify-center transition">
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </button>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-forest-800 dark:bg-meadow text-cloud dark:text-forest-950 text-xs font-bold shadow-lg"></div>
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-canopy dark:bg-sunlime text-mist dark:text-black text-xs font-bold shadow-lg"></div>
 
   <script>
     const GITHUB_USERNAME = 'Muhamad-Fadhli-Alfarizi';
 
-    const SLIDES = [
+    // Drop your real certificate images/PDFs into a "certificates/" folder in your repository
+    // with the filenames below and they will automatically render inside the Coverflow slider.
+    const CERTIFICATES = [
       {
-        tag: 'AWARD',
-        bannerTitle: 'Putra Himasta Intelegensia',
-        bannerSub: 'Himasta FMIPA Universitas Padjadjaran',
-        title: 'Putra Himasta Intelegensia',
-        desc: 'Awarded for academic excellence, analytical capability, and intellectual contribution within Himasta FMIPA Unpad.'
+        badge: 'AWARD · 2025',
+        title: 'Putra Himpunan Mahasiswa Statistika Intelegensia',
+        org: 'Himasta FMIPA Universitas Padjadjaran · 2025',
+        desc: 'Selected as Putra Himasta Intelegensia representing the Statistics student community at FMIPA Universitas Padjadjaran.',
+        image: 'certificates/putra-himasta-2025.jpg',
+        pdf: 'certificates/putra-himasta-2025.pdf'
       },
       {
-        tag: 'PUBLICATION · 2026',
-        bannerTitle: 'BIAStatistics Special Issue',
-        bannerSub: 'Vol. 6 No. 2, pp. 63–70 · 10 August 2026',
-        title: 'Co-Author — Rupiah X Control Chart Research',
-        desc: 'Analyzed monthly exchange rates across 155 global currencies (April 2021–April 2026) using X Control Charts and standardized comparisons.'
+        badge: 'PUBLICATION · 2026',
+        title: 'BIAStatistics Vol. 6 No. 2 & SNSA V',
+        org: 'Department of Statistics, Unpad · 10 Aug 2026',
+        desc: 'Co-authored published research analyzing 155 global currencies (2021–2026) with Z-score standardization and X̄ Control Charts.',
+        image: 'certificates/biastatistics-2026.jpg',
+        pdf: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365'
       },
       {
-        tag: 'LEADERSHIP',
-        bannerTitle: 'President of BE Himasta',
-        bannerSub: 'Kabinet Madya Prakarsa · 121 Officers',
-        title: 'Ketua BE Himasta FMIPA Unpad',
-        desc: 'Led 121 student officers across organizational governance, strategic planning, and academic-community initiatives.'
+        badge: 'OLYMPIAD · 2022–2023',
+        title: 'National Science Olympiad (OSN) — Economics',
+        org: 'SMA PKP Jakarta Islamic School · 2022 & 2023',
+        desc: 'Represented SMA PKP Jakarta Islamic School as a delegate in the National Science Olympiad in Economics for two consecutive years.',
+        image: 'certificates/osn-economics.jpg',
+        pdf: 'certificates/osn-economics.pdf'
+      },
+      {
+        badge: 'LEADERSHIP · 2025–2026',
+        title: 'Chairperson — BE Himasta FMIPA Unpad',
+        org: 'Universitas Padjadjaran · 123 Board Members',
+        desc: 'Led 123 executive board members across all departments and oversaw 61 strategic work programs including Statistics Day and Munas IHMSI XVIII.',
+        image: 'certificates/chairperson-himasta.jpg',
+        pdf: 'certificates/chairperson-himasta.pdf'
       }
     ];
 
-    let slideIndex = 0;
+    let certIndex = 0;
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -706,14 +968,205 @@
       document.body.removeChild(ta);
     }
 
-    function renderSlide() {
-      const s = SLIDES[slideIndex];
-      document.getElementById('slide-tag').textContent = s.tag;
-      document.getElementById('slide-banner-title').textContent = s.bannerTitle;
-      document.getElementById('slide-banner-sub').textContent = s.bannerSub;
-      document.getElementById('slide-title').textContent = s.title;
-      document.getElementById('slide-desc').textContent = s.desc;
-      document.getElementById('slide-counter').textContent = (slideIndex + 1) + ' / ' + SLIDES.length;
+    /* Smooth Cursor-Following Motion */
+    function initCursorMotion() {
+      const aura = document.getElementById('cursor-aura');
+      const dot = document.getElementById('cursor-dot');
+      if (!aura || !dot) return;
+
+      let targetX = window.innerWidth / 2;
+      let targetY = window.innerHeight / 2;
+      let auraX = targetX, auraY = targetY;
+      let dotX = targetX, dotY = targetY;
+      let active = false;
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!active) {
+          active = true;
+          aura.style.opacity = '1';
+          dot.style.opacity = '0.9';
+        }
+      });
+
+      document.addEventListener('pointerleave', () => {
+        active = false;
+        aura.style.opacity = '0';
+        dot.style.opacity = '0';
+      });
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, .interactive-target, .cert-item')) {
+          dot.classList.add('hovering');
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest('a, button, .interactive-target, .cert-item')) {
+          dot.classList.remove('hovering');
+        }
+      });
+
+      function tick() {
+        auraX += (targetX - auraX) * 0.08;
+        auraY += (targetY - auraY) * 0.08;
+        dotX += (targetX - dotX) * 0.24;
+        dotY += (targetY - dotY) * 0.24;
+        aura.style.transform = `translate3d(${auraX - 210}px, ${auraY - 210}px, 0)`;
+        dot.style.transform = `translate3d(${dotX - 5}px, ${dotY - 5}px, 0)`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* Scroll-Reveal Animations */
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach((el) => io.observe(el));
+    }
+
+    /* Fluid 3-Card Coverflow Certificate Slider */
+    function buildCoverflow() {
+      const stage = document.getElementById('cert-stage');
+      stage.innerHTML = CERTIFICATES.map((c, idx) => `
+        <div data-cert-idx="${idx}" class="cert-item rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 p-4 shadow-xl space-y-3 cursor-pointer">
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-skyfresh/80 dark:border-skyfresh/15 bg-gradient-to-br from-canopy via-canopy-700 to-black flex flex-col justify-between p-4 text-mist">
+            <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-cover" />
+            <div data-cert-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/45 text-sunlime border border-sunlime/40">${c.badge}</span>
+                <span class="text-sunlime text-xs font-extrabold">★</span>
+              </div>
+              <div class="space-y-0.5">
+                <div class="text-[10px] uppercase tracking-widest text-skyfresh/90">Certificate of Recognition</div>
+                <div class="font-display text-base font-extrabold leading-snug line-clamp-2">${c.title}</div>
+                <div class="text-[11px] text-skyfresh">${c.org}</div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-display font-bold text-sm text-black dark:text-mist line-clamp-1">${c.title}</h3>
+            <p class="text-[11px] text-canopy dark:text-skyfresh/80 line-clamp-1">${c.org}</p>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button data-open-modal="${idx}" class="open-cert-modal-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-skyfresh dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-black dark:text-mist transition">
+              Preview Details
+            </button>
+            <span class="text-[10px] font-semibold text-canopy dark:text-skyfresh/70">Slide ${idx + 1}/${CERTIFICATES.length}</span>
+          </div>
+        </div>
+      `).join('');
+
+      CERTIFICATES.forEach((_, idx) => {
+        const img = stage.querySelector(`[data-cert-img="${idx}"]`);
+        const fb = stage.querySelector(`[data-cert-fb="${idx}"]`);
+        if (img && fb) {
+          img.addEventListener('load', () => {
+            img.classList.remove('hidden');
+            fb.classList.add('hidden');
+          });
+          img.addEventListener('error', () => {
+            img.classList.add('hidden');
+            fb.classList.remove('hidden');
+          });
+        }
+      });
+
+      updateCoverflow();
+    }
+
+    function updateCoverflow() {
+      const total = CERTIFICATES.length;
+      const cards = document.querySelectorAll('.cert-item');
+      cards.forEach((card, idx) => {
+        let offset = idx - certIndex;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        if (offset === 0) {
+          card.style.transform = 'translateX(-50%) translateY(12px) scale(1) rotateY(0deg)';
+          card.style.opacity = '1';
+          card.style.zIndex = '20';
+          card.style.filter = 'none';
+          card.style.pointerEvents = 'auto';
+        } else if (offset === -1) {
+          card.style.transform = 'translateX(-92%) translateY(26px) scale(0.84) rotateY(14deg)';
+          card.style.opacity = '0.58';
+          card.style.zIndex = '10';
+          card.style.filter = 'blur(0.4px)';
+          card.style.pointerEvents = 'auto';
+        } else if (offset === 1) {
+          card.style.transform = 'translateX(-8%) translateY(26px) scale(0.84) rotateY(-14deg)';
+          card.style.opacity = '0.58';
+          card.style.zIndex = '10';
+          card.style.filter = 'blur(0.4px)';
+          card.style.pointerEvents = 'auto';
+        } else {
+          card.style.transform = 'translateX(-50%) translateY(36px) scale(0.72)';
+          card.style.opacity = '0';
+          card.style.zIndex = '1';
+          card.style.pointerEvents = 'none';
+        }
+      });
+
+      document.getElementById('cert-counter').textContent = (certIndex + 1) + ' / ' + total;
+      const dots = document.getElementById('cert-dots');
+      dots.innerHTML = CERTIFICATES.map((_, idx) => `
+        <button data-dot-idx="${idx}" aria-label="Go to certificate ${idx + 1}" class="cert-dot h-2 rounded-full transition-all ${idx === certIndex ? 'w-6 bg-canopy dark:bg-sunlime' : 'w-2 bg-skyfresh dark:bg-skyfresh/25'}"></button>
+      `).join('');
+    }
+
+    function openCertModal(idx) {
+      const c = CERTIFICATES[idx];
+      if (!c) return;
+      document.getElementById('modal-cert-badge').textContent = c.badge;
+      document.getElementById('modal-cert-title').textContent = c.title;
+      document.getElementById('modal-cert-org').textContent = c.org;
+      document.getElementById('modal-cert-desc').textContent = c.desc;
+      document.getElementById('modal-cert-file-hint').textContent = 'Image slot: ' + c.image;
+
+      const wrap = document.getElementById('modal-cert-img-wrap');
+      const mImg = document.getElementById('modal-cert-img');
+      wrap.classList.add('hidden');
+      if (c.image) {
+        mImg.onload = () => wrap.classList.remove('hidden');
+        mImg.onerror = () => wrap.classList.add('hidden');
+        mImg.src = c.image;
+      }
+
+      const pdfBtn = document.getElementById('modal-cert-pdf');
+      if (c.pdf) {
+        pdfBtn.href = c.pdf;
+        pdfBtn.classList.remove('hidden');
+      } else {
+        pdfBtn.classList.add('hidden');
+      }
+
+      document.getElementById('cert-modal').classList.remove('hidden');
+    }
+
+    function filterOrgs(cat) {
+      document.querySelectorAll('.org-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.orgFilter === cat);
+      });
+      document.querySelectorAll('.org-card').forEach((card) => {
+        const show = cat === 'all' || card.dataset.orgCat === cat;
+        card.classList.toggle('hidden', !show);
+      });
     }
 
     async function loadGitHubRepos() {
@@ -728,32 +1181,32 @@
         statusEl.textContent = 'Live GitHub API';
 
         if (!Array.isArray(repos) || repos.length === 0) {
-          grid.innerHTML = '<div class="col-span-full text-sm text-forest-800/65 dark:text-cloud/65 py-6 text-center rounded-2xl border border-dashed border-skyice dark:border-skyice/15">No public repositories found yet.</div>';
+          grid.innerHTML = '<div class="col-span-full text-sm text-black/65 dark:text-mist/65 py-6 text-center rounded-2xl border border-dashed border-skyfresh dark:border-skyfresh/20">No public repositories found yet.</div>';
           return;
         }
 
         grid.innerHTML = repos.slice(0, 6).map((r) => `
-          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="card-lift rounded-2xl border border-skyice dark:border-skyice/15 bg-white dark:bg-forest-900 p-5 flex flex-col justify-between gap-4 hover:border-meadow shadow-sm">
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="interactive-target smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-5 flex flex-col justify-between gap-4 hover:border-canopy dark:hover:border-sunlime shadow-sm">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm text-forest-800 dark:text-cloud truncate">${r.name}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-skyice/60 dark:bg-forest-800 text-forest-800 dark:text-skyice shrink-0">${r.language || 'Repo'}</span>
+                <span class="font-bold text-sm text-black dark:text-mist truncate">${r.name}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-skyfresh/70 dark:bg-canopy/45 text-canopy dark:text-skyfresh shrink-0">${r.language || 'Repo'}</span>
               </div>
-              <p class="text-xs text-forest-800/75 dark:text-cloud/70 line-clamp-2 leading-relaxed">
+              <p class="text-xs text-black/75 dark:text-mist/70 line-clamp-2 leading-relaxed">
                 ${r.description || 'Public repository on GitHub.'}
               </p>
             </div>
-            <div class="flex items-center justify-between text-xs text-moss dark:text-skyice/75 pt-3 border-t border-skyice/60 dark:border-skyice/10">
+            <div class="flex items-center justify-between text-xs text-canopy dark:text-skyfresh/80 pt-3 border-t border-skyfresh/70 dark:border-skyfresh/10">
               <span>★ ${r.stargazers_count || 0} · ⑂ ${r.forks_count || 0}</span>
-              <span class="font-semibold text-forest-800 dark:text-meadow">View →</span>
+              <span class="font-bold text-canopy dark:text-sunlime">View →</span>
             </div>
           </a>
         `).join('');
       } catch (err) {
         statusEl.textContent = 'Offline Preview';
         grid.innerHTML = `
-          <div class="col-span-full text-xs text-forest-800/70 dark:text-cloud/70 py-6 px-4 text-center rounded-2xl border border-dashed border-skyice dark:border-skyice/15">
-            Live repository feed will automatically populate when opened on GitHub Pages (<a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-moss dark:text-meadow">View GitHub Profile</a>).
+          <div class="col-span-full text-xs text-black/70 dark:text-mist/70 py-6 px-4 text-center rounded-2xl border border-dashed border-skyfresh dark:border-skyfresh/20 bg-white/70 dark:bg-canopy-900/50">
+            Live repository feed will automatically populate on GitHub Pages (<a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-canopy dark:text-sunlime">View GitHub Profile</a>).
           </div>
         `;
       }
@@ -762,22 +1215,21 @@
     function initPortfolio() {
       if (window.lucide) lucide.createIcons();
 
-      // Portrait fallback if offline
       const img = document.getElementById('hero-avatar');
       img.addEventListener('error', () => {
         img.classList.add('hidden');
         document.getElementById('hero-avatar-fallback').classList.remove('hidden');
       });
 
-      // Restore theme (default: dark editorial like reference, toggleable to #F0F9FF light)
+      // Default: Light Mode (#F2FEFE), with Dark Mode toggle persisted safely
       try {
-        const saved = localStorage.getItem('fadhli_portfolio_theme');
-        if (saved === 'light') document.documentElement.classList.remove('dark');
+        const saved = localStorage.getItem('fadhli_light_primary_theme');
+        if (saved === 'dark') document.documentElement.classList.add('dark');
       } catch (e) {}
 
       document.getElementById('theme-toggle').addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
-        try { localStorage.setItem('fadhli_portfolio_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        try { localStorage.setItem('fadhli_light_primary_theme', isDark ? 'dark' : 'light'); } catch (e) {}
       });
 
       document.getElementById('mobile-menu-btn').addEventListener('click', () => {
@@ -788,14 +1240,77 @@
         link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
       });
 
-      document.getElementById('prev-slide').addEventListener('click', () => {
-        slideIndex = (slideIndex - 1 + SLIDES.length) % SLIDES.length;
-        renderSlide();
+      document.querySelectorAll('.org-pill').forEach((btn) => {
+        btn.addEventListener('click', () => filterOrgs(btn.dataset.orgFilter));
       });
 
-      document.getElementById('next-slide').addEventListener('click', () => {
-        slideIndex = (slideIndex + 1) % SLIDES.length;
-        renderSlide();
+      // Coverflow interactions: arrows, dots, click side card, drag/swipe
+      buildCoverflow();
+
+      document.getElementById('prev-cert').addEventListener('click', () => {
+        certIndex = (certIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
+        updateCoverflow();
+      });
+
+      document.getElementById('next-cert').addEventListener('click', () => {
+        certIndex = (certIndex + 1) % CERTIFICATES.length;
+        updateCoverflow();
+      });
+
+      document.getElementById('cert-dots').addEventListener('click', (e) => {
+        const dot = e.target.closest('.cert-dot');
+        if (dot) {
+          certIndex = Number(dot.dataset.dotIdx);
+          updateCoverflow();
+        }
+      });
+
+      const stage = document.getElementById('cert-stage');
+      stage.addEventListener('click', (e) => {
+        const modalBtn = e.target.closest('.open-cert-modal-btn');
+        if (modalBtn) {
+          e.stopPropagation();
+          openCertModal(Number(modalBtn.dataset.openModal));
+          return;
+        }
+        const card = e.target.closest('.cert-item');
+        if (card) {
+          const idx = Number(card.dataset.certIdx);
+          if (idx !== certIndex) {
+            certIndex = idx;
+            updateCoverflow();
+          }
+        }
+      });
+
+      // Drag / Swipe support on Coverflow
+      let dragStartX = null;
+      stage.addEventListener('pointerdown', (e) => { dragStartX = e.clientX; });
+      stage.addEventListener('pointerup', (e) => {
+        if (dragStartX === null) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 40) {
+          certIndex = dx < 0
+            ? (certIndex + 1) % CERTIFICATES.length
+            : (certIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
+          updateCoverflow();
+        }
+        dragStartX = null;
+      });
+
+      document.querySelectorAll('.see-proof-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          certIndex = Number(btn.dataset.gotoCert);
+          updateCoverflow();
+          showToast('Showing certificate #' + (certIndex + 1));
+        });
+      });
+
+      document.getElementById('close-cert-modal').addEventListener('click', () => {
+        document.getElementById('cert-modal').classList.add('hidden');
+      });
+      document.getElementById('cert-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'cert-modal') document.getElementById('cert-modal').classList.add('hidden');
       });
 
       document.getElementById('copy-email-btn').addEventListener('click', () => {
@@ -808,7 +1323,8 @@
 
       document.getElementById('reload-repos-btn').addEventListener('click', loadGitHubRepos);
 
-      renderSlide();
+      initCursorMotion();
+      initScrollReveal();
       loadGitHubRepos();
     }
 
