@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhamad Fadhli Alfarizi — Statistics &amp; Data Analysis Portfolio</title>
-  <meta name="description" content="Statistics undergraduate at Universitas Padjadjaran specializing in statistical modeling, exploratory data analysis, quality control, and organizational leadership." />
+  <title>Muhamad Fadhli Alfarizi — Statistics &amp; Data Analysis</title>
+  <meta name="description" content="Statistics undergraduate at Universitas Padjadjaran combining statistical modeling, exploratory data analysis, quality control, and organizational leadership." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -16,22 +16,23 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'IBM Plex Sans', 'system-ui', 'sans-serif'],
-            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Bricolage Grotesque', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           },
           colors: {
             plaster: '#ECECEC',
-            paper: '#F7F5F2',
+            paper: '#FAF8F5',
+            cream: '#F3EFEA',
             linen: '#D6CFC7',
             sand: '#C0AF9F',
             caramel: '#AA8F7A',
             espresso: {
               DEFAULT: '#5B4837',
-              700: '#49392B',
-              800: '#35291F',
-              900: '#231B14',
-              950: '#16120E'
+              700: '#4A3A2C',
+              800: '#362A20',
+              900: '#241C15',
+              950: '#16110D'
             }
           }
         }
@@ -40,57 +41,58 @@
   </script>
   <style>
     body {
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
     }
     h1, h2, h3, .font-display {
-      font-family: 'Space Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
+      font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
     }
     .font-mono-tabular {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Warm Architectural Plaster Canvas */
-    .canvas-backdrop {
+    /* Warm Natural Studio Canvas */
+    .studio-bg {
       position: fixed;
       inset: 0;
       z-index: -3;
       pointer-events: none;
       background:
-        radial-gradient(65% 45% at 15% 6%, rgba(214, 207, 199, 0.52) 0%, rgba(236, 236, 236, 0) 70%),
-        radial-gradient(50% 42% at 88% 14%, rgba(192, 175, 159, 0.25) 0%, rgba(236, 236, 236, 0) 68%),
+        radial-gradient(60% 48% at 10% 4%, rgba(214, 207, 199, 0.72) 0%, rgba(236, 236, 236, 0) 68%),
+        radial-gradient(48% 42% at 92% 16%, rgba(192, 175, 159, 0.36) 0%, rgba(236, 236, 236, 0) 66%),
+        radial-gradient(50% 45% at 50% 96%, rgba(170, 143, 122, 0.16) 0%, rgba(236, 236, 236, 0) 70%),
         #ECECEC;
     }
-    html.dark .canvas-backdrop {
+    html.dark .studio-bg {
       background:
-        radial-gradient(60% 45% at 14% 8%, rgba(91, 72, 55, 0.34) 0%, rgba(22, 18, 14, 0) 70%),
-        radial-gradient(48% 40% at 86% 18%, rgba(170, 143, 122, 0.14) 0%, rgba(22, 18, 14, 0) 65%),
-        #16120E;
+        radial-gradient(55% 45% at 12% 6%, rgba(91, 72, 55, 0.42) 0%, rgba(22, 17, 13, 0) 70%),
+        radial-gradient(45% 40% at 88% 18%, rgba(170, 143, 122, 0.18) 0%, rgba(22, 17, 13, 0) 65%),
+        #16110D;
     }
 
-    /* Cursor-Following Ambient Warm Spotlight */
+    /* Soft Organic Warm Cursor Glow */
     #cursor-glow {
       position: fixed;
       top: 0;
       left: 0;
-      width: 440px;
-      height: 440px;
+      width: 460px;
+      height: 460px;
       border-radius: 9999px;
       pointer-events: none;
       z-index: -2;
       opacity: 0;
       transform: translate3d(-50%, -50%, 0);
-      background: radial-gradient(circle, rgba(170, 143, 122, 0.22) 0%, rgba(192, 175, 159, 0.12) 42%, transparent 72%);
-      filter: blur(22px);
+      background: radial-gradient(circle, rgba(170, 143, 122, 0.24) 0%, rgba(192, 175, 159, 0.12) 45%, transparent 72%);
+      filter: blur(26px);
       transition: opacity 0.35s ease;
       will-change: transform;
     }
     html.dark #cursor-glow {
-      background: radial-gradient(circle, rgba(170, 143, 122, 0.20) 0%, rgba(91, 72, 55, 0.16) 44%, transparent 72%);
+      background: radial-gradient(circle, rgba(192, 175, 159, 0.18) 0%, rgba(91, 72, 55, 0.18) 44%, transparent 72%);
     }
 
-    /* Precision Cursor Dot + Elastic Trailing Ring */
+    /* Smooth Precision Cursor Dot + Elastic Ring */
     #cursor-dot {
       position: fixed;
       top: 0;
@@ -106,10 +108,10 @@
       transition: width 0.18s ease, height 0.18s ease, background-color 0.2s ease, opacity 0.25s ease;
       will-change: transform;
     }
-    html.dark #cursor-dot { background: #D6CFC7; }
+    html.dark #cursor-dot { background: #FAF8F5; }
     #cursor-dot.pressed {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       background: #AA8F7A;
     }
 
@@ -117,36 +119,34 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 9999px;
       pointer-events: none;
       z-index: 69;
-      border: 1.5px solid rgba(91, 72, 55, 0.45);
+      border: 1.5px solid rgba(91, 72, 55, 0.42);
       opacity: 0;
       transform: translate3d(-50%, -50%, 0);
       transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
       will-change: transform;
     }
-    html.dark #cursor-ring {
-      border-color: rgba(192, 175, 159, 0.5);
-    }
+    html.dark #cursor-ring { border-color: rgba(192, 175, 159, 0.52); }
     #cursor-ring.hovering {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-color: #5B4837;
-      background: rgba(170, 143, 122, 0.12);
+      background: rgba(170, 143, 122, 0.13);
     }
     html.dark #cursor-ring.hovering {
       border-color: #C0AF9F;
-      background: rgba(192, 175, 159, 0.12);
+      background: rgba(192, 175, 159, 0.14);
     }
     #cursor-ring.pressed {
       width: 26px;
       height: 26px;
     }
 
-    /* Subtle Expanding Click Ripple */
+    /* Tactile Expanding Click Ripple */
     .click-ripple {
       position: fixed;
       width: 16px;
@@ -155,82 +155,75 @@
       border: 1.5px solid rgba(91, 72, 55, 0.55);
       pointer-events: none;
       z-index: 68;
-      transform: translate(-50%, -50%) scale(0.4);
+      transform: translate(-50%, -50%) scale(0.35);
       animation: rippleOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    html.dark .click-ripple {
-      border-color: rgba(192, 175, 159, 0.6);
-    }
+    html.dark .click-ripple { border-color: rgba(192, 175, 159, 0.62); }
     @keyframes rippleOut {
-      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.75; }
-      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.78; }
+      100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
     }
 
-    /* Interactive 3D Tilt + Cursor Glint Surface */
-    .tilt-surface {
+    /* 3D Tilt + Warm Cursor Glint */
+    .tilt-card {
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease;
       will-change: transform;
     }
-    .tilt-surface::after {
+    .tilt-card::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(170, 143, 122, 0.16), transparent 65%);
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(170, 143, 122, 0.17), transparent 65%);
       transition: opacity 0.25s ease;
     }
-    .tilt-surface:hover::after {
-      opacity: 1;
-    }
+    .tilt-card:hover::after { opacity: 1; }
 
-    /* Magnetic Micro-Pull Buttons */
-    [data-magnetic] {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    /* Magnetic Buttons & Parallax Chips */
+    [data-magnetic], [data-parallax] {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
       will-change: transform;
     }
 
-    /* Accessible Focus & Tactile Press */
-    a:focus-visible,
-    button:focus-visible {
+    /* Accessible Focus & Press Feedback */
+    a:focus-visible, button:focus-visible {
       outline: 2px solid #5B4837;
       outline-offset: 2px;
-      border-radius: 0.5rem;
+      border-radius: 9999px;
     }
-    html.dark a:focus-visible,
-    html.dark button:focus-visible {
+    html.dark a:focus-visible, html.dark button:focus-visible {
       outline-color: #C0AF9F;
     }
-    button:active:not(:disabled),
-    a.interactive-target:active {
-      transform: scale(0.98);
+    button:active:not(:disabled), a.interactive-target:active {
+      transform: scale(0.975);
     }
 
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Target Highlight Flash when jumped from Hero Proof / Skill Bar */
+    /* Smooth Highlight Flash */
     .flash-highlight {
-      animation: sectionPulse 1.1s ease;
+      animation: sectionPulse 1.15s ease;
     }
     @keyframes sectionPulse {
       0% { box-shadow: 0 0 0 0 rgba(170, 143, 122, 0.45); }
-      60% { box-shadow: 0 0 0 10px rgba(170, 143, 122, 0); }
+      65% { box-shadow: 0 0 0 12px rgba(170, 143, 122, 0); }
       100% { box-shadow: 0 0 0 0 rgba(170, 143, 122, 0); }
     }
 
-    /* Large Editorial Coverflow Stage for Publications */
+    /* Coverflow Stages */
     .pub-stage {
       perspective: 1600px;
       touch-action: pan-y;
@@ -241,12 +234,11 @@
       top: 0;
       left: 50%;
       width: calc(100% - 1.5rem);
-      max-width: 820px;
+      max-width: 840px;
       transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, filter 0.42s ease;
       will-change: transform, opacity;
     }
 
-    /* Coverflow 3-Card Certificate Stage */
     .cert-stage {
       perspective: 1200px;
       touch-action: pan-y;
@@ -262,349 +254,435 @@
       will-change: transform, opacity;
     }
 
-    /* Filter & Skill Interactive Pills */
-    .org-pill.active,
-    .skill-btn.active {
+    /* Active Pills */
+    .org-pill.active, .skill-btn.active {
       background-color: #5B4837;
-      color: #F7F5F2;
+      color: #FAF8F5;
       border-color: #5B4837;
     }
-    html.dark .org-pill.active,
-    html.dark .skill-btn.active {
+    html.dark .org-pill.active, html.dark .skill-btn.active {
       background-color: #C0AF9F;
-      color: #16120E;
+      color: #16110D;
       border-color: #C0AF9F;
     }
 
-    /* Smooth Accordion Chevron */
-    .exp-chevron {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Active Certificate Timeline Item */
+    .cert-timeline-btn.active-item {
+      background-color: rgba(250, 248, 245, 0.95);
+      border-color: #AA8F7A;
     }
-    .exp-row[data-open="true"] .exp-chevron {
-      transform: rotate(180deg);
+    html.dark .cert-timeline-btn.active-item {
+      background-color: rgba(36, 28, 21, 0.95);
+      border-color: #C0AF9F;
     }
+
+    /* Accordion Chevron */
+    .exp-chevron { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .exp-card[data-open="true"] .exp-chevron { transform: rotate(180deg); }
 
     @media (hover: none), (pointer: coarse) {
       #cursor-glow, #cursor-dot, #cursor-ring { display: none !important; }
     }
   </style>
 </head>
-<body class="bg-plaster text-espresso-900 dark:bg-espresso-950 dark:text-plaster antialiased selection:bg-caramel/35 selection:text-espresso-900 dark:selection:bg-sand/35 dark:selection:text-white">
-  <div class="canvas-backdrop" aria-hidden="true"></div>
+<body class="bg-plaster text-espresso-900 dark:bg-espresso-950 dark:text-paper antialiased selection:bg-caramel/35 selection:text-espresso-950 dark:selection:bg-sand/35 dark:selection:text-white">
+  <div class="studio-bg" aria-hidden="true"></div>
 
   <!-- Cursor-Following Motion Layers -->
   <div id="cursor-glow" aria-hidden="true"></div>
   <div id="cursor-ring" aria-hidden="true"></div>
   <div id="cursor-dot" aria-hidden="true"></div>
 
-  <!-- Sticky Architectural Masthead -->
-  <header class="sticky top-0 z-40 border-b border-linen dark:border-espresso-800 bg-plaster/90 dark:bg-espresso-950/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="interactive-target flex items-center gap-3 min-w-0">
-        <span class="font-display w-9 h-9 rounded-lg bg-espresso dark:bg-sand text-paper dark:text-espresso-950 flex items-center justify-center text-sm font-bold tracking-tight shrink-0">
+  <!-- Floating Modern Frosted Pill Navbar -->
+  <header class="sticky top-3 z-40 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto rounded-full border border-linen/90 dark:border-espresso-800 bg-paper/82 dark:bg-espresso-900/82 backdrop-blur-xl shadow-sm px-4 sm:px-5 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="interactive-target flex items-center gap-2.5 min-w-0">
+        <span class="font-display w-8 h-8 rounded-full bg-espresso dark:bg-sand text-paper dark:text-espresso-950 flex items-center justify-center text-xs font-extrabold shrink-0">
           MF
         </span>
-        <div class="min-w-0">
-          <div class="font-display text-sm sm:text-base font-bold tracking-tight text-espresso-900 dark:text-paper truncate">
-            Muhamad Fadhli Alfarizi
-          </div>
-          <div class="hidden sm:block font-mono-tabular text-[10px] font-semibold text-espresso/80 dark:text-sand tracking-wide">
-            STATISTICS &amp; DATA ANALYSIS
-          </div>
-        </div>
+        <span class="font-display text-sm sm:text-[15px] font-bold tracking-tight text-espresso-900 dark:text-paper truncate">
+          Fadhli Alfarizi
+        </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-[13px] font-semibold text-espresso-900/75 dark:text-linen/80" aria-label="Main navigation">
-        <a href="#research" class="interactive-target hover:text-espresso dark:hover:text-sand transition">Publications</a>
-        <a href="#experience" class="interactive-target hover:text-espresso dark:hover:text-sand transition">Experience</a>
-        <a href="#profile" class="interactive-target hover:text-espresso dark:hover:text-sand transition">Skills &amp; Stack</a>
-        <a href="#leadership" class="interactive-target hover:text-espresso dark:hover:text-sand transition">Leadership</a>
-        <a href="#achievements" class="interactive-target hover:text-espresso dark:hover:text-sand transition">Credentials</a>
+      <nav class="hidden md:flex items-center gap-1 text-[13px] font-semibold text-espresso-800/80 dark:text-linen/80" aria-label="Main navigation">
+        <a href="#overview" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Overview</a>
+        <a href="#research" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Publications</a>
+        <a href="#experience" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Experience</a>
+        <a href="#leadership" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Leadership</a>
+        <a href="#achievements" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Certificates</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#contact" data-magnetic class="interactive-target hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">
-          Contact
+        <a href="#contact" data-magnetic class="interactive-target hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">
+          <span>Say Hello</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
-        <button id="theme-toggle" data-magnetic aria-label="Switch Light or Dark mode" title="Switch Light / Dark mode" class="interactive-target p-2 rounded-lg border border-sand/80 dark:border-espresso-700 bg-paper dark:bg-espresso-900 hover:border-espresso dark:hover:border-sand text-espresso dark:text-sand transition">
+        <button id="theme-toggle" data-magnetic aria-label="Switch Light or Dark mode" title="Switch Light / Dark mode" class="interactive-target w-9 h-9 rounded-full border border-linen dark:border-espresso-700 bg-cream/80 dark:bg-espresso-800 hover:border-espresso dark:hover:border-sand text-espresso dark:text-sand flex items-center justify-center transition">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-        <button id="mobile-menu-btn" aria-label="Open navigation menu" class="interactive-target md:hidden p-2 rounded-lg border border-sand/80 dark:border-espresso-700 bg-paper dark:bg-espresso-900 text-espresso-900 dark:text-paper">
+        <button id="mobile-menu-btn" aria-label="Open menu" class="interactive-target md:hidden w-9 h-9 rounded-full border border-linen dark:border-espresso-700 bg-cream/80 dark:bg-espresso-800 text-espresso-900 dark:text-paper flex items-center justify-center">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-linen dark:border-espresso-800 bg-paper/98 dark:bg-espresso-950/98 backdrop-blur-md px-5 py-3 space-y-1.5 text-sm font-semibold">
-      <a href="#research" class="mobile-nav-link block py-1.5 text-espresso-900/85 dark:text-linen">Publications</a>
-      <a href="#experience" class="mobile-nav-link block py-1.5 text-espresso-900/85 dark:text-linen">Experience</a>
-      <a href="#profile" class="mobile-nav-link block py-1.5 text-espresso-900/85 dark:text-linen">Skills &amp; Stack</a>
-      <a href="#leadership" class="mobile-nav-link block py-1.5 text-espresso-900/85 dark:text-linen">Leadership</a>
-      <a href="#achievements" class="mobile-nav-link block py-1.5 text-espresso-900/85 dark:text-linen">Credentials</a>
-      <a href="#contact" class="mobile-nav-link block py-1.5 text-espresso dark:text-sand">Contact</a>
+    <!-- Mobile Dropdown Pill -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl border border-linen dark:border-espresso-800 bg-paper/96 dark:bg-espresso-900/96 backdrop-blur-xl p-4 space-y-1 text-sm font-semibold shadow-lg">
+      <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Overview</a>
+      <a href="#research" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Publications</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Experience</a>
+      <a href="#leadership" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Leadership</a>
+      <a href="#achievements" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Certificates</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-espresso dark:text-sand font-bold">Say Hello →</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== EXECUTIVE HERO ==================== -->
+    <!-- ==================== MODERN NATURAL STUDIO HERO ==================== -->
     <section class="relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-18 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left Authority Column -->
+          <!-- Left Conversational Authority -->
           <div class="lg:col-span-7 space-y-6 reveal">
-            <div class="font-mono-tabular text-xs font-semibold text-espresso dark:text-caramel tracking-wider uppercase flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              <span>B.Sc. Statistics · Universitas Padjadjaran</span>
-              <span class="text-sand dark:text-espresso-700">|</span>
-              <span>Bandung, Indonesia</span>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paper/90 dark:bg-espresso-900/90 border border-linen dark:border-espresso-800 text-xs font-semibold text-espresso dark:text-sand shadow-sm">
+              <span>Hi, I'm Muhamad Fadhli Alfarizi</span>
+              <span class="text-sand dark:text-espresso-700">·</span>
+              <span class="text-caramel dark:text-linen">Statistics @ Unpad</span>
             </div>
 
-            <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.04] text-espresso-900 dark:text-paper">
-              Muhamad Fadhli<br />
-              <span class="text-espresso dark:text-sand">Alfarizi</span>
+            <h1 class="font-display text-5xl sm:text-7xl font-extrabold tracking-tight leading-[0.98] text-espresso-900 dark:text-paper">
+              Making complex data<br />
+              <span class="inline-block text-espresso dark:text-sand">clear, structured,</span><br />
+              and actionable.
             </h1>
 
-            <p class="text-lg sm:text-xl font-semibold text-espresso-800 dark:text-linen leading-snug max-w-xl">
-              Statistical modeling, exploratory data analysis, and organizational execution—built for rigorous, clear decisions.
-            </p>
-
-            <p class="text-sm sm:text-[15px] font-normal text-espresso-800/80 dark:text-linen/75 leading-relaxed max-w-xl">
-              Third-year Statistics undergraduate (Class of 2024) with peer-reviewed research in statistical quality control, hands-on teaching experience in R and Excel practicums, and executive leadership across 123 board members at FMIPA Unpad.
+            <p class="text-base sm:text-lg text-espresso-800/80 dark:text-linen/80 leading-relaxed max-w-xl">
+              Third-year Statistics student at <strong class="font-semibold text-espresso-900 dark:text-paper">Universitas Padjadjaran</strong> working across statistical modeling, exploratory data analysis, and quality control—while leading 123 peers as Chairperson of BE Himasta FMIPA Unpad.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#research" data-magnetic class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition shadow-sm">
-                <span>View Publications</span>
+              <a href="#research" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition shadow-sm">
+                <span>Explore My Work</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
-              <a href="#achievements" data-magnetic class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-paper dark:bg-espresso-900 border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">
-                <span>Credentials &amp; Certificates</span>
+              <a href="#achievements" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-paper/90 dark:bg-espresso-900 border border-sand/80 dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">
+                <span>View Certificates</span>
               </a>
             </div>
 
-            <!-- Direct Links Strip -->
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-linen dark:border-espresso-800 text-xs font-semibold text-espresso-800/80 dark:text-linen/80">
-              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target inline-flex items-center gap-1.5 hover:text-espresso dark:hover:text-sand transition">
-                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <!-- Clean Tactile Social Chips -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-2">
+              <a href="mailto:alfarizifadhli20@gmail.com" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-caramel"></i>
                 <span>Email</span>
               </a>
-              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-espresso dark:hover:text-sand transition">
-                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-caramel"></i>
                 <span>LinkedIn</span>
               </a>
-              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-espresso dark:hover:text-sand transition">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
+                <i data-lucide="github" class="w-3.5 h-3.5 text-caramel"></i>
                 <span>GitHub</span>
               </a>
-              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-espresso dark:hover:text-sand transition">
-                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
+                <i data-lucide="instagram" class="w-3.5 h-3.5 text-caramel"></i>
                 <span>Instagram</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Interactive 3D-Tilt Portrait Frame -->
+          <!-- Right Eye-Catching Portrait + Cursor-Parallax Glass Chips -->
           <div class="lg:col-span-5 flex justify-center lg:justify-end reveal">
-            <figure data-tilt class="tilt-surface w-full max-w-[330px] sm:max-w-[355px] rounded-2xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-3 shadow-sm">
-              <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-linen/50 dark:bg-espresso-800">
-                <img id="hero-avatar" src="https://avatars.githubusercontent.com/Muhamad-Fadhli-Alfarizi" alt="Muhamad Fadhli Alfarizi" class="w-full h-full object-cover object-top" />
-                <div id="hero-avatar-fallback" class="hidden w-full h-full bg-espresso flex items-center justify-center text-paper text-6xl font-display font-bold">
-                  MF
+            <div class="relative w-full max-w-[345px] sm:max-w-[375px]">
+              <figure data-tilt class="tilt-card rounded-[2rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-3 shadow-lg">
+                <div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-linen/60 dark:bg-espresso-800">
+                  <img id="hero-avatar" src="https://avatars.githubusercontent.com/Muhamad-Fadhli-Alfarizi" alt="Muhamad Fadhli Alfarizi" class="w-full h-full object-cover object-top" />
+                  <div id="hero-avatar-fallback" class="hidden w-full h-full bg-espresso flex items-center justify-center text-paper text-6xl font-display font-extrabold">
+                    MF
+                  </div>
                 </div>
-              </div>
-              <figcaption class="pt-3.5 px-1.5 mt-3 border-t border-linen dark:border-espresso-800 flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-espresso-900 dark:text-paper">S-1 Statistika · FMIPA</div>
-                  <div class="text-[11px] font-medium text-espresso/80 dark:text-sand">Universitas Padjadjaran</div>
-                </div>
-                <span class="font-mono-tabular px-2.5 py-1 rounded-md text-[11px] font-semibold bg-linen/70 dark:bg-espresso-800 text-espresso dark:text-sand">
-                  2024–2028
+                <figcaption class="pt-3.5 px-2 pb-1 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-display text-sm font-bold text-espresso-900 dark:text-paper">S-1 Statistika · Unpad</div>
+                    <div class="text-xs text-espresso/75 dark:text-sand">Bandung, Indonesia</div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">
+                    Class of 2024
+                  </span>
+                </figcaption>
+              </figure>
+
+              <!-- Interactive Parallax Glass Chip 1 -->
+              <button type="button" data-jump="#research" data-parallax="14" class="proof-jump-btn interactive-target hidden sm:flex items-center gap-2.5 absolute -left-8 bottom-20 z-20 px-4 py-2.5 rounded-2xl border border-linen/90 dark:border-espresso-700 bg-paper/92 dark:bg-espresso-900/92 backdrop-blur-md shadow-md text-left hover:border-espresso dark:hover:border-sand transition">
+                <span class="w-8 h-8 rounded-xl bg-espresso dark:bg-sand text-paper dark:text-espresso-950 flex items-center justify-center shrink-0">
+                  <i data-lucide="book-open" class="w-4 h-4"></i>
                 </span>
-              </figcaption>
-            </figure>
+                <div>
+                  <div class="font-display text-xs font-bold text-espresso-900 dark:text-paper">Published Co-Author</div>
+                  <div class="text-[11px] text-espresso/75 dark:text-sand">155 Currencies · 2026</div>
+                </div>
+              </button>
+
+              <!-- Interactive Parallax Glass Chip 2 -->
+              <button type="button" data-jump="#leadership" data-parallax="-12" class="proof-jump-btn interactive-target hidden sm:flex items-center gap-2.5 absolute -right-5 top-8 z-20 px-4 py-2.5 rounded-2xl border border-linen/90 dark:border-espresso-700 bg-paper/92 dark:bg-espresso-900/92 backdrop-blur-md shadow-md text-left hover:border-espresso dark:hover:border-sand transition">
+                <span class="w-8 h-8 rounded-xl bg-caramel/25 dark:bg-espresso-800 text-espresso dark:text-sand flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <div class="font-display text-xs font-bold text-espresso-900 dark:text-paper">BE Himasta Chair</div>
+                  <div class="text-[11px] text-espresso/75 dark:text-sand">123 Board · 61 Programs</div>
+                </div>
+              </button>
+            </div>
           </div>
-        </div>
-
-        <!-- Clickable Proof Ledger (Click any metric to jump & highlight its evidence) -->
-        <div class="mt-14 pt-8 border-t border-linen dark:border-espresso-800 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal">
-          <button type="button" data-jump="#research" data-tilt class="proof-jump-btn tilt-surface interactive-target text-left rounded-xl border border-linen dark:border-espresso-800 bg-paper/90 dark:bg-espresso-900/90 hover:border-caramel dark:hover:border-sand p-4 space-y-1 transition">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-2xl sm:text-3xl font-bold text-espresso dark:text-paper font-mono-tabular">155</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-caramel"></i>
-            </div>
-            <div class="text-xs font-bold text-espresso-900 dark:text-linen">Global Currencies Modeled</div>
-            <div class="text-[11px] text-espresso/75 dark:text-sand/85">Published in BIAStatistics (2026)</div>
-          </button>
-
-          <button type="button" data-jump="#leadership" data-tilt class="proof-jump-btn tilt-surface interactive-target text-left rounded-xl border border-linen dark:border-espresso-800 bg-paper/90 dark:bg-espresso-900/90 hover:border-caramel dark:hover:border-sand p-4 space-y-1 transition">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-2xl sm:text-3xl font-bold text-espresso dark:text-paper font-mono-tabular">123</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-caramel"></i>
-            </div>
-            <div class="text-xs font-bold text-espresso-900 dark:text-linen">Executive Board Members</div>
-            <div class="text-[11px] text-espresso/75 dark:text-sand/85">Led as Chairperson, BE Himasta</div>
-          </button>
-
-          <button type="button" data-jump="#leadership" data-tilt class="proof-jump-btn tilt-surface interactive-target text-left rounded-xl border border-linen dark:border-espresso-800 bg-paper/90 dark:bg-espresso-900/90 hover:border-caramel dark:hover:border-sand p-4 space-y-1 transition">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-2xl sm:text-3xl font-bold text-espresso dark:text-paper font-mono-tabular">61</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-caramel"></i>
-            </div>
-            <div class="text-xs font-bold text-espresso-900 dark:text-linen">Strategic Programs</div>
-            <div class="text-[11px] text-espresso/75 dark:text-sand/85">Annual departmental governance</div>
-          </button>
-
-          <button type="button" data-jump="#experience" data-tilt class="proof-jump-btn tilt-surface interactive-target text-left rounded-xl border border-linen dark:border-espresso-800 bg-paper/90 dark:bg-espresso-900/90 hover:border-caramel dark:hover:border-sand p-4 space-y-1 transition">
-            <div class="flex items-center justify-between">
-              <span class="font-display text-2xl sm:text-3xl font-bold text-espresso dark:text-paper font-mono-tabular">2×</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-caramel"></i>
-            </div>
-            <div class="text-xs font-bold text-espresso-900 dark:text-linen">Lab Teaching Assistant</div>
-            <div class="text-[11px] text-espresso/75 dark:text-sand/85">Parametric Methods &amp; EDA (Unpad)</div>
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 01 · RESEARCH & PUBLICATIONS (LARGE COVERFLOW SHOWCASE) ==================== -->
-    <section id="research" class="py-20 border-t border-linen dark:border-espresso-800 bg-paper/75 dark:bg-espresso-900/45">
+    <!-- ==================== MODERN ASYMMETRIC BENTO OVERVIEW & INTERACTIVE SKILLS ==================== -->
+    <section id="overview" class="py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-5 reveal">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <!-- Bento 1: Warm Espresso Hero Stat Card -->
+          <button type="button" data-jump="#research" data-tilt class="proof-jump-btn tilt-card interactive-target md:col-span-5 text-left rounded-[1.75rem] bg-espresso dark:bg-espresso-900 border border-espresso-800 text-paper p-7 flex flex-col justify-between gap-6 shadow-sm">
+            <div class="flex items-center justify-between gap-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-paper/15 text-linen">Published Research</span>
+              <span class="w-9 h-9 rounded-full bg-paper/15 flex items-center justify-center text-paper">
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </span>
+            </div>
+            <div class="space-y-2">
+              <div class="font-display text-4xl sm:text-5xl font-extrabold text-paper">155 Currencies</div>
+              <p class="text-sm text-linen/85 leading-relaxed">
+                Co-authored a BIAStatistics journal study benchmarking Indonesian Rupiah stability using Z-scores and X̄ Control Charts (2021–2026).
+              </p>
+            </div>
+          </button>
+
+          <!-- Bento 2: Soft Paper Education & Teaching Card -->
+          <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <button type="button" data-jump="#leadership" data-tilt class="proof-jump-btn tilt-card interactive-target text-left rounded-[1.75rem] bg-cream dark:bg-espresso-900/90 border border-linen dark:border-espresso-800 p-6 flex flex-col justify-between gap-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-caramel dark:text-sand">Leadership Scale</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-espresso dark:text-sand"></i>
+              </div>
+              <div>
+                <div class="font-display text-4xl font-extrabold text-espresso-900 dark:text-paper">123 <span class="text-xl font-bold text-caramel">&amp; 61</span></div>
+                <p class="text-xs sm:text-sm text-espresso-800/80 dark:text-linen/80 mt-1.5 leading-relaxed">
+                  Executive board members led and annual work programs overseen at BE Himasta FMIPA Unpad.
+                </p>
+              </div>
+            </button>
+
+            <button type="button" data-jump="#experience" data-tilt class="proof-jump-btn tilt-card interactive-target text-left rounded-[1.75rem] bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-800 p-6 flex flex-col justify-between gap-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-caramel dark:text-sand">Applied Teaching &amp; Field</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-espresso dark:text-sand"></i>
+              </div>
+              <div>
+                <div class="font-display text-4xl font-extrabold text-espresso-900 dark:text-paper">2× Lab TA</div>
+                <p class="text-xs sm:text-sm text-espresso-800/80 dark:text-linen/80 mt-1.5 leading-relaxed">
+                  Parametric Methods &amp; EDA teaching assistant at Unpad, plus community survey fieldwork at RSHS Bandung.
+                </p>
+              </div>
+            </button>
+
+            <!-- Bento 3: Interactive Skills Playground (Spans 2 cols inside right Bento) -->
+            <div class="sm:col-span-2 rounded-[1.75rem] bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-800 p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Toolkit &amp; Capabilities</h2>
+                  <p class="text-xs text-espresso/75 dark:text-sand">Tap any skill to see where I actually applied it</p>
+                </div>
+                <div class="flex items-center gap-2 text-[11px] font-semibold">
+                  <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">ID · Native</span>
+                  <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">EN · Proficient</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-skill="r" class="skill-btn active interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">R &amp; RStudio</button>
+                <button type="button" data-skill="python" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Python</button>
+                <button type="button" data-skill="sql" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">SQL</button>
+                <button type="button" data-skill="excel" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Microsoft Excel</button>
+                <button type="button" data-skill="sqc" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Quality Control (X̄)</button>
+                <button type="button" data-skill="eda" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">EDA</button>
+                <button type="button" data-skill="multivariate" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Multivariate</button>
+                <button type="button" data-skill="timeseries" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Time Series</button>
+                <button type="button" data-skill="web" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">HTML · CSS · JS</button>
+                <button type="button" data-skill="governance" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Leadership</button>
+              </div>
+
+              <div id="skill-evidence-bar" class="rounded-2xl bg-cream/90 dark:bg-espresso-800/75 border border-linen/80 dark:border-espresso-700 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-xs sm:text-[13px] text-espresso-900 dark:text-linen leading-relaxed">
+                  <strong id="skill-ev-name" class="text-espresso dark:text-sand">R &amp; RStudio:</strong>
+                  <span id="skill-ev-desc">Used to standardize and model 155 global currencies in BIAStatistics (2026) and troubleshoot undergraduate EDA lab practicums at Unpad.</span>
+                </p>
+                <button id="skill-ev-jump" type="button" data-jump="#research" class="proof-jump-btn interactive-target shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso dark:bg-sand text-paper dark:text-espresso-950 hover:bg-espresso-700 dark:hover:bg-linen transition">
+                  <span>See it</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESEARCH & PUBLICATIONS (LARGE MODERN COVERFLOW) ==================== -->
+    <section id="research" class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2">
-            <div class="flex items-center gap-3">
-              <span class="font-mono-tabular text-xs font-semibold text-caramel dark:text-sand">01</span>
-              <span class="h-px w-8 bg-sand dark:bg-espresso-700"></span>
-              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso/75 dark:text-sand/80">Peer-Reviewed Output</span>
-            </div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-espresso-900 dark:text-paper">Research &amp; Publications</h2>
-            <p class="text-sm text-espresso-800/75 dark:text-linen/75 max-w-2xl">
-              Drag, swipe, click side cards, or copy APA citations directly from published journal work and conference proceedings.
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+              Research &amp; Publications
+            </h2>
+            <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75 max-w-xl">
+              Drag, swipe, or click the side cards to explore published work—and copy APA citations in one click.
             </p>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
-            <span class="font-mono-tabular text-xs font-semibold text-espresso/75 dark:text-sand/80">SLIDE</span>
-            <span id="pub-counter" class="font-mono-tabular px-3 py-1 rounded-md text-xs font-bold bg-espresso dark:bg-sand text-paper dark:text-espresso-950">1 / 2</span>
+            <span class="text-xs font-semibold text-espresso/75 dark:text-sand">Showcase</span>
+            <span id="pub-counter" class="font-mono-tabular px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso dark:bg-sand text-paper dark:text-espresso-950">1 / 2</span>
           </div>
         </div>
 
         <div class="relative">
-          <button id="prev-pub" data-magnetic aria-label="Previous publication" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-sand dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
+          <button id="prev-pub" data-magnetic aria-label="Previous publication" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-lg flex items-center justify-center transition">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
-          <button id="next-pub" data-magnetic aria-label="Next publication" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-sand dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
+          <button id="next-pub" data-magnetic aria-label="Next publication" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-lg flex items-center justify-center transition">
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
           </button>
 
-          <div id="pub-stage" class="pub-stage relative h-[575px] sm:h-[520px] md:h-[435px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
+          <div id="pub-stage" class="pub-stage relative h-[575px] sm:h-[520px] md:h-[440px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
         </div>
 
         <div id="pub-dots" class="flex items-center justify-center gap-2.5"></div>
       </div>
     </section>
 
-    <!-- ==================== 02 · INTERACTIVE EXPERIENCE & FIELDWORK ==================== -->
-    <section id="experience" class="py-20 border-t border-linen dark:border-espresso-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="font-mono-tabular text-xs font-semibold text-caramel dark:text-sand">02</span>
-              <span class="h-px w-8 bg-sand dark:bg-espresso-700"></span>
-              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso/75 dark:text-sand/80">Applied Track Record</span>
+    <!-- ==================== EXPERIENCE & EDUCATION (MODERN INTERACTIVE CARDS) ==================== -->
+    <section id="experience" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Story + Education Cards -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2.5">
+              <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+                Experience &amp; Background
+              </h2>
+              <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                From guiding undergraduate statistics labs in R and Excel to collecting primary healthcare survey data on the ground. Click any role to expand details.
+              </p>
             </div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-espresso-900 dark:text-paper">
-              Experience &amp; Fieldwork
-            </h2>
-            <p class="text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-              Click any role to inspect deliverables, tools, and methodological scope across laboratory instruction and field survey operations.
-            </p>
-            <div class="pt-2 space-y-2 border-t border-linen dark:border-espresso-800 font-mono-tabular text-[11px] font-semibold text-espresso dark:text-sand">
-              <div>· R &amp; Excel Troubleshooting</div>
-              <div>· Parametric Hypothesis Testing</div>
-              <div>· Primary Survey QA</div>
+
+            <div class="space-y-3.5">
+              <div data-tilt class="tilt-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-caramel dark:text-sand">Universitas Padjadjaran</span>
+                  <span class="font-mono-tabular text-[11px] text-espresso/70 dark:text-linen/70">2024 – 2028</span>
+                </div>
+                <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Bachelor of Statistics (S-1 Statistika)</div>
+                <p class="text-xs text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                  Multivariate analysis, time series, experimental design, and statistical quality control using R.
+                </p>
+              </div>
+
+              <div data-tilt class="tilt-card rounded-3xl border border-linen dark:border-espresso-800 bg-cream/90 dark:bg-espresso-900/80 p-5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-caramel dark:text-sand">SMA PKP Jakarta Islamic School</span>
+                  <span class="font-mono-tabular text-[11px] text-espresso/70 dark:text-linen/70">2021 – 2024</span>
+                </div>
+                <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">OSN Economics Delegate (2022 &amp; 2023)</div>
+                <p class="text-xs text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                  Represented the school in two consecutive National Science Olympiads in Economics.
+                </p>
+              </div>
             </div>
           </div>
 
-          <!-- Click-to-Expand Experience Accordion Ledger -->
-          <div id="experience-list" class="lg:col-span-8 divide-y divide-linen dark:divide-espresso-800 border-y border-linen dark:border-espresso-800">
-            <article class="exp-row py-6" data-open="true">
+          <!-- Right: Clickable Soft Accordion Experience Cards -->
+          <div class="lg:col-span-7 space-y-4">
+            <article class="exp-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 transition hover:border-caramel dark:hover:border-sand" data-open="true">
               <button type="button" class="exp-toggle interactive-target w-full text-left flex items-start justify-between gap-4" aria-expanded="true">
                 <div class="space-y-1.5">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="font-mono-tabular px-2.5 py-0.5 rounded text-[11px] font-semibold bg-espresso text-paper dark:bg-sand dark:text-espresso-950">AUG 2026 – PRESENT</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-espresso text-paper dark:bg-sand dark:text-espresso-950">Aug 2026 – Present</span>
                     <span class="text-xs font-semibold text-caramel dark:text-sand">Department of Statistics, Unpad</span>
                   </div>
                   <h3 class="font-display text-lg sm:text-xl font-bold text-espresso-900 dark:text-paper">
                     Lab Teaching Assistant — Parametric Statistical Method
                   </h3>
                 </div>
-                <span class="mt-1 p-1.5 rounded-lg border border-linen dark:border-espresso-700 text-espresso dark:text-sand shrink-0">
+                <span class="w-9 h-9 rounded-full bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand flex items-center justify-center shrink-0">
                   <i data-lucide="chevron-down" class="exp-chevron w-4 h-4"></i>
                 </span>
               </button>
-              <div class="exp-body mt-3 space-y-3">
+              <div class="exp-body mt-4 pt-4 border-t border-linen/80 dark:border-espresso-800 space-y-3">
                 <p class="text-sm text-espresso-800/80 dark:text-linen/80 leading-relaxed">
-                  Guided undergraduate students through hypothesis testing, parametric inference, and Excel workflow troubleshooting while contributing to practicum modules and grading assessments.
+                  Guided undergraduate students through hypothesis testing, parametric inference, and Excel workflow troubleshooting while contributing to practicum materials and assessments.
                 </p>
-                <div class="flex flex-wrap gap-1.5 font-mono-tabular text-[11px] font-semibold">
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Hypothesis Testing</span>
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Microsoft Excel</span>
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Practicum Assessment</span>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Hypothesis Testing</span>
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Excel Modeling</span>
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Student Mentoring</span>
                 </div>
               </div>
             </article>
 
-            <article class="exp-row py-6" data-open="false">
+            <article class="exp-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 transition hover:border-caramel dark:hover:border-sand" data-open="false">
               <button type="button" class="exp-toggle interactive-target w-full text-left flex items-start justify-between gap-4" aria-expanded="false">
                 <div class="space-y-1.5">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="font-mono-tabular px-2.5 py-0.5 rounded text-[11px] font-semibold bg-linen/80 dark:bg-espresso-800 text-espresso-900 dark:text-linen">FEB – JUL 2026</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Feb – Jul 2026</span>
                     <span class="text-xs font-semibold text-caramel dark:text-sand">Department of Statistics, Unpad</span>
                   </div>
                   <h3 class="font-display text-lg sm:text-xl font-bold text-espresso-900 dark:text-paper">
                     Lab Teaching Assistant — Exploratory Data Analysis
                   </h3>
                 </div>
-                <span class="mt-1 p-1.5 rounded-lg border border-linen dark:border-espresso-700 text-espresso dark:text-sand shrink-0">
+                <span class="w-9 h-9 rounded-full bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand flex items-center justify-center shrink-0">
                   <i data-lucide="chevron-down" class="exp-chevron w-4 h-4"></i>
                 </span>
               </button>
-              <div class="exp-body hidden mt-3 space-y-3">
+              <div class="exp-body hidden mt-4 pt-4 border-t border-linen/80 dark:border-espresso-800 space-y-3">
                 <p class="text-sm text-espresso-800/80 dark:text-linen/80 leading-relaxed">
-                  Facilitated hands-on lab sessions covering data cleaning, exploratory visualization, summary diagnostics, and R &amp; Excel code debugging across undergraduate cohorts.
+                  Facilitated hands-on lab sessions covering data exploration, statistical visualization, and R &amp; Excel code debugging across undergraduate EDA cohorts.
                 </p>
-                <div class="flex flex-wrap gap-1.5 font-mono-tabular text-[11px] font-semibold">
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">R Programming</span>
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Data Visualization</span>
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Code Troubleshooting</span>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">R Programming</span>
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">EDA &amp; Visualization</span>
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Code Debugging</span>
                 </div>
               </div>
             </article>
 
-            <article class="exp-row py-6" data-open="false">
+            <article class="exp-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 transition hover:border-caramel dark:hover:border-sand" data-open="false">
               <button type="button" class="exp-toggle interactive-target w-full text-left flex items-start justify-between gap-4" aria-expanded="false">
                 <div class="space-y-1.5">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="font-mono-tabular px-2.5 py-0.5 rounded text-[11px] font-semibold bg-linen/80 dark:bg-espresso-800 text-espresso-900 dark:text-linen">JUN 2026</span>
-                    <span class="text-xs font-semibold text-caramel dark:text-sand">Rumah Sakit Hasan Sadikin (RSHS), Bandung</span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Jun 2026</span>
+                    <span class="text-xs font-semibold text-caramel dark:text-sand">RS Hasan Sadikin (RSHS), Bandung</span>
                   </div>
                   <h3 class="font-display text-lg sm:text-xl font-bold text-espresso-900 dark:text-paper">
                     Community Satisfaction Surveyor
                   </h3>
                 </div>
-                <span class="mt-1 p-1.5 rounded-lg border border-linen dark:border-espresso-700 text-espresso dark:text-sand shrink-0">
+                <span class="w-9 h-9 rounded-full bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand flex items-center justify-center shrink-0">
                   <i data-lucide="chevron-down" class="exp-chevron w-4 h-4"></i>
                 </span>
               </button>
-              <div class="exp-body hidden mt-3 space-y-3">
+              <div class="exp-body hidden mt-4 pt-4 border-t border-linen/80 dark:border-espresso-800 space-y-3">
                 <p class="text-sm text-espresso-800/80 dark:text-linen/80 leading-relaxed">
-                  Executed primary fieldwork via structured community satisfaction interviews, enforcing response completeness, consistency, and data integrity for institutional healthcare service evaluation.
+                  Executed primary fieldwork via structured community satisfaction interviews, ensuring completeness, consistency, and accuracy of respondent feedback for service evaluation.
                 </p>
-                <div class="flex flex-wrap gap-1.5 font-mono-tabular text-[11px] font-semibold">
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Primary Data Collection</span>
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Survey QA</span>
-                  <span class="px-2.5 py-1 rounded bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Respondent Interviews</span>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Primary Surveys</span>
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Data Quality Assurance</span>
+                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Healthcare Fieldwork</span>
                 </div>
               </div>
             </article>
@@ -613,129 +691,137 @@
       </div>
     </section>
 
-    <!-- ==================== 03 · EDUCATION, INTERACTIVE SKILLS EXPLORER & GITHUB ==================== -->
-    <section id="profile" class="py-20 border-t border-linen dark:border-espresso-800 bg-paper/75 dark:bg-espresso-900/45">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 reveal">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="font-mono-tabular text-xs font-semibold text-caramel dark:text-sand">03</span>
-              <span class="h-px w-8 bg-sand dark:bg-espresso-700"></span>
-              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso/75 dark:text-sand/80">Background &amp; Capabilities</span>
-            </div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-espresso-900 dark:text-paper">
-              Education &amp; Technical Stack
+    <!-- ==================== LEADERSHIP & LIVE GITHUB ==================== -->
+    <section id="leadership" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+              Leadership &amp; Community
             </h2>
-            <p class="text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-              Click any capability below to view where it has been applied in research, laboratory teaching, or executive leadership.
+            <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75">
+              Building teams, running student governance, and delivering large-scale campus initiatives.
             </p>
           </div>
 
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div data-tilt class="tilt-surface rounded-xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-caramel dark:text-sand">UNDERGRADUATE</span>
-                <span class="text-espresso/75 dark:text-linen/70">2024 – 2028</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Universitas Padjadjaran</h3>
-              <div class="text-xs font-semibold text-espresso dark:text-sand">Bachelor of Statistics (S-1 Statistika)</div>
-              <p class="text-xs text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Multivariate analysis, time series, experimental design, and statistical quality control using R.
-              </p>
-            </div>
-
-            <div data-tilt class="tilt-surface rounded-xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-espresso/70 dark:text-sand/80">HIGH SCHOOL</span>
-                <span class="text-espresso/75 dark:text-linen/70">2021 – 2024</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">SMA PKP Jakarta Islamic School</h3>
-              <div class="text-xs font-semibold text-espresso dark:text-sand">Jakarta, Indonesia</div>
-              <p class="text-xs text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                School delegate at the National Science Olympiad (OSN) in Economics for two consecutive years (2022 &amp; 2023).
-              </p>
-            </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter organizational experiences">
+            <button data-org-filter="all" class="interactive-target org-pill active px-4 py-2 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 transition">All (7)</button>
+            <button data-org-filter="board" class="interactive-target org-pill px-4 py-2 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 text-espresso-900 dark:text-linen transition">Executive &amp; Cadre</button>
+            <button data-org-filter="event" class="interactive-target org-pill px-4 py-2 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 text-espresso-900 dark:text-linen transition">Events &amp; Committees</button>
           </div>
         </div>
 
-        <!-- Clickable Capabilities Explorer + Live Evidence Bar -->
-        <div class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-linen dark:divide-espresso-800 border-y border-linen dark:border-espresso-800">
-            <div class="py-6 lg:pr-6 space-y-3">
-              <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso dark:text-sand">Programming &amp; Tools</div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-skill="r" class="skill-btn active interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">R &amp; RStudio</button>
-                <button type="button" data-skill="python" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Python</button>
-                <button type="button" data-skill="sql" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">SQL</button>
-                <button type="button" data-skill="excel" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Microsoft Excel</button>
-                <button type="button" data-skill="web" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">HTML · CSS · JS</button>
-              </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Flagship Leadership Bento Card -->
+          <div data-org-cat="board" data-tilt class="org-card tilt-card md:col-span-2 lg:col-span-2 rounded-[2rem] bg-espresso dark:bg-espresso-900 border border-espresso-800 text-paper p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span class="px-3.5 py-1 rounded-full bg-sand text-espresso-950">Chairperson</span>
+              <span class="text-linen/80">Dec 2025 – Present</span>
             </div>
-
-            <div class="py-6 lg:px-6 space-y-3">
-              <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso dark:text-sand">Statistical Methods</div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-skill="sqc" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Quality Control (X̄)</button>
-                <button type="button" data-skill="eda" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">EDA</button>
-                <button type="button" data-skill="multivariate" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Multivariate</button>
-                <button type="button" data-skill="timeseries" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Time Series</button>
-                <button type="button" data-skill="expdesign" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Experimental Design</button>
-              </div>
-            </div>
-
-            <div class="py-6 lg:px-6 space-y-3">
-              <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso dark:text-sand">Leadership &amp; Delivery</div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-skill="governance" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Governance</button>
-                <button type="button" data-skill="pm" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Project Mgmt</button>
-                <button type="button" data-skill="speaking" class="skill-btn interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-plaster/70 dark:bg-espresso-900 transition">Public Speaking</button>
-              </div>
-            </div>
-
-            <div class="py-6 lg:pl-6 space-y-3">
-              <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso dark:text-sand">Languages</div>
-              <div class="space-y-3 text-sm">
-                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-linen dark:border-espresso-800">
-                  <span class="font-semibold text-espresso-900 dark:text-paper">Bahasa Indonesia</span>
-                  <span class="font-mono-tabular text-[11px] font-semibold text-espresso dark:text-sand">Native</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-semibold text-espresso-900 dark:text-paper">English</span>
-                  <span class="font-mono-tabular text-[11px] font-semibold text-caramel dark:text-linen">Proficient</span>
-                </div>
-              </div>
+            <div class="space-y-2.5">
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-paper">
+                Badan Eksekutif Himasta FMIPA Unpad
+              </h3>
+              <p class="text-sm text-linen/90 leading-relaxed">
+                Leading a <strong class="text-paper">123-member executive board</strong> and overseeing <strong class="text-paper">61 strategic work programs</strong>—including Statistics Day (Padjadjaran Statistics Olympiade, Seminar Nasional Statistika, Blazture), Studi Pengenalan Lingkungan, and Munas IHMSI XVIII.
+              </p>
             </div>
           </div>
 
-          <!-- Dynamic Applied Evidence Strip -->
-          <div id="skill-evidence-bar" class="rounded-xl border border-sand/80 dark:border-espresso-700 bg-plaster/80 dark:bg-espresso-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-0.5">
-              <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-caramel dark:text-sand">Applied Proof · <span id="skill-ev-name">R &amp; RStudio</span></div>
-              <p id="skill-ev-desc" class="text-xs sm:text-sm font-medium text-espresso-900 dark:text-linen">
-                Used to model 155 global currencies in BIAStatistics (2026) and troubleshoot undergraduate Exploratory Data Analysis lab practicums at Unpad.
+          <div data-org-cat="board" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Associate Cadre Dev</span>
+              <span class="text-espresso/70 dark:text-linen/65">May – Dec 2025</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">BEM FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                Designed faculty-level cadre development programs and mentored first- and second-year FMIPA students.
               </p>
             </div>
-            <button id="skill-ev-jump" type="button" data-jump="#research" class="proof-jump-btn interactive-target shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">
-              <span>Inspect Work</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </button>
+          </div>
+
+          <div data-org-cat="event" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-cream/90 dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="px-3 py-1 rounded-full bg-paper dark:bg-espresso-800 text-espresso dark:text-sand">Vice Project Manager</span>
+              <span class="text-espresso/70 dark:text-linen/65">Jul – Oct 2025</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">MIPA Bersatu — FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                Formulated the global concept, vision, and operational framework for the faculty orientation program.
+              </p>
+            </div>
+          </div>
+
+          <div data-org-cat="event" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Project Officer</span>
+              <span class="text-espresso/70 dark:text-linen/65">Oct – Dec 2024</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">P2U | MATRIKS — Unpad</h3>
+              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                Led <strong class="text-espresso-900 dark:text-paper">88 committee members</strong> to deliver the student association general election under governance standards.
+              </p>
+            </div>
+          </div>
+
+          <div data-org-cat="event" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-cream/90 dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="px-3 py-1 rounded-full bg-paper dark:bg-espresso-800 text-espresso dark:text-sand">Project Supervisor</span>
+              <span class="text-espresso/70 dark:text-linen/65">Mar – Nov 2025</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Studi Pengenalan Lingkungan</h3>
+              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                Crafted the theme, vision, and departmental orientation framework while supervising division innovation.
+              </p>
+            </div>
+          </div>
+
+          <div data-org-cat="board" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Staff Cadre Dev</span>
+              <span class="text-espresso/70 dark:text-linen/65">Jan – Dec 2025</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">BE Himasta FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                Facilitated onboarding for incoming Statistics cohorts and leadership regeneration programs.
+              </p>
+            </div>
+          </div>
+
+          <div data-org-cat="event" data-tilt class="org-card tilt-card md:col-span-2 lg:col-span-2 rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-xs font-semibold">
+                <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Staff Event Division</span>
+                <span class="text-espresso/70 dark:text-linen/65">Nov 2025</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Webinar Nasional Statistika — Applied AI</h3>
+              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed max-w-2xl">
+                Coordinated event flow and live Zoom broadcasting for a national-scale Applied AI webinar attended by <strong class="text-espresso-900 dark:text-paper">700+ participants</strong>.
+              </p>
+            </div>
+            <div class="shrink-0 font-display text-3xl font-extrabold text-caramel dark:text-sand">700+</div>
           </div>
         </div>
 
-        <!-- Live GitHub Repositories Strip -->
-        <div class="space-y-5">
-          <div class="flex flex-wrap items-end justify-between gap-3">
+        <!-- Live GitHub Repositories -->
+        <div class="pt-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-espresso-900 dark:text-paper">GitHub Repositories</h3>
-              <p class="font-mono-tabular text-[11px] font-medium text-espresso/75 dark:text-sand/80 mt-0.5">LIVE FEED · @Muhamad-Fadhli-Alfarizi</p>
+              <h3 class="font-display text-2xl font-bold text-espresso-900 dark:text-paper">Open on GitHub</h3>
+              <p class="text-xs text-espresso/75 dark:text-sand">Live synced from @Muhamad-Fadhli-Alfarizi</p>
             </div>
             <div class="flex items-center gap-2">
-              <span id="gh-api-status" class="font-mono-tabular text-[11px] font-semibold px-2.5 py-1 rounded border border-sand/80 dark:border-espresso-700 text-espresso dark:text-sand">Syncing...</span>
-              <button id="reload-repos-btn" data-magnetic class="interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-paper dark:bg-espresso-900 hover:border-espresso dark:hover:border-sand transition">Refresh</button>
+              <span id="gh-api-status" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Syncing...</span>
+              <button id="reload-repos-btn" data-magnetic class="interactive-target px-3.5 py-1.5 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 hover:border-espresso dark:hover:border-sand transition">Refresh</button>
             </div>
           </div>
           <div id="live-repo-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="col-span-full text-sm text-espresso/75 dark:text-sand/80 py-6 text-center rounded-xl border border-dashed border-sand dark:border-espresso-700">
+            <div class="col-span-full text-sm text-espresso/75 dark:text-sand py-6 text-center rounded-3xl border border-dashed border-sand dark:border-espresso-700 bg-paper/60 dark:bg-espresso-900/50">
               Loading public repositories from GitHub API...
             </div>
           </div>
@@ -743,185 +829,70 @@
       </div>
     </section>
 
-    <!-- ==================== 04 · ORGANIZATIONAL LEADERSHIP ==================== -->
-    <section id="leadership" class="py-20 border-t border-linen dark:border-espresso-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-9 reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="space-y-2">
-            <div class="flex items-center gap-3">
-              <span class="font-mono-tabular text-xs font-semibold text-caramel dark:text-sand">04</span>
-              <span class="h-px w-8 bg-sand dark:bg-espresso-700"></span>
-              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso/75 dark:text-sand/80">Governance &amp; Events</span>
-            </div>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-espresso-900 dark:text-paper">Organizational Leadership</h2>
-          </div>
-
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter organizational experiences">
-            <button data-org-filter="all" class="interactive-target org-pill active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-paper dark:bg-espresso-900 transition">All (7)</button>
-            <button data-org-filter="board" class="interactive-target org-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-paper dark:bg-espresso-900 text-espresso-900 dark:text-linen transition">Executive &amp; Cadre</button>
-            <button data-org-filter="event" class="interactive-target org-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-sand/80 dark:border-espresso-700 bg-paper dark:bg-espresso-900 text-espresso-900 dark:text-linen transition">Events &amp; Committees</button>
-          </div>
-        </div>
-
-        <div class="space-y-8">
-          <div data-org-cat="board" data-tilt class="org-card tilt-surface rounded-2xl border border-espresso-800 bg-espresso dark:bg-espresso-900 text-paper p-6 sm:p-8 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div class="lg:col-span-8 space-y-3">
-                <div class="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px] font-semibold">
-                  <span class="px-2.5 py-0.5 rounded bg-sand text-espresso-950 uppercase">Chairperson</span>
-                  <span class="text-linen/85">DEC 2025 – PRESENT</span>
-                </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-bold text-paper">
-                  Badan Eksekutif Himasta FMIPA Unpad
-                </h3>
-                <p class="text-sm text-linen/90 leading-relaxed">
-                  Directed organizational strategy and cross-departmental operations, supervising flagship programs including Statistics Day (Padjadjaran Statistics Olympiade, Seminar Nasional Statistika, Blazture), Studi Pengenalan Lingkungan, and Musyawarah Nasional IHMSI XVIII.
-                </p>
-              </div>
-              <div class="lg:col-span-4 grid grid-cols-2 gap-4 pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-sand/25">
-                <div>
-                  <div class="font-display text-3xl font-bold text-sand font-mono-tabular">123</div>
-                  <div class="text-xs font-medium text-linen/80 mt-0.5">Executive Board Members</div>
-                </div>
-                <div>
-                  <div class="font-display text-3xl font-bold text-sand font-mono-tabular">61</div>
-                  <div class="text-xs font-medium text-linen/80 mt-0.5">Work Programs Overseen</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-            <div data-org-cat="board" class="org-card border-t border-linen dark:border-espresso-800 pt-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-caramel dark:text-sand uppercase">Associate Cadre Dev</span>
-                <span class="text-espresso/70 dark:text-linen/65">MAY – DEC 2025</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">BEM FMIPA Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Designed faculty-level cadre development programs and facilitated leadership mentoring for first- and second-year FMIPA students.
-              </p>
-            </div>
-
-            <div data-org-cat="event" class="org-card border-t border-linen dark:border-espresso-800 pt-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-caramel dark:text-sand uppercase">Vice Project Manager</span>
-                <span class="text-espresso/70 dark:text-linen/65">JUL – OCT 2025</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">MIPA Bersatu — FMIPA Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Formulated the concept, vision, and operational framework for the faculty-level orientation program and coordinated technical execution.
-              </p>
-            </div>
-
-            <div data-org-cat="event" class="org-card border-t border-linen dark:border-espresso-800 pt-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-caramel dark:text-sand uppercase">Project Officer</span>
-                <span class="text-espresso/70 dark:text-linen/65">OCT – DEC 2024</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">P2U | MATRIKS — Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Led and coordinated <strong class="font-semibold text-espresso-900 dark:text-paper">88 committee members</strong> to deliver the student association general election in compliance with governance regulations.
-              </p>
-            </div>
-
-            <div data-org-cat="event" class="org-card border-t border-linen dark:border-espresso-800 pt-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-caramel dark:text-sand uppercase">Project Supervisor</span>
-                <span class="text-espresso/70 dark:text-linen/65">MAR – NOV 2025</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Studi Pengenalan Lingkungan</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Developed the foundational theme, vision, and operational framework for departmental orientation while supervising division innovation.
-              </p>
-            </div>
-
-            <div data-org-cat="board" class="org-card border-t border-linen dark:border-espresso-800 pt-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-caramel dark:text-sand uppercase">Staff Cadre Dev</span>
-                <span class="text-espresso/70 dark:text-linen/65">JAN – DEC 2025</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">BE Himasta FMIPA Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Facilitated onboarding for incoming Statistics cohorts and ran leadership regeneration programs for second-year students.
-              </p>
-            </div>
-
-            <div data-org-cat="event" class="org-card border-t border-linen dark:border-espresso-800 pt-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="text-caramel dark:text-sand uppercase">Staff Event Division</span>
-                <span class="text-espresso/70 dark:text-linen/65">NOV 2025</span>
-              </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Webinar Nasional Statistika</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Managed event flow and live Zoom broadcasting for a national-scale Applied AI webinar attended by <strong class="font-semibold text-espresso-900 dark:text-paper">700+ participants</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 05 · ACHIEVEMENTS & CERTIFICATES ==================== -->
-    <section id="achievements" class="py-20 border-t border-linen dark:border-espresso-800 bg-paper/75 dark:bg-espresso-900/45">
+    <!-- ==================== ACHIEVEMENTS & CERTIFICATES ==================== -->
+    <section id="achievements" class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
         <div class="space-y-2">
-          <div class="flex items-center gap-3">
-            <span class="font-mono-tabular text-xs font-semibold text-caramel dark:text-sand">05</span>
-            <span class="h-px w-8 bg-sand dark:bg-espresso-700"></span>
-            <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso/75 dark:text-sand/80">Honors &amp; Verification</span>
-          </div>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-espresso-900 dark:text-paper">Achievements &amp; Certificates</h2>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+            Achievements &amp; Certificates
+          </h2>
+          <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75">
+            Click any milestone on the left or drag the 3D cards on the right to inspect proofs and credentials.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-5 space-y-5">
-            <div class="space-y-6 border-l-2 border-linen dark:border-espresso-700 pl-5">
-              <div class="relative">
-                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-espresso dark:bg-sand ring-4 ring-paper dark:ring-espresso-950"></span>
-                <div class="font-mono-tabular text-xs font-semibold text-caramel dark:text-sand">OCT 2026</div>
-                <div class="font-display font-bold text-base text-espresso-900 dark:text-paper mt-0.5">Skill Specialization: Data Analysis — MySkill</div>
-                <div class="text-xs text-espresso-800/75 dark:text-linen/75 mt-1">Data Science &amp; Data Analysis learning path · 16 courses (16 hours) · ID: MS-20261005-lAR7C2DUSwnUJ91ewKfo.</div>
-                <button data-goto-cert="0" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-espresso dark:text-sand underline underline-offset-4 hover:text-caramel dark:hover:text-paper transition">See proof</button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Interactive Selectable Milestone List -->
+          <div class="lg:col-span-5 space-y-3">
+            <button type="button" data-goto-cert="0" class="cert-timeline-btn active-item see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-caramel dark:text-sand">Oct 2026 · MySkill</span>
+                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
               </div>
+              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Skill Specialization: Data Analysis</div>
+              <div class="text-xs text-espresso-800/75 dark:text-linen/75">16 courses (16 hours) · Data Science &amp; Data Analysis path.</div>
+            </button>
 
-              <div class="relative">
-                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-caramel dark:bg-caramel ring-4 ring-paper dark:ring-espresso-950"></span>
-                <div class="font-mono-tabular text-xs font-semibold text-espresso/85 dark:text-sand/90">2025 – 2026</div>
-                <div class="font-display font-bold text-base text-espresso-900 dark:text-paper mt-0.5">Chairperson, BE Himasta FMIPA Unpad</div>
-                <div class="text-xs text-espresso-800/75 dark:text-linen/75 mt-1">Led 123 executive board members and oversaw 61 strategic work programs.</div>
-                <button data-goto-cert="1" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-espresso dark:text-sand underline underline-offset-4 hover:text-caramel dark:hover:text-paper transition">See proof</button>
+            <button type="button" data-goto-cert="1" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-caramel dark:text-sand">2025 – 2026 · Unpad</span>
+                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
               </div>
+              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Chairperson, BE Himasta FMIPA Unpad</div>
+              <div class="text-xs text-espresso-800/75 dark:text-linen/75">Led 123 executive board members across 61 programs.</div>
+            </button>
 
-              <div class="relative">
-                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-sand dark:bg-espresso-700 ring-4 ring-paper dark:ring-espresso-950"></span>
-                <div class="font-mono-tabular text-xs font-semibold text-espresso/70 dark:text-linen/70">2025</div>
-                <div class="font-display font-bold text-base text-espresso-900 dark:text-paper mt-0.5">Putra Himpunan Mahasiswa Statistika Intelegensia</div>
-                <div class="text-xs text-espresso-800/75 dark:text-linen/75 mt-1">Selected as representative of the Statistics student community at FMIPA Unpad.</div>
-                <button data-goto-cert="2" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-espresso dark:text-sand underline underline-offset-4 hover:text-caramel dark:hover:text-paper transition">See proof</button>
+            <button type="button" data-goto-cert="2" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-caramel dark:text-sand">2025 · Award</span>
+                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
               </div>
+              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Putra Himpunan Mahasiswa Statistika Intelegensia</div>
+              <div class="text-xs text-espresso-800/75 dark:text-linen/75">Representative of the Statistics student community at FMIPA Unpad.</div>
+            </button>
 
-              <div class="relative">
-                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-sand dark:bg-espresso-700 ring-4 ring-paper dark:ring-espresso-950"></span>
-                <div class="font-mono-tabular text-xs font-semibold text-espresso/70 dark:text-linen/70">2022 &amp; 2023</div>
-                <div class="font-display font-bold text-base text-espresso-900 dark:text-paper mt-0.5">Delegate, National Science Olympiad (OSN) — Economics</div>
-                <div class="text-xs text-espresso-800/75 dark:text-linen/75 mt-1">Represented SMA PKP Jakarta Islamic School in two consecutive National Science Olympiads.</div>
-                <button data-goto-cert="3" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-espresso dark:text-sand underline underline-offset-4 hover:text-caramel dark:hover:text-paper transition">See proof</button>
+            <button type="button" data-goto-cert="3" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-caramel dark:text-sand">2022 &amp; 2023 · Olympiad</span>
+                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
               </div>
-            </div>
+              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Delegate, OSN — Economics</div>
+              <div class="text-xs text-espresso-800/75 dark:text-linen/75">Represented SMA PKP Jakarta Islamic School two years in a row.</div>
+            </button>
           </div>
 
+          <!-- 3D Coverflow Stage -->
           <div class="lg:col-span-7 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-espresso/75 dark:text-sand/80">Drag or Click to Slide</span>
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-semibold text-espresso/75 dark:text-sand">Drag, swipe, or tap a side card</span>
               <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-espresso dark:text-sand">1 / 4</span>
             </div>
 
             <div class="relative">
-              <button id="prev-cert" data-magnetic aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-sand dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
+              <button id="prev-cert" data-magnetic aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
               </button>
-              <button id="next-cert" data-magnetic aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-sand dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
+              <button id="next-cert" data-magnetic aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
               </button>
 
@@ -934,59 +905,59 @@
       </div>
     </section>
 
-    <!-- ==================== 06 · EXECUTIVE CONTACT BAND ==================== -->
-    <section id="contact" class="py-20 border-t border-linen dark:border-espresso-800">
+    <!-- ==================== WARM MODERN CONTACT CARD ==================== -->
+    <section id="contact" class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
-        <div data-tilt class="tilt-surface rounded-2xl bg-espresso dark:bg-espresso-900 border border-espresso-800 text-paper p-8 sm:p-12 shadow-sm">
+        <div data-tilt class="tilt-card rounded-[2.25rem] bg-espresso dark:bg-espresso-900 border border-espresso-800 text-paper p-8 sm:p-14 shadow-lg">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-sand">
-                06 · Open to Collaborate
-              </div>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-paper">
-                Let's build rigorous, data-driven solutions together.
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-paper/15 text-linen">
+                Open to Internships &amp; Research
+              </span>
+              <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-paper">
+                Got a data project or idea? Let's talk.
               </h2>
-              <p class="text-sm sm:text-[15px] text-linen/85 max-w-xl leading-relaxed">
-                Available for data analytics internships, statistical research collaborations, and quantitative projects.
+              <p class="text-sm sm:text-base text-linen/85 max-w-lg leading-relaxed">
+                Always happy to chat about data analytics internships, statistical research collaborations, or quantitative problem-solving.
               </p>
-              <div class="flex flex-wrap items-center gap-3 pt-2">
-                <a href="mailto:alfarizifadhli20@gmail.com" data-magnetic class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-bold bg-paper hover:bg-linen text-espresso-950 transition">
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="mailto:alfarizifadhli20@gmail.com" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-paper hover:bg-linen text-espresso-950 transition">
                   <i data-lucide="mail" class="w-4 h-4"></i>
-                  <span>Send Email</span>
+                  <span>Email Me</span>
                 </a>
-                <button id="copy-email-btn" data-magnetic class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold border border-sand/45 hover:border-paper text-paper transition">
+                <button id="copy-email-btn" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold border border-sand/45 hover:border-paper text-paper transition">
                   <i data-lucide="copy" class="w-4 h-4"></i>
                   <span>Copy Email</span>
                 </button>
               </div>
             </div>
 
-            <div class="lg:col-span-5 divide-y divide-sand/25 border-y border-sand/25">
-              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
-                <div>
-                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-sand">Email</div>
-                  <div class="text-sm font-semibold text-paper group-hover:text-sand transition">alfarizifadhli20@gmail.com</div>
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-sand">Email</div>
+                  <div class="text-sm font-bold text-paper truncate">alfarizifadhli20@gmail.com</div>
                 </div>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
               </a>
-              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
-                <div>
-                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-sand">LinkedIn</div>
-                  <div class="text-sm font-semibold text-paper group-hover:text-sand transition">linkedin.com/in/fadhlialfarizi</div>
+              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-sand">LinkedIn</div>
+                  <div class="text-sm font-bold text-paper truncate">linkedin.com/in/fadhlialfarizi</div>
                 </div>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
               </a>
-              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
-                <div>
-                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-sand">GitHub</div>
-                  <div class="text-sm font-semibold text-paper group-hover:text-sand transition">@Muhamad-Fadhli-Alfarizi</div>
+              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-sand">GitHub</div>
+                  <div class="text-sm font-bold text-paper truncate">@Muhamad-Fadhli-Alfarizi</div>
                 </div>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
               </a>
-              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
-                <div>
-                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-sand">Instagram</div>
-                  <div class="text-sm font-semibold text-paper group-hover:text-sand transition">@fadhlialfarizi</div>
+              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-sand">Instagram</div>
+                  <div class="text-sm font-bold text-paper truncate">@fadhlialfarizi</div>
                 </div>
                 <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
               </a>
@@ -997,8 +968,8 @@
     </section>
   </main>
 
-  <footer class="py-8 border-t border-linen dark:border-espresso-800">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tabular text-[11px] font-medium text-espresso/75 dark:text-sand/75">
+  <footer class="py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-espresso/75 dark:text-sand/75">
       <span>© 2026 Muhamad Fadhli Alfarizi</span>
       <span>Statistics · Universitas Padjadjaran</span>
     </div>
@@ -1006,107 +977,92 @@
 
   <!-- Credential & Publication Preview Modal -->
   <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-espresso-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xl rounded-2xl border border-sand/60 dark:border-espresso-700 bg-paper dark:bg-espresso-900 p-6 shadow-2xl space-y-4">
+    <div class="w-full max-w-xl rounded-3xl border border-sand/60 dark:border-espresso-700 bg-paper dark:bg-espresso-900 p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="modal-cert-badge" class="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-caramel dark:text-sand">CERTIFICATE</span>
-          <h3 id="modal-cert-title" class="font-display text-lg font-bold text-espresso-900 dark:text-paper mt-0.5">Title</h3>
+          <span id="modal-cert-badge" class="text-[11px] font-bold uppercase tracking-wider text-caramel dark:text-sand">CERTIFICATE</span>
+          <h3 id="modal-cert-title" class="font-display text-xl font-bold text-espresso-900 dark:text-paper mt-0.5">Title</h3>
           <p id="modal-cert-org" class="text-xs font-medium text-espresso/75 dark:text-linen/75 mt-0.5">Org</p>
         </div>
-        <button id="close-cert-modal" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-linen/70 dark:hover:bg-espresso-800 text-espresso-900 dark:text-paper transition">
+        <button id="close-cert-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-linen/70 dark:hover:bg-espresso-800 text-espresso-900 dark:text-paper flex items-center justify-center transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="modal-cert-img-wrap" class="hidden rounded-xl overflow-hidden border border-linen dark:border-espresso-700 bg-white">
+      <div id="modal-cert-img-wrap" class="hidden rounded-2xl overflow-hidden border border-linen dark:border-espresso-700 bg-white">
         <img id="modal-cert-img" src="" alt="Credential full view" class="w-full h-auto max-h-[60vh] object-contain" />
       </div>
       <p id="modal-cert-desc" class="text-sm text-espresso-800 dark:text-linen/85 leading-relaxed"></p>
       <div class="flex items-center justify-between gap-3 pt-3 border-t border-linen dark:border-espresso-800">
         <span id="modal-cert-file-hint" class="font-mono-tabular text-[11px] text-espresso/75 dark:text-sand/80 truncate"></span>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="modal-copy-id" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">Copy ID</button>
-          <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">Open File</a>
+          <button id="modal-copy-id" type="button" class="hidden px-4 py-2 rounded-full text-xs font-bold border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">Copy ID</button>
+          <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-full text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">Open File</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Scroll to Top Button -->
-  <button id="scroll-top-btn" data-magnetic aria-label="Scroll to top" class="interactive-target fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full border border-sand dark:border-espresso-700 bg-paper dark:bg-espresso-900 hover:border-espresso dark:hover:border-sand text-espresso dark:text-sand shadow-md flex items-center justify-center transition">
+  <button id="scroll-top-btn" data-magnetic aria-label="Scroll to top" class="interactive-target fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso dark:text-sand shadow-md flex items-center justify-center transition">
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </button>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg bg-espresso dark:bg-sand text-paper dark:text-espresso-950 text-xs font-bold shadow-lg"></div>
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-espresso dark:bg-sand text-paper dark:text-espresso-950 text-xs font-bold shadow-lg"></div>
 
   <script>
     const GITHUB_USERNAME = 'Muhamad-Fadhli-Alfarizi';
 
     const SKILL_PROOFS = {
       r: {
-        name: 'R & RStudio',
-        desc: 'Used to standardize and model 155 global currencies in BIAStatistics (2026) and troubleshoot undergraduate EDA lab practicums at Universitas Padjadjaran.',
+        name: 'R & RStudio:',
+        desc: 'Used to standardize and model 155 global currencies in BIAStatistics (2026) and troubleshoot undergraduate EDA lab practicums at Unpad.',
         target: '#research'
       },
       python: {
-        name: 'Python',
-        desc: 'Applied in data analysis workflows, exploratory modeling, and quantitative projects under the MySkill Data Science & Data Analysis specialization.',
+        name: 'Python:',
+        desc: 'Applied across exploratory data analysis, predictive & clustering exercises in the 16-course MySkill Data Analysis specialization.',
         target: '#achievements'
       },
       sql: {
-        name: 'SQL',
-        desc: 'Structured querying and relational data aggregation supporting data analysis pipelines and portfolio projects.',
-        target: '#profile'
+        name: 'SQL:',
+        desc: 'Structured querying and relational data aggregation supporting analytics workflows and portfolio work.',
+        target: '#leadership'
       },
       excel: {
-        name: 'Microsoft Excel',
-        desc: 'Core tool for Parametric Statistical Method & EDA laboratory teaching at Unpad and X̄ Control Chart verification.',
+        name: 'Microsoft Excel:',
+        desc: 'Core tool for teaching Parametric Statistical Methods & EDA practicums at Unpad and verifying X̄ Control Chart computations.',
         target: '#experience'
       },
-      web: {
-        name: 'HTML · CSS · JavaScript',
-        desc: 'Built this custom interactive portfolio and GitHub Pages showcase with dynamic GitHub API sync and 3D Coverflow stages.',
-        target: '#profile'
-      },
       sqc: {
-        name: 'Quality Control (X̄ Control Chart)',
-        desc: 'Core methodology in published BIAStatistics Vol. 6 No. 2 (2026) research benchmarking Indonesian Rupiah stability across 155 global currencies.',
+        name: 'Quality Control (X̄):',
+        desc: 'Primary method in my published BIAStatistics Vol. 6 No. 2 (2026) paper evaluating Rupiah stability against 155 global currencies.',
         target: '#research'
       },
       eda: {
-        name: 'Exploratory Data Analysis (EDA)',
-        desc: 'Facilitated undergraduate EDA laboratory sessions (Feb–Jul 2026) and completed the 16-course MySkill Data Analysis specialization.',
+        name: 'Exploratory Data Analysis:',
+        desc: 'Taught undergraduate EDA lab sessions (Feb–Jul 2026) and earned the MySkill Data Analysis Skill Specialization.',
         target: '#experience'
       },
       multivariate: {
-        name: 'Multivariate Analysis',
-        desc: 'Core undergraduate statistics specialization at Universitas Padjadjaran covering dimensional structure and clustering techniques.',
-        target: '#profile'
-      },
-      timeseries: {
-        name: 'Time Series Analysis',
-        desc: 'Analyzed five-year monthly exchange rate series (April 2021 – April 2026) across 155 international currencies.',
-        target: '#research'
-      },
-      expdesign: {
-        name: 'Experimental Design',
-        desc: 'Formal statistical experimentation, hypothesis formulation, and A/B evaluation across academic coursework and applied analytics.',
+        name: 'Multivariate Analysis:',
+        desc: 'Core Statistics coursework at Unpad covering dimensionality, structure, and clustering models.',
         target: '#experience'
       },
+      timeseries: {
+        name: 'Time Series:',
+        desc: 'Analyzed five years of monthly exchange rates (April 2021 – April 2026) across 155 global currencies.',
+        target: '#research'
+      },
+      web: {
+        name: 'HTML · CSS · JS:',
+        desc: 'Hand-crafted this interactive portfolio with 3D Coverflow stages, live GitHub API sync, and cursor-reactive motion.',
+        target: '#leadership'
+      },
       governance: {
-        name: 'Organizational Governance',
-        desc: 'Served as Chairperson of BE Himasta FMIPA Unpad leading 123 board members and 61 strategic programs, plus Project Officer of P2U MATRIKS (88 committee members).',
+        name: 'Leadership & Governance:',
+        desc: 'Serving as Chairperson of BE Himasta FMIPA Unpad leading 123 board members and 61 programs, plus P2U MATRIKS (88 committee members).',
         target: '#leadership'
-      },
-      pm: {
-        name: 'Project Management',
-        desc: 'Oversaw flagship departmental programs (Statistics Day, Munas IHMSI XVIII) and Vice Project Manager for MIPA Bersatu FMIPA Unpad.',
-        target: '#leadership'
-      },
-      speaking: {
-        name: 'Public Speaking & Presentation',
-        desc: 'Presented statistical research at SNSA V (2026), taught undergraduate lab cohorts, and represented Himasta as Putra Himasta Intelegensia (2025).',
-        target: '#achievements'
       }
     };
 
@@ -1114,10 +1070,9 @@
       {
         num: '01',
         status: 'Published',
-        badge: 'JOURNAL ARTICLE · 10 AUG 2026',
+        badge: 'Journal Article · 10 Aug 2026',
         title: "Analysis of the Rupiah's Performance Against Global Currencies Using an X̄ Control Chart",
         org: 'BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70 · Unpad',
-        authors: 'Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, Muhamad Fadhli Alfarizi',
         citation: 'Hidayat, Y., Fadani, R. I., Pradana, G. A., Immanuel, F. C., & Alfarizi, M. F. (2026). Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart. BIAStatistics Special Issue, 6(2), 63–70.',
         desc: "Applied Z-score standardization and X̄ Control Charts to five years of monthly exchange rates across 155 global currencies (April 2021 – April 2026) to benchmark the Indonesian Rupiah's relative position and stability.",
         tags: ['Z-Score Standardization', 'X̄ Control Chart', '155 Currencies', 'R & Excel'],
@@ -1128,13 +1083,12 @@
       {
         num: '02',
         status: 'Conference',
-        badge: 'CONFERENCE · SNSA V 2026',
+        badge: 'Conference · SNSA V 2026',
         title: 'Seminar Nasional Statistika Aktuaria V — Co-Author & Research Presentation',
         org: 'Department of Statistics, FMIPA Universitas Padjadjaran · 2026',
-        authors: 'Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, Muhamad Fadhli Alfarizi',
         citation: 'Hidayat, Y., Fadani, R. I., Pradana, G. A., Immanuel, F. C., & Alfarizi, M. F. (2026). Seminar Nasional Statistika Aktuaria V (SNSA V), Department of Statistics, Universitas Padjadjaran.',
         desc: 'Presented and published the research study "Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart" at Seminar Nasional Statistika Aktuaria V (2026) hosted by Universitas Padjadjaran.',
-        tags: ['Statistical Quality Control', 'SNSA V 2026', 'Published Proceedings', 'Unpad'],
+        tags: ['Statistical Quality Control', 'SNSA V 2026', 'Proceedings', 'Unpad'],
         image: 'certificates/snsa-v-2026.jpg',
         pdf: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
         linkLabel: 'View Issue'
@@ -1143,7 +1097,7 @@
 
     const CERTIFICATES = [
       {
-        badge: 'SPECIALIZATION · OCT 2026',
+        badge: 'Specialization · Oct 2026',
         title: 'Data Analysis — Skill Specialization',
         org: 'MySkill · 16 Courses · 16 Hours · 5 Oct 2026',
         credentialId: 'MS-20261005-lAR7C2DUSwnUJ91ewKfo',
@@ -1152,7 +1106,7 @@
         pdf: 'certificates/myskill-data-analysis.pdf'
       },
       {
-        badge: 'LEADERSHIP · 2025–2026',
+        badge: 'Leadership · 2025–2026',
         title: 'Chairperson — BE Himasta FMIPA Unpad',
         org: 'Universitas Padjadjaran · 123 Board Members',
         desc: 'Led 123 executive board members across all departments and oversaw 61 strategic work programs including Statistics Day and Munas IHMSI XVIII.',
@@ -1160,7 +1114,7 @@
         pdf: 'certificates/chairperson-himasta.pdf'
       },
       {
-        badge: 'AWARD · 2025',
+        badge: 'Award · 2025',
         title: 'Putra Himpunan Mahasiswa Statistika Intelegensia',
         org: 'Himasta FMIPA Universitas Padjadjaran · 2025',
         desc: 'Selected as Putra Himasta Intelegensia representing the Statistics student community at FMIPA Universitas Padjadjaran.',
@@ -1168,7 +1122,7 @@
         pdf: 'certificates/putra-himasta-2025.pdf'
       },
       {
-        badge: 'OLYMPIAD · 2022–2023',
+        badge: 'Olympiad · 2022–2023',
         title: 'National Science Olympiad (OSN) — Economics',
         org: 'SMA PKP Jakarta Islamic School · 2022 & 2023',
         desc: 'Represented SMA PKP Jakarta Islamic School as a delegate in the National Science Olympiad in Economics for two consecutive years.',
@@ -1214,13 +1168,14 @@
       document.body.removeChild(ta);
     }
 
-    /* Cursor-Following Motion: Glow, Elastic Ring, Core Dot, Click Ripple, 3D Tilt & Magnetic Pull */
+    /* Cursor-Following Motion: Glow, Elastic Ring, Core Dot, Ripple, Tilt, Parallax & Magnetic Pull */
     function initCursorMotion() {
       const glow = document.getElementById('cursor-glow');
       const ring = document.getElementById('cursor-ring');
       const dot = document.getElementById('cursor-dot');
       if (!glow || !ring || !dot) return;
 
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
       let tx = window.innerWidth / 2;
       let ty = window.innerHeight / 2;
       let gx = tx, gy = ty;
@@ -1238,6 +1193,12 @@
           ring.style.opacity = '1';
           dot.style.opacity = '0.95';
         }
+        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        parallaxEls.forEach((el) => {
+          const depth = Number(el.dataset.parallax) || 10;
+          el.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
+        });
       });
 
       document.addEventListener('pointerleave', () => {
@@ -1245,6 +1206,7 @@
         glow.style.opacity = '0';
         ring.style.opacity = '0';
         dot.style.opacity = '0';
+        parallaxEls.forEach((el) => { el.style.transform = ''; });
       });
 
       document.addEventListener('pointerdown', (e) => {
@@ -1282,16 +1244,15 @@
         gy += (ty - gy) * 0.07;
         rx += (tx - rx) * 0.16;
         ry += (ty - ry) * 0.16;
-        dx += (tx - dx) * 0.34;
-        dy += (ty - dy) * 0.34;
-        glow.style.transform = `translate3d(${gx - 220}px, ${gy - 220}px, 0)`;
+        dx += (tx - dx) * 0.35;
+        dy += (ty - dy) * 0.35;
+        glow.style.transform = `translate3d(${gx - 230}px, ${gy - 230}px, 0)`;
         ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
         dot.style.transform = `translate3d(${dx}px, ${dy}px, 0) translate(-50%, -50%)`;
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
 
-      // 3D Perspective Tilt + Warm Cursor Glint on [data-tilt] cards
       document.querySelectorAll('[data-tilt]').forEach((el) => {
         el.addEventListener('pointermove', (e) => {
           if (e.pointerType !== 'mouse') return;
@@ -1300,16 +1261,13 @@
           const y = (e.clientY - r.top) / r.height;
           el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
           el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-          const rotY = (x - 0.5) * 6;
-          const rotX = (0.5 - y) * 6;
-          el.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
+          const rotY = (x - 0.5) * 5.5;
+          const rotX = (0.5 - y) * 5.5;
+          el.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
         });
-        el.addEventListener('pointerleave', () => {
-          el.style.transform = '';
-        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
       });
 
-      // Subtle Magnetic Micro-Pull on [data-magnetic] controls
       document.querySelectorAll('[data-magnetic]').forEach((btn) => {
         btn.addEventListener('pointermove', (e) => {
           if (e.pointerType !== 'mouse') return;
@@ -1318,9 +1276,7 @@
           const my = (e.clientY - (r.top + r.height / 2)) * 0.16;
           btn.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
         });
-        btn.addEventListener('pointerleave', () => {
-          btn.style.transform = '';
-        });
+        btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
       });
     }
 
@@ -1350,39 +1306,38 @@
       target.classList.add('flash-highlight');
     }
 
-    /* Large Editorial Coverflow Publication Slider */
     function buildPubCoverflow() {
       const stage = document.getElementById('pub-stage');
       if (!stage) return;
       stage.innerHTML = PUBLICATIONS.map((p, idx) => `
-        <article data-pub-idx="${idx}" class="pub-item rounded-2xl border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 shadow-xl overflow-hidden cursor-pointer">
+        <article data-pub-idx="${idx}" class="pub-item rounded-[2rem] border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 shadow-xl overflow-hidden cursor-pointer">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 p-5 sm:p-7 items-center">
             <div class="md:col-span-5">
-              <div class="relative aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-linen dark:border-espresso-700 bg-espresso dark:bg-espresso-950 flex flex-col justify-between p-5 text-paper">
+              <div class="relative aspect-[16/10] md:aspect-[4/3] rounded-2xl overflow-hidden border border-linen dark:border-espresso-700 bg-espresso dark:bg-espresso-950 flex flex-col justify-between p-5 text-paper">
                 <img data-pub-img="${idx}" src="${p.image}" alt="${p.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
                 <div data-pub-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
-                  <div class="flex items-center justify-between gap-2 border-b border-sand/25 pb-2.5">
-                    <span class="font-mono-tabular text-[10px] font-semibold tracking-wider uppercase text-sand">${p.badge}</span>
-                    <span class="font-mono-tabular text-xs font-bold text-linen/80">${p.num}</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-paper/15 text-linen">${p.badge}</span>
+                    <span class="font-mono-tabular text-xs font-bold text-sand">${p.num}</span>
                   </div>
                   <div class="space-y-1.5">
-                    <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-caramel">Academic Publication</div>
+                    <div class="text-[11px] font-semibold text-sand">Academic Publication</div>
                     <div class="font-display text-base sm:text-lg font-bold leading-snug line-clamp-3">${p.title}</div>
-                    <div class="text-[11px] text-linen/85 line-clamp-1">${p.org}</div>
+                    <div class="text-[11px] text-linen/80 line-clamp-1">${p.org}</div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="md:col-span-7 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
-                <span class="px-2.5 py-0.5 rounded bg-linen/80 dark:bg-espresso-800 text-espresso dark:text-sand uppercase">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                <span class="px-3 py-0.5 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">
                   ${p.status}
                 </span>
-                <span class="text-espresso/70 dark:text-sand/80">NO. ${p.num} · ${idx + 1} / ${PUBLICATIONS.length}</span>
+                <span class="font-mono-tabular text-[11px] text-espresso/70 dark:text-sand/80">${idx + 1} / ${PUBLICATIONS.length}</span>
               </div>
 
-              <h3 class="font-display text-lg sm:text-xl font-bold text-espresso-900 dark:text-paper leading-snug line-clamp-2">
+              <h3 class="font-display text-lg sm:text-2xl font-bold text-espresso-900 dark:text-paper leading-snug line-clamp-2">
                 ${p.title}
               </h3>
 
@@ -1395,18 +1350,18 @@
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-0.5">
-                ${p.tags.map((t) => `<span class="font-mono-tabular px-2 py-0.5 rounded text-[10px] font-semibold bg-plaster dark:bg-espresso-800 text-espresso dark:text-linen">${t}</span>`).join('')}
+                ${p.tags.map((t) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cream dark:bg-espresso-800 text-espresso dark:text-linen">${t}</span>`).join('')}
               </div>
 
               <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-linen dark:border-espresso-800">
-                <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="pub-external-link inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">
+                <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="pub-external-link inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">
                   <span>${p.linkLabel || 'Read Publication'}</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
-                <button type="button" data-open-pub-modal="${idx}" class="open-pub-modal-btn px-3 py-2 rounded-lg text-xs font-semibold border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">
-                  Preview Details
+                <button type="button" data-open-pub-modal="${idx}" class="open-pub-modal-btn px-3.5 py-2 rounded-full text-xs font-semibold border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">
+                  Preview
                 </button>
-                <button type="button" data-copy-citation="${idx}" class="copy-citation-btn px-3 py-2 rounded-lg text-xs font-semibold border border-linen dark:border-espresso-800 hover:border-caramel text-espresso/85 dark:text-sand transition">
+                <button type="button" data-copy-citation="${idx}" class="copy-citation-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-cream dark:bg-espresso-800 hover:bg-linen dark:hover:bg-espresso-700 text-espresso dark:text-sand transition">
                   Copy APA
                 </button>
               </div>
@@ -1475,36 +1430,35 @@
       const dots = document.getElementById('pub-dots');
       if (dots) {
         dots.innerHTML = PUBLICATIONS.map((_, idx) => `
-          <button data-pub-dot-idx="${idx}" aria-label="Go to publication ${idx + 1}" class="pub-dot h-2.5 rounded-full transition-all ${idx === pubIndex ? 'w-8 bg-espresso dark:bg-sand' : 'w-2.5 bg-sand/70 dark:bg-espresso-700'}"></button>
+          <button data-pub-dot-idx="${idx}" aria-label="Go to publication ${idx + 1}" class="pub-dot h-2.5 rounded-full transition-all ${idx === pubIndex ? 'w-8 bg-espresso dark:bg-sand' : 'w-2.5 bg-sand/75 dark:bg-espresso-700'}"></button>
         `).join('');
       }
     }
 
-    /* Fluid 3-Card Coverflow Certificate Slider */
     function buildCoverflow() {
       const stage = document.getElementById('cert-stage');
       stage.innerHTML = CERTIFICATES.map((c, idx) => `
-        <div data-cert-idx="${idx}" class="cert-item rounded-2xl border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 p-4 shadow-lg space-y-3 cursor-pointer">
-          <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-linen dark:border-espresso-700 bg-espresso dark:bg-espresso-950 flex flex-col justify-between p-4 text-paper">
+        <div data-cert-idx="${idx}" class="cert-item rounded-3xl border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 p-4 shadow-lg space-y-3 cursor-pointer">
+          <div class="relative aspect-[16/10] rounded-2xl overflow-hidden border border-linen dark:border-espresso-700 bg-espresso dark:bg-espresso-950 flex flex-col justify-between p-4 text-paper">
             <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
             <div data-cert-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
               <div class="flex items-center justify-between">
-                <span class="font-mono-tabular px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-espresso-950/35 text-sand border border-sand/35">${c.badge}</span>
-                <span class="font-mono-tabular text-[11px] font-semibold text-linen/80">0${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-paper/15 text-linen">${c.badge}</span>
+                <span class="font-mono-tabular text-[11px] font-semibold text-sand">0${idx + 1}</span>
               </div>
               <div class="space-y-1">
-                <div class="font-mono-tabular text-[9px] font-semibold uppercase tracking-widest text-caramel">Verified Credential</div>
+                <div class="text-[10px] font-semibold text-sand">Verified Credential</div>
                 <div class="font-display text-base font-bold leading-snug line-clamp-2">${c.title}</div>
-                <div class="text-[11px] text-linen/85 line-clamp-1">${c.org}</div>
+                <div class="text-[11px] text-linen/80 line-clamp-1">${c.org}</div>
               </div>
             </div>
           </div>
-          <div class="space-y-0.5">
+          <div class="space-y-0.5 px-1">
             <h3 class="font-display text-sm font-bold text-espresso-900 dark:text-paper line-clamp-1">${c.title}</h3>
             <p class="text-[11px] font-medium text-espresso/75 dark:text-sand/85 line-clamp-1">${c.org}</p>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-linen dark:border-espresso-800">
-            <button type="button" data-open-modal="${idx}" class="open-cert-modal-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">
+          <div class="flex items-center justify-between pt-2 px-1 border-t border-linen dark:border-espresso-800">
+            <button type="button" data-open-modal="${idx}" class="open-cert-modal-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-cream dark:bg-espresso-800 hover:bg-espresso hover:text-paper dark:hover:bg-sand dark:hover:text-espresso-950 text-espresso dark:text-sand transition">
               Preview Details
             </button>
             <span class="font-mono-tabular text-[11px] font-semibold text-espresso/70 dark:text-sand/80">${idx + 1} / ${CERTIFICATES.length}</span>
@@ -1564,10 +1518,14 @@
         }
       });
 
+      document.querySelectorAll('.cert-timeline-btn').forEach((btn) => {
+        btn.classList.toggle('active-item', Number(btn.dataset.gotoCert) === certIndex);
+      });
+
       document.getElementById('cert-counter').textContent = (certIndex + 1) + ' / ' + total;
       const dots = document.getElementById('cert-dots');
       dots.innerHTML = CERTIFICATES.map((_, idx) => `
-        <button data-dot-idx="${idx}" aria-label="Go to certificate ${idx + 1}" class="cert-dot h-2 rounded-full transition-all ${idx === certIndex ? 'w-6 bg-espresso dark:bg-sand' : 'w-2 bg-sand/70 dark:bg-espresso-700'}"></button>
+        <button data-dot-idx="${idx}" aria-label="Go to certificate ${idx + 1}" class="cert-dot h-2 rounded-full transition-all ${idx === certIndex ? 'w-6 bg-espresso dark:bg-sand' : 'w-2 bg-sand/75 dark:bg-espresso-700'}"></button>
       `).join('');
     }
 
@@ -1616,7 +1574,7 @@
         btn.classList.toggle('active', btn.dataset.skill === key);
       });
       document.getElementById('skill-ev-name').textContent = info.name;
-      document.getElementById('skill-ev-desc').textContent = info.desc;
+      document.getElementById('skill-ev-desc').textContent = ' ' + info.desc;
       document.getElementById('skill-ev-jump').dataset.jump = info.target;
     }
 
@@ -1642,31 +1600,31 @@
         statusEl.textContent = 'Live GitHub API';
 
         if (!Array.isArray(repos) || repos.length === 0) {
-          grid.innerHTML = '<div class="col-span-full text-sm text-espresso/75 dark:text-sand/80 py-6 text-center rounded-xl border border-dashed border-sand dark:border-espresso-700">No public repositories found yet.</div>';
+          grid.innerHTML = '<div class="col-span-full text-sm text-espresso/75 dark:text-sand py-6 text-center rounded-3xl border border-dashed border-sand dark:border-espresso-700">No public repositories found yet.</div>';
           return;
         }
 
         grid.innerHTML = repos.slice(0, 6).map((r) => `
-          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="interactive-target tilt-surface rounded-xl border border-linen dark:border-espresso-800 bg-plaster/70 dark:bg-espresso-900 p-5 flex flex-col justify-between gap-4 hover:border-espresso dark:hover:border-sand">
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="interactive-target tilt-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-5 flex flex-col justify-between gap-4 hover:border-espresso dark:hover:border-sand">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-display font-bold text-sm text-espresso-900 dark:text-paper truncate">${r.name}</span>
-                <span class="font-mono-tabular text-[10px] font-semibold px-2 py-0.5 rounded bg-linen/80 dark:bg-espresso-800 text-espresso dark:text-sand shrink-0">${r.language || 'Repo'}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cream dark:bg-espresso-800 text-espresso dark:text-sand shrink-0">${r.language || 'Repo'}</span>
               </div>
               <p class="text-xs text-espresso-800/75 dark:text-linen/75 line-clamp-2 leading-relaxed">
                 ${r.description || 'Public repository on GitHub.'}
               </p>
             </div>
-            <div class="flex items-center justify-between font-mono-tabular text-[11px] font-semibold text-espresso/75 dark:text-sand/80 pt-3 border-t border-linen dark:border-espresso-800">
+            <div class="flex items-center justify-between font-mono-tabular text-[11px] font-semibold text-espresso/75 dark:text-sand pt-3 border-t border-linen dark:border-espresso-800">
               <span>★ ${r.stargazers_count || 0} · ⑂ ${r.forks_count || 0}</span>
-              <span class="text-espresso dark:text-sand">View →</span>
+              <span class="text-espresso dark:text-paper">Open →</span>
             </div>
           </a>
         `).join('');
       } catch (err) {
         statusEl.textContent = 'Offline Preview';
         grid.innerHTML = `
-          <div class="col-span-full text-xs text-espresso/75 dark:text-sand/80 py-6 px-4 text-center rounded-xl border border-dashed border-sand dark:border-espresso-700 bg-plaster/60 dark:bg-espresso-900/50">
+          <div class="col-span-full text-xs text-espresso/75 dark:text-sand py-6 px-4 text-center rounded-3xl border border-dashed border-sand dark:border-espresso-700 bg-paper/60 dark:bg-espresso-900/50">
             Live repository feed will automatically populate on GitHub Pages (<a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-espresso dark:text-sand">View GitHub Profile</a>).
           </div>
         `;
@@ -1700,29 +1658,25 @@
         link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
       });
 
-      // Proof & Evidence Jump Buttons
       document.querySelectorAll('.proof-jump-btn').forEach((btn) => {
         btn.addEventListener('click', () => jumpAndHighlight(btn.dataset.jump));
       });
 
-      // Expandable Experience Accordion
       document.querySelectorAll('.exp-toggle').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const row = btn.closest('.exp-row');
-          const body = row.querySelector('.exp-body');
-          const isOpen = row.dataset.open === 'true';
-          row.dataset.open = isOpen ? 'false' : 'true';
+          const card = btn.closest('.exp-card');
+          const body = card.querySelector('.exp-body');
+          const isOpen = card.dataset.open === 'true';
+          card.dataset.open = isOpen ? 'false' : 'true';
           btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
           body.classList.toggle('hidden', isOpen);
         });
       });
 
-      // Interactive Skills Proof Explorer
       document.querySelectorAll('.skill-btn').forEach((btn) => {
         btn.addEventListener('click', () => selectSkill(btn.dataset.skill));
       });
 
-      // Organizational Leadership Filters
       document.querySelectorAll('.org-pill').forEach((btn) => {
         btn.addEventListener('click', () => filterOrgs(btn.dataset.orgFilter));
       });
@@ -1845,7 +1799,6 @@
         btn.addEventListener('click', () => {
           certIndex = Number(btn.dataset.gotoCert);
           updateCoverflow();
-          showToast('Showing credential #' + (certIndex + 1));
         });
       });
 
