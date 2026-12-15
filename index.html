@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhamad Fadhli Alfarizi — Statistics &amp; Data Analysis Portfolio</title>
+  <meta name="description" content="Statistics undergraduate at Universitas Padjadjaran specializing in statistical modeling, exploratory data analysis, quality control, and organizational leadership." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -15,22 +16,25 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            display: ['Newsreader', 'Georgia', 'serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+            sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'IBM Plex Sans', 'system-ui', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
           },
           colors: {
-            mist: '#F2FEFE',
-            ink: '#0B1209',
-            skyfresh: '#CAE8FF',
-            sunlime: '#E7EA51',
-            canopy: {
-              DEFAULT: '#385B0B',
-              950: '#060A05',
-              900: '#0C130A',
-              850: '#131D10',
-              800: '#1A2815',
-              700: '#2A4315'
+            canvas: '#F8FAFC',
+            ink: '#0F172A',
+            muted: '#475569',
+            line: '#E2E8F0',
+            navy: {
+              DEFAULT: '#1E3A5F',
+              700: '#172E4C',
+              800: '#11223A',
+              900: '#0B1628',
+              950: '#070F1C'
+            },
+            tealaccent: {
+              DEFAULT: '#0F766E',
+              light: '#2DD4BF'
             }
           }
         }
@@ -38,104 +42,71 @@
     };
   </script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; }
-    h1, h2, .font-display { font-family: 'Newsreader', Georgia, serif; }
-    .font-mono-tabular { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
+    }
+    .font-mono-tabular {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Restrained Editorial Paper Wash (No Neon Blobs) */
-    .canopy-mesh {
+    /* Subtle Architectural Canvas Accent (No Neon Blobs) */
+    .canvas-backdrop {
       position: fixed;
       inset: 0;
       z-index: -2;
       pointer-events: none;
-      overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(202, 232, 255, 0.28) 0%, rgba(242, 254, 254, 0) 32%),
-        #F2FEFE;
+        linear-gradient(180deg, rgba(30, 58, 95, 0.045) 0%, rgba(248, 250, 252, 0) 28%),
+        #F8FAFC;
     }
-    html.dark .canopy-mesh {
+    html.dark .canvas-backdrop {
       background:
-        linear-gradient(180deg, rgba(56, 91, 11, 0.16) 0%, rgba(6, 10, 5, 0) 36%),
-        #060A05;
+        linear-gradient(180deg, rgba(56, 189, 248, 0.06) 0%, rgba(11, 17, 32, 0) 32%),
+        #0B1120;
     }
 
-    /* Accessible Focus & Tactile States */
+    /* Accessible Focus & Tactile Button Feedback */
     a:focus-visible,
     button:focus-visible {
-      outline: 2px solid #385B0B;
+      outline: 2px solid #1E3A5F;
       outline-offset: 2px;
       border-radius: 0.5rem;
     }
     html.dark a:focus-visible,
     html.dark button:focus-visible {
-      outline-color: #E7EA51;
+      outline-color: #2DD4BF;
     }
     button:active:not(:disabled),
     a.interactive-target:active {
       transform: scale(0.985);
     }
 
-    /* Minimal Precision Cursor Dot (Desktop Pointer Only) */
-    #cursor-dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 60;
-      background: #385B0B;
-      opacity: 0;
-      transform: translate3d(-50%, -50%, 0);
-      transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
-      will-change: transform;
-    }
-    html.dark #cursor-dot { background: #E7EA51; }
-    #cursor-dot.hovering {
-      width: 22px;
-      height: 22px;
-      background: rgba(231, 234, 81, 0.22);
-      border: 1px solid #385B0B;
-    }
-    html.dark #cursor-dot.hovering {
-      background: rgba(231, 234, 81, 0.16);
-      border: 1px solid #E7EA51;
-    }
-
-    /* Smooth Scroll-Reveal Motion */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Subtle Hairline Surface Elevation */
-    .smooth-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease;
+    /* Clean Elevation */
+    .lift-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
     }
-    .smooth-card:hover {
+    .lift-card:hover {
       transform: translateY(-2px);
+      box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.18);
     }
-
-    /* Coverflow 3-Card Certificate Stage */
-    .cert-stage {
-      perspective: 1200px;
-      touch-action: pan-y;
-      user-select: none;
-    }
-    .cert-item {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 100%;
-      max-width: 390px;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
-      will-change: transform, opacity;
+    html.dark .lift-card:hover {
+      box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.55);
     }
 
     /* Large Editorial Coverflow Stage for Publications */
@@ -149,231 +120,369 @@
       top: 0;
       left: 50%;
       width: calc(100% - 1.5rem);
-      max-width: 780px;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+      max-width: 820px;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, filter 0.42s ease;
       will-change: transform, opacity;
     }
 
-    /* Org filter pills */
-    .org-pill.active {
-      background-color: #385B0B;
-      color: #F2FEFE;
-      border-color: #385B0B;
+    /* Coverflow 3-Card Certificate Stage */
+    .cert-stage {
+      perspective: 1200px;
+      touch-action: pan-y;
+      user-select: none;
     }
-    html.dark .org-pill.active {
-      background-color: #E7EA51;
-      color: #060A05;
-      border-color: #E7EA51;
+    .cert-item {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 100%;
+      max-width: 400px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, filter 0.42s ease;
+      will-change: transform, opacity;
     }
 
-    @media (hover: none), (pointer: coarse) {
-      #cursor-dot { display: none !important; }
+    /* Filter Pills */
+    .org-pill.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    html.dark .org-pill.active {
+      background-color: #2DD4BF;
+      color: #0B1120;
+      border-color: #2DD4BF;
     }
   </style>
 </head>
-<body class="bg-mist text-ink dark:bg-canopy-950 dark:text-mist antialiased selection:bg-sunlime/60 selection:text-ink">
-  <!-- Subtle Topographic Contour Background -->
-  <div class="canopy-mesh" aria-hidden="true">
-    <svg class="absolute top-0 left-0 w-full h-[820px] opacity-25 dark:opacity-15" viewBox="0 0 1440 820" fill="none" preserveAspectRatio="none">
-      <path d="M-80 180 C240 60, 520 310, 860 190 C1150 90, 1320 220, 1520 140" stroke="#385B0B" stroke-opacity="0.22" stroke-width="1"/>
-      <path d="M-80 280 C280 160, 560 400, 910 260 C1180 155, 1340 295, 1520 220" stroke="#385B0B" stroke-opacity="0.12" stroke-width="1"/>
-      <path d="M-80 580 C260 470, 620 700, 980 550 C1220 450, 1380 600, 1520 520" stroke="#385B0B" stroke-opacity="0.1" stroke-width="1"/>
-    </svg>
-  </div>
+<body class="bg-canvas text-ink dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-navy/15 selection:text-navy dark:selection:bg-tealaccent-light/25 dark:selection:text-white">
+  <div class="canvas-backdrop" aria-hidden="true"></div>
 
-  <!-- Minimal Precision Cursor Dot -->
-  <div id="cursor-dot" aria-hidden="true"></div>
-
-  <!-- Sticky Editorial Masthead -->
-  <header class="sticky top-0 z-40 border-b border-canopy/15 dark:border-skyfresh/10 bg-mist/90 dark:bg-canopy-950/90 backdrop-blur-md">
+  <!-- Sticky Executive Masthead -->
+  <header class="sticky top-0 z-40 border-b border-line dark:border-slate-800/90 bg-canvas/92 dark:bg-[#0B1120]/92 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="interactive-target flex items-center gap-3 min-w-0 group">
-        <span class="font-mono-tabular w-8 h-8 rounded-lg bg-canopy dark:bg-sunlime text-mist dark:text-ink flex items-center justify-center text-[11px] font-semibold tracking-tight shrink-0">
+      <a href="#top" class="interactive-target flex items-center gap-3 min-w-0">
+        <span class="font-display w-9 h-9 rounded-lg bg-navy dark:bg-tealaccent-light text-white dark:text-[#0B1120] flex items-center justify-center text-sm font-bold tracking-tight shrink-0">
           MF
         </span>
-        <span class="text-sm tracking-tight truncate">
-          <span class="font-display text-base font-medium text-ink dark:text-mist">Muhamad Fadhli Alfarizi</span>
-        </span>
+        <div class="min-w-0">
+          <div class="font-display text-sm sm:text-base font-bold tracking-tight text-ink dark:text-white truncate">
+            Muhamad Fadhli Alfarizi
+          </div>
+          <div class="hidden sm:block font-mono-tabular text-[10px] font-medium text-muted dark:text-slate-400 tracking-wide">
+            STATISTICS &amp; DATA ANALYSIS
+          </div>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-[13px] font-medium text-ink/70 dark:text-mist/70" aria-label="Main navigation">
-        <a href="#about" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">About</a>
-        <a href="#skills" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Skills</a>
-        <a href="#projects" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Experience</a>
-        <a href="#organizations" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Leadership</a>
-        <a href="#research" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Publications</a>
-        <a href="#achievements" class="interactive-target hover:text-canopy dark:hover:text-sunlime transition">Certificates</a>
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-semibold text-slate-600 dark:text-slate-300" aria-label="Main navigation">
+        <a href="#research" class="interactive-target hover:text-navy dark:hover:text-tealaccent-light transition">Publications</a>
+        <a href="#experience" class="interactive-target hover:text-navy dark:hover:text-tealaccent-light transition">Experience</a>
+        <a href="#profile" class="interactive-target hover:text-navy dark:hover:text-tealaccent-light transition">Profile &amp; Skills</a>
+        <a href="#leadership" class="interactive-target hover:text-navy dark:hover:text-tealaccent-light transition">Leadership</a>
+        <a href="#achievements" class="interactive-target hover:text-navy dark:hover:text-tealaccent-light transition">Credentials</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#contact" class="interactive-target hidden sm:inline-flex items-center px-4 py-1.5 rounded-lg text-xs font-semibold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-ink transition">
+        <a href="#contact" class="interactive-target hidden sm:inline-flex items-center px-4 py-2 rounded-lg text-xs font-bold bg-navy hover:bg-navy-700 dark:bg-tealaccent-light dark:hover:bg-teal-300 text-white dark:text-[#0B1120] transition">
           Contact
         </a>
-        <button id="theme-toggle" aria-label="Switch Light or Dark mode" title="Switch Light / Dark mode" class="interactive-target p-2 rounded-lg border border-canopy/20 dark:border-skyfresh/20 bg-white/80 dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime text-canopy dark:text-sunlime transition">
+        <button id="theme-toggle" aria-label="Switch Light or Dark mode" title="Switch Light / Dark mode" class="interactive-target p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-slate-200 transition">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-        <button id="mobile-menu-btn" aria-label="Open menu" class="interactive-target md:hidden p-2 rounded-lg border border-canopy/20 dark:border-skyfresh/20 bg-white/80 dark:bg-canopy-900 text-ink dark:text-mist">
+        <button id="mobile-menu-btn" aria-label="Open navigation menu" class="interactive-target md:hidden p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-ink dark:text-slate-100">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-canopy/15 dark:border-skyfresh/10 bg-mist/98 dark:bg-canopy-950/98 backdrop-blur-md px-5 py-3 space-y-1.5 text-sm font-medium">
-      <a href="#about" class="mobile-nav-link block py-1.5 text-ink/80 dark:text-mist/85">About</a>
-      <a href="#skills" class="mobile-nav-link block py-1.5 text-ink/80 dark:text-mist/85">Skills</a>
-      <a href="#projects" class="mobile-nav-link block py-1.5 text-ink/80 dark:text-mist/85">Experience</a>
-      <a href="#organizations" class="mobile-nav-link block py-1.5 text-ink/80 dark:text-mist/85">Leadership</a>
-      <a href="#research" class="mobile-nav-link block py-1.5 text-ink/80 dark:text-mist/85">Publications</a>
-      <a href="#achievements" class="mobile-nav-link block py-1.5 text-ink/80 dark:text-mist/85">Certificates</a>
-      <a href="#contact" class="mobile-nav-link block py-1.5 text-canopy dark:text-sunlime font-semibold">Contact</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-line dark:border-slate-800 bg-white/98 dark:bg-slate-950/98 backdrop-blur-md px-5 py-3 space-y-1.5 text-sm font-semibold">
+      <a href="#research" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Publications</a>
+      <a href="#experience" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Experience</a>
+      <a href="#profile" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Profile &amp; Skills</a>
+      <a href="#leadership" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Leadership</a>
+      <a href="#achievements" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-slate-200">Credentials</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-navy dark:text-tealaccent-light">Contact</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- ==================== EDITORIAL HERO SPREAD ==================== -->
+    <!-- ==================== EXECUTIVE HERO ==================== -->
     <section class="relative">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          <!-- Left Editorial Column -->
-          <div class="lg:col-span-7 space-y-7 reveal">
-            <div class="font-mono-tabular text-xs text-canopy dark:text-skyfresh/85 tracking-wide flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span>S-1 STATISTIKA · UNIVERSITAS PADJADJARAN</span>
-              <span class="text-canopy/35 dark:text-skyfresh/30">/</span>
-              <span>BANDUNG, INDONESIA</span>
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-18 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Authority Column -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="font-mono-tabular text-xs font-semibold text-tealaccent dark:text-tealaccent-light tracking-wider uppercase flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span>B.Sc. Statistics · Universitas Padjadjaran</span>
+              <span class="text-slate-300 dark:text-slate-600">|</span>
+              <span>Bandung, Indonesia</span>
             </div>
 
-            <h1 class="font-display text-5xl sm:text-7xl font-normal tracking-tight leading-[0.98] text-ink dark:text-mist">
-              Muhamad<br />
-              <em class="italic text-canopy dark:text-sunlime">Fadhli Alfarizi</em>
+            <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05] text-ink dark:text-white">
+              Muhamad Fadhli<br />
+              <span class="text-navy dark:text-sky-300">Alfarizi</span>
             </h1>
 
-            <p class="font-display text-xl sm:text-2xl text-ink/90 dark:text-mist/90 leading-snug max-w-xl">
-              Turning statistical rigor into clear, actionable decisions.
+            <p class="text-lg sm:text-xl font-semibold text-slate-800 dark:text-slate-200 leading-snug max-w-xl">
+              Statistical modeling, exploratory data analysis, and organizational execution—built for rigorous, clear decisions.
             </p>
 
-            <p class="text-sm sm:text-[15px] text-ink/70 dark:text-mist/70 leading-relaxed max-w-lg">
-              Third-year Statistics undergraduate (Class of 2024) combining statistical modeling, exploratory data analysis, and organizational leadership across research and applied analytics.
+            <p class="text-sm sm:text-[15px] font-normal text-muted dark:text-slate-400 leading-relaxed max-w-xl">
+              Third-year Statistics undergraduate (Class of 2024) with peer-reviewed research in statistical quality control, hands-on teaching experience in R and Excel practicums, and executive leadership across 123 board members at FMIPA Unpad.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#projects" class="interactive-target inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-ink transition">
-                <span>Selected work</span>
+              <a href="#research" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-bold bg-navy hover:bg-navy-700 dark:bg-tealaccent-light dark:hover:bg-teal-300 text-white dark:text-[#0B1120] transition shadow-sm">
+                <span>View Publications</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
-              <a href="#research" class="interactive-target inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium border border-canopy/25 dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist transition">
-                <span>Read publications</span>
+              <a href="#achievements" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-slate-100 transition">
+                <span>Credentials &amp; Certificates</span>
               </a>
             </div>
 
-            <!-- Quiet Editorial Social Strip -->
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-5 border-t border-canopy/15 dark:border-skyfresh/15 text-xs font-medium text-ink/75 dark:text-mist/75">
-              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target inline-flex items-center gap-1.5 hover:text-canopy dark:hover:text-sunlime transition">
+            <!-- Direct Links Strip -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-line dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target inline-flex items-center gap-1.5 hover:text-navy dark:hover:text-tealaccent-light transition">
                 <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                 <span>Email</span>
               </a>
-              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-canopy dark:hover:text-sunlime transition">
+              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-navy dark:hover:text-tealaccent-light transition">
                 <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
                 <span>LinkedIn</span>
               </a>
-              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-canopy dark:hover:text-sunlime transition">
+              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-navy dark:hover:text-tealaccent-light transition">
                 <i data-lucide="github" class="w-3.5 h-3.5"></i>
                 <span>GitHub</span>
               </a>
-              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-canopy dark:hover:text-sunlime transition">
+              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-1.5 hover:text-navy dark:hover:text-tealaccent-light transition">
                 <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
                 <span>Instagram</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Architectural Editorial Portrait Plate -->
+          <!-- Right Structured Portrait Frame -->
           <div class="lg:col-span-5 flex justify-center lg:justify-end reveal">
-            <figure class="w-full max-w-[330px] sm:max-w-[350px] rounded-2xl border border-canopy/20 dark:border-skyfresh/20 bg-white/90 dark:bg-canopy-900 p-3">
-              <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-skyfresh/30 dark:bg-canopy-850">
+            <figure class="w-full max-w-[330px] sm:max-w-[355px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 shadow-sm">
+              <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800">
                 <img id="hero-avatar" src="https://avatars.githubusercontent.com/Muhamad-Fadhli-Alfarizi" alt="Muhamad Fadhli Alfarizi" class="w-full h-full object-cover object-top" />
-                <div id="hero-avatar-fallback" class="hidden w-full h-full bg-canopy flex items-center justify-center text-mist text-6xl font-display">
+                <div id="hero-avatar-fallback" class="hidden w-full h-full bg-navy flex items-center justify-center text-white text-6xl font-display font-bold">
                   MF
                 </div>
               </div>
-              <figcaption class="pt-3 px-1 flex items-center justify-between gap-2 border-t border-canopy/10 dark:border-skyfresh/10 mt-3">
+              <figcaption class="pt-3.5 px-1.5 mt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                 <div>
-                  <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-canopy dark:text-sunlime">Fig. 01 · Profile</div>
-                  <div class="text-xs font-medium text-ink/80 dark:text-mist/85">B.Sc. Statistics · Unpad</div>
+                  <div class="text-xs font-bold text-ink dark:text-white">S-1 Statistika · FMIPA</div>
+                  <div class="text-[11px] font-medium text-muted dark:text-slate-400">Universitas Padjadjaran</div>
                 </div>
-                <span class="font-mono-tabular text-[11px] text-ink/60 dark:text-skyfresh/75">2024–2028</span>
+                <span class="font-mono-tabular px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-navy dark:text-tealaccent-light">
+                  2024–2028
+                </span>
               </figcaption>
             </figure>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 01 · ABOUT & EDUCATION ==================== -->
-    <section id="about" class="py-20 border-t border-canopy/15 dark:border-skyfresh/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-        <div class="reveal flex items-baseline gap-4">
-          <span class="font-mono-tabular text-xs font-medium text-canopy dark:text-sunlime">01</span>
-          <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-ink dark:text-mist">About &amp; Education</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <!-- Editorial Bio -->
-          <div class="lg:col-span-7 space-y-5 reveal text-sm sm:text-[15px] text-ink/80 dark:text-mist/80 leading-relaxed">
-            <p class="font-display text-lg sm:text-xl text-ink dark:text-mist leading-snug">
-              I am Muhamad Fadhli Alfarizi, a third-year Bachelor of Statistics student at Universitas Padjadjaran focusing on quantitative modeling, exploratory analysis, and statistical quality control.
-            </p>
-            <p>
-              My academic training spans multivariate analysis, time series, experimental design, and statistical quality control using R, Python, SQL, and Microsoft Excel. As a <strong class="font-semibold text-ink dark:text-mist">Laboratory Teaching Assistant</strong> at the Department of Statistics, I mentor undergraduates through Parametric Statistical Methods and Exploratory Data Analysis (EDA)—troubleshooting R scripts and Excel models while helping translate output into sound conclusions.
-            </p>
-            <p>
-              Outside the lab, I bring primary fieldwork experience from structured community satisfaction surveys at <strong class="font-semibold text-ink dark:text-mist">RS Hasan Sadikin Bandung</strong>, published research benchmarking the Rupiah against 155 global currencies via X̄ Control Charts, and executive leadership as <strong class="font-semibold text-ink dark:text-mist">Chairperson of BE Himasta FMIPA Unpad</strong> overseeing 123 board members and 61 programs.
-            </p>
+        <!-- Real Fact-Based Proof Ledger -->
+        <div class="mt-14 pt-8 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 reveal">
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-navy dark:text-white font-mono-tabular">155</div>
+            <div class="text-xs font-bold text-ink dark:text-slate-200">Global Currencies Modeled</div>
+            <div class="text-[11px] text-muted dark:text-slate-400">Published in BIAStatistics (2026)</div>
           </div>
-
-          <!-- Hairline Education Ledger -->
-          <div class="lg:col-span-5 divide-y divide-canopy/15 dark:divide-skyfresh/15 border-y border-canopy/15 dark:border-skyfresh/15 reveal">
-            <div class="py-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] text-canopy dark:text-sunlime">
-                <span>UNDERGRADUATE</span>
-                <span>2024 – 2028 (EXP.)</span>
-              </div>
-              <div class="font-display text-xl text-ink dark:text-mist">Universitas Padjadjaran</div>
-              <div class="text-xs font-medium text-ink/70 dark:text-skyfresh/85">Bachelor of Statistics (S-1 Statistika) · Sumedang</div>
-              <p class="text-xs text-ink/65 dark:text-mist/65 pt-1 leading-relaxed">
-                Statistical modeling, multivariate analysis, time series, experimental design, and statistical quality control using R.
-              </p>
-            </div>
-
-            <div class="py-5 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] text-canopy/80 dark:text-skyfresh/80">
-                <span>SENIOR HIGH SCHOOL</span>
-                <span>2021 – 2024</span>
-              </div>
-              <div class="font-display text-xl text-ink dark:text-mist">SMA PKP Jakarta Islamic School</div>
-              <div class="text-xs font-medium text-ink/70 dark:text-skyfresh/85">Jakarta, Indonesia</div>
-              <p class="text-xs text-ink/65 dark:text-mist/65 pt-1 leading-relaxed">
-                School delegate for the National Science Olympiad (OSN) in Economics in 2022 and 2023.
-              </p>
-            </div>
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-navy dark:text-white font-mono-tabular">123</div>
+            <div class="text-xs font-bold text-ink dark:text-slate-200">Executive Board Members</div>
+            <div class="text-[11px] text-muted dark:text-slate-400">Led as Chairperson, BE Himasta</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-navy dark:text-white font-mono-tabular">61</div>
+            <div class="text-xs font-bold text-ink dark:text-slate-200">Strategic Programs</div>
+            <div class="text-[11px] text-muted dark:text-slate-400">Annual departmental governance</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-navy dark:text-white font-mono-tabular">2×</div>
+            <div class="text-xs font-bold text-ink dark:text-slate-200">Lab Teaching Assistant</div>
+            <div class="text-[11px] text-muted dark:text-slate-400">Parametric Methods &amp; EDA (Unpad)</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02 · CAPABILITIES (EDITORIAL LEDGER, ZERO BOX CLUTTER) ==================== -->
-    <section id="skills" class="py-20 border-t border-canopy/15 dark:border-skyfresh/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
-        <div class="flex items-baseline gap-4">
-          <span class="font-mono-tabular text-xs font-medium text-canopy dark:text-sunlime">02</span>
-          <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-ink dark:text-mist">Skills &amp; Languages</h2>
+    <!-- ==================== 01 · RESEARCH & PUBLICATIONS (LARGE COVERFLOW SHOWCASE) ==================== -->
+    <section id="research" class="py-20 border-t border-line dark:border-slate-800/90 bg-white/60 dark:bg-slate-900/35">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center gap-3">
+              <span class="font-mono-tabular text-xs font-semibold text-tealaccent dark:text-tealaccent-light">01</span>
+              <span class="h-px w-8 bg-slate-300 dark:bg-slate-700"></span>
+              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-muted dark:text-slate-400">Peer-Reviewed Output</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-white">Research &amp; Publications</h2>
+            <p class="text-sm text-muted dark:text-slate-400 max-w-2xl">
+              Drag, swipe, or click the side cards to explore published journal work and national conference presentations.
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-mono-tabular text-xs font-semibold text-muted dark:text-slate-400">SLIDE</span>
+            <span id="pub-counter" class="font-mono-tabular px-3 py-1 rounded-md text-xs font-bold bg-navy dark:bg-tealaccent-light text-white dark:text-[#0B1120]">1 / 2</span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-canopy/15 dark:divide-skyfresh/15 border-y border-canopy/15 dark:border-skyfresh/15">
+        <div class="relative">
+          <!-- Left / Right Large Arrows -->
+          <button id="prev-pub" aria-label="Previous publication" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-white shadow-md flex items-center justify-center transition">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="next-pub" aria-label="Next publication" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-white shadow-md flex items-center justify-center transition">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Large 3D Coverflow Publication Stage -->
+          <div id="pub-stage" class="pub-stage relative h-[560px] sm:h-[510px] md:h-[430px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
+        </div>
+
+        <!-- Publication Dots -->
+        <div id="pub-dots" class="flex items-center justify-center gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 · PROFESSIONAL EXPERIENCE & APPLIED WORK ==================== -->
+    <section id="experience" class="py-20 border-t border-line dark:border-slate-800/90">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Sticky Context -->
+          <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="font-mono-tabular text-xs font-semibold text-tealaccent dark:text-tealaccent-light">02</span>
+              <span class="h-px w-8 bg-slate-300 dark:bg-slate-700"></span>
+              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-muted dark:text-slate-400">Applied Track Record</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-white">
+              Experience &amp; Fieldwork
+            </h2>
+            <p class="text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Bridging statistical theory with laboratory instruction, R and Excel troubleshooting, and primary healthcare service-quality data collection.
+            </p>
+            <div class="pt-2 space-y-2 border-t border-line dark:border-slate-800 font-mono-tabular text-[11px] font-semibold text-navy dark:text-sky-300">
+              <div>· R &amp; Excel Troubleshooting</div>
+              <div>· Parametric Hypothesis Testing</div>
+              <div>· Primary Survey Execution</div>
+            </div>
+          </div>
+
+          <!-- Right Clean Hairline Experience Ledger -->
+          <div class="lg:col-span-8 divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
+            <article class="py-6 sm:py-7 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink dark:text-white">
+                  Lab Teaching Assistant — Parametric Statistical Method
+                </h3>
+                <span class="font-mono-tabular px-2.5 py-1 rounded text-[11px] font-semibold bg-navy/10 dark:bg-tealaccent-light/15 text-navy dark:text-tealaccent-light">
+                  AUG 2026 – PRESENT
+                </span>
+              </div>
+              <div class="text-xs font-semibold text-tealaccent dark:text-sky-300">
+                Department of Statistics, Universitas Padjadjaran
+              </div>
+              <p class="text-sm text-muted dark:text-slate-300 leading-relaxed">
+                Guided undergraduate students through hypothesis testing, parametric inference, and Excel workflow troubleshooting while contributing to practicum modules and grading assessments.
+              </p>
+            </article>
+
+            <article class="py-6 sm:py-7 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink dark:text-white">
+                  Lab Teaching Assistant — Exploratory Data Analysis
+                </h3>
+                <span class="font-mono-tabular px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  FEB – JUL 2026
+                </span>
+              </div>
+              <div class="text-xs font-semibold text-tealaccent dark:text-sky-300">
+                Department of Statistics, Universitas Padjadjaran
+              </div>
+              <p class="text-sm text-muted dark:text-slate-300 leading-relaxed">
+                Facilitated hands-on lab sessions covering data cleaning, exploratory visualization, and R &amp; Excel code debugging for undergraduate cohorts.
+              </p>
+            </article>
+
+            <article class="py-6 sm:py-7 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-lg sm:text-xl font-bold text-ink dark:text-white">
+                  Community Satisfaction Surveyor
+                </h3>
+                <span class="font-mono-tabular px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  JUN 2026
+                </span>
+              </div>
+              <div class="text-xs font-semibold text-tealaccent dark:text-sky-300">
+                Rumah Sakit Hasan Sadikin (RSHS), Bandung
+              </div>
+              <p class="text-sm text-muted dark:text-slate-300 leading-relaxed">
+                Executed primary fieldwork via structured community satisfaction interviews, enforcing response completeness, consistency, and data integrity for institutional service evaluation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 · PROFILE, EDUCATION, SKILLS & GITHUB ==================== -->
+    <section id="profile" class="py-20 border-t border-line dark:border-slate-800/90 bg-white/60 dark:bg-slate-900/35">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-14 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="font-mono-tabular text-xs font-semibold text-tealaccent dark:text-tealaccent-light">03</span>
+              <span class="h-px w-8 bg-slate-300 dark:bg-slate-700"></span>
+              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-muted dark:text-slate-400">Background &amp; Capabilities</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-white">
+              Education &amp; Technical Stack
+            </h2>
+            <p class="text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Grounded in mathematical statistics and applied data workflows—combining analytical precision with structured leadership and stakeholder communication.
+            </p>
+          </div>
+
+          <!-- Two-Column Institutional Education -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-tealaccent dark:text-tealaccent-light">UNDERGRADUATE</span>
+                <span class="text-muted dark:text-slate-400">2024 – 2028</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">Universitas Padjadjaran</h3>
+              <div class="text-xs font-semibold text-navy dark:text-sky-300">Bachelor of Statistics (S-1 Statistika)</div>
+              <p class="text-xs text-muted dark:text-slate-400 leading-relaxed">
+                Multivariate analysis, time series, experimental design, and statistical quality control using R.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-slate-500 dark:text-slate-400">HIGH SCHOOL</span>
+                <span class="text-muted dark:text-slate-400">2021 – 2024</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">SMA PKP Jakarta Islamic School</h3>
+              <div class="text-xs font-semibold text-navy dark:text-sky-300">Jakarta, Indonesia</div>
+              <p class="text-xs text-muted dark:text-slate-400 leading-relaxed">
+                School delegate at the National Science Olympiad (OSN) in Economics for two consecutive years (2022 &amp; 2023).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Hairline Capabilities Matrix -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
           <div class="py-6 lg:pr-6 space-y-3">
-            <div class="font-mono-tabular text-[11px] uppercase tracking-wider text-canopy dark:text-sunlime">Programming &amp; Tools</div>
-            <ul class="space-y-1.5 text-sm text-ink/85 dark:text-mist/85">
+            <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-navy dark:text-tealaccent-light">Programming &amp; Tools</div>
+            <ul class="space-y-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
               <li>R &amp; RStudio</li>
               <li>Python &amp; Jupyter</li>
               <li>SQL (PostgreSQL)</li>
@@ -383,273 +492,56 @@
           </div>
 
           <div class="py-6 lg:px-6 space-y-3">
-            <div class="font-mono-tabular text-[11px] uppercase tracking-wider text-canopy dark:text-sunlime">Statistical Methods</div>
-            <ul class="space-y-1.5 text-sm text-ink/85 dark:text-mist/85">
+            <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-navy dark:text-tealaccent-light">Statistical Methods</div>
+            <ul class="space-y-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
               <li>Exploratory Data Analysis</li>
               <li>Multivariate Analysis</li>
-              <li>Time Series Analysis</li>
+              <li>Time Series Forecasting</li>
               <li>Quality Control (X̄ Chart)</li>
               <li>Experimental Design</li>
             </ul>
           </div>
 
           <div class="py-6 lg:px-6 space-y-3">
-            <div class="font-mono-tabular text-[11px] uppercase tracking-wider text-canopy dark:text-sunlime">Leadership &amp; Delivery</div>
-            <ul class="space-y-1.5 text-sm text-ink/85 dark:text-mist/85">
-              <li>Organizational Leadership</li>
+            <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-navy dark:text-tealaccent-light">Leadership &amp; Delivery</div>
+            <ul class="space-y-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+              <li>Organizational Governance</li>
               <li>Project Management</li>
               <li>Team Coordination</li>
               <li>Public Speaking</li>
-              <li>Analytical Presentation</li>
+              <li>Executive Presentation</li>
             </ul>
           </div>
 
           <div class="py-6 lg:pl-6 space-y-3">
-            <div class="font-mono-tabular text-[11px] uppercase tracking-wider text-canopy dark:text-sunlime">Languages</div>
+            <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-navy dark:text-tealaccent-light">Languages</div>
             <div class="space-y-3 text-sm">
-              <div class="flex items-baseline justify-between gap-2 pb-2 border-b border-canopy/10 dark:border-skyfresh/10">
-                <span class="font-medium text-ink dark:text-mist">Bahasa Indonesia</span>
-                <span class="font-mono-tabular text-[11px] text-canopy dark:text-sunlime">Native</span>
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200 dark:border-slate-800">
+                <span class="font-semibold text-ink dark:text-white">Bahasa Indonesia</span>
+                <span class="font-mono-tabular text-[11px] font-semibold text-tealaccent dark:text-tealaccent-light">Native</span>
               </div>
-              <div class="flex items-baseline justify-between gap-2">
-                <span class="font-medium text-ink dark:text-mist">English</span>
-                <span class="font-mono-tabular text-[11px] text-canopy/80 dark:text-skyfresh">Proficient</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 03 · SELECTED WORK & PROFESSIONAL EXPERIENCE ==================== -->
-    <section id="projects" class="py-20 border-t border-canopy/15 dark:border-skyfresh/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
-        <div class="reveal flex items-baseline gap-4">
-          <span class="font-mono-tabular text-xs font-medium text-canopy dark:text-sunlime">03</span>
-          <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-ink dark:text-mist">Selected Work &amp; Experience</h2>
-        </div>
-
-        <!-- Work 01: Single-Frame Printed Journal Plate (No Card-in-Card Nesting) -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
-          <div class="lg:col-span-6">
-            <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" class="interactive-target smooth-card block rounded-2xl border border-canopy/20 dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 sm:p-8 space-y-5 group">
-              <div class="flex items-center justify-between border-b border-canopy/15 dark:border-skyfresh/15 pb-3 font-mono-tabular text-[10px] uppercase tracking-wider text-canopy dark:text-skyfresh">
-                <span>BIAStatistics · Special Issue</span>
-                <span>Vol. 6 No. 2 · pp. 63–70</span>
-              </div>
-              <div class="space-y-2.5">
-                <div class="font-display text-xl sm:text-2xl text-ink dark:text-mist leading-snug group-hover:text-canopy dark:group-hover:text-sunlime transition">
-                  Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart
-                </div>
-                <div class="text-xs text-ink/70 dark:text-mist/70 leading-relaxed">
-                  Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, <strong class="font-semibold text-ink dark:text-sunlime">Muhamad Fadhli Alfarizi</strong>
-                </div>
-                <div class="text-[11px] italic text-canopy/85 dark:text-skyfresh/80">
-                  Department of Statistics, FMIPA Universitas Padjadjaran
-                </div>
-              </div>
-              <p class="text-xs text-ink/75 dark:text-mist/75 leading-relaxed border-l-2 border-canopy/40 dark:border-sunlime/50 pl-3.5">
-                Monthly exchange rates for 155 global currencies (April 2021 – April 2026) standardized via Z-scores and analyzed with X̄ Control Charts to benchmark Rupiah stability.
-              </p>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-canopy/10 dark:border-skyfresh/10 font-mono-tabular text-[11px]">
-                <span class="text-ink/60 dark:text-skyfresh/75">SNSA V · AUG 2026</span>
-                <span class="inline-flex items-center gap-1 font-semibold text-canopy dark:text-sunlime">
-                  <span>Open Journal</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </span>
-              </div>
-            </a>
-          </div>
-
-          <div class="lg:col-span-6 space-y-5">
-            <div class="font-mono-tabular text-xs text-canopy dark:text-sunlime">03.1 · PUBLISHED RESEARCH · 10 AUG 2026</div>
-            <h3 class="font-display text-2xl sm:text-3xl font-normal tracking-tight text-ink dark:text-mist leading-tight">
-              Rupiah Performance Against Global Currencies Using an X̄ Control Chart
-            </h3>
-            <p class="text-sm text-ink/75 dark:text-mist/75 leading-relaxed">
-              Applied Z-score standardization and X̄ Control Charts to five years of monthly exchange rate data across 155 global currencies (April 2021 – April 2026) to evaluate the Indonesian Rupiah's stability and comparative global standing.
-            </p>
-            <div class="space-y-2.5 pt-3 text-xs border-t border-canopy/15 dark:border-skyfresh/15">
-              <div class="flex gap-4">
-                <span class="font-mono-tabular w-20 text-canopy dark:text-skyfresh/80 shrink-0">METHODS</span>
-                <span class="text-ink/85 dark:text-mist/90">Z-score Standardization, X̄ Control Chart, Statistical Quality Control</span>
-              </div>
-              <div class="flex gap-4">
-                <span class="font-mono-tabular w-20 text-canopy dark:text-skyfresh/80 shrink-0">TOOLS</span>
-                <span class="text-ink/85 dark:text-mist/90">R · Microsoft Excel · Statistical Quality Control</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-ink dark:text-white">English</span>
+                <span class="font-mono-tabular text-[11px] font-semibold text-navy dark:text-sky-300">Proficient</span>
               </div>
             </div>
-            <div class="pt-1">
-              <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" class="interactive-target inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-ink transition">
-                <span>Read Paper on BIAStatistics</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Work 02: Professional Experiences Ledger -->
-        <article class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-10 border-t border-canopy/15 dark:border-skyfresh/10 reveal">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="font-mono-tabular text-xs text-canopy dark:text-sunlime">03.2 · APPLIED EXPERIENCE · FEB 2026 – PRESENT</div>
-            <h3 class="font-display text-2xl sm:text-3xl font-normal tracking-tight text-ink dark:text-mist leading-tight">
-              Laboratory Teaching Assistant &amp; Community Satisfaction Surveyor
-            </h3>
-            <p class="text-sm text-ink/75 dark:text-mist/75 leading-relaxed">
-              Facilitated undergraduate practicums in Parametric Statistical Methods and Exploratory Data Analysis at Universitas Padjadjaran, alongside executing primary healthcare service-quality surveys at RS Hasan Sadikin Bandung.
-            </p>
-            <div class="font-mono-tabular text-[11px] text-canopy/85 dark:text-skyfresh/80 pt-1">
-              R &amp; Excel Troubleshooting · Hypothesis Testing · Primary Survey Data
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 divide-y divide-canopy/15 dark:divide-skyfresh/15 border-y border-canopy/15 dark:border-skyfresh/15">
-            <div class="py-5 space-y-1.5">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div class="font-semibold text-sm sm:text-base text-ink dark:text-mist">Lab Teaching Assistant — Parametric Statistical Method</div>
-                <span class="font-mono-tabular text-[11px] text-canopy dark:text-sunlime">AUG 2026 – PRESENT</span>
-              </div>
-              <div class="text-xs font-medium text-canopy/90 dark:text-skyfresh">Department of Statistics, Universitas Padjadjaran</div>
-              <p class="text-xs sm:text-[13px] text-ink/70 dark:text-mist/70 leading-relaxed pt-0.5">Guided students in hypothesis testing, statistical analysis, and Excel troubleshooting while contributing to practicum materials and assessments.</p>
-            </div>
-
-            <div class="py-5 space-y-1.5">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div class="font-semibold text-sm sm:text-base text-ink dark:text-mist">Lab Teaching Assistant — Exploratory Data Analysis</div>
-                <span class="font-mono-tabular text-[11px] text-ink/60 dark:text-skyfresh/75">FEB – JUL 2026</span>
-              </div>
-              <div class="text-xs font-medium text-canopy/90 dark:text-skyfresh">Department of Statistics, Universitas Padjadjaran</div>
-              <p class="text-xs sm:text-[13px] text-ink/70 dark:text-mist/70 leading-relaxed pt-0.5">Facilitated data exploration, statistical visualization, and R &amp; Excel code troubleshooting across undergraduate EDA lab sessions.</p>
-            </div>
-
-            <div class="py-5 space-y-1.5">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div class="font-semibold text-sm sm:text-base text-ink dark:text-mist">Community Satisfaction Surveyor</div>
-                <span class="font-mono-tabular text-[11px] text-ink/60 dark:text-skyfresh/75">JUN 2026</span>
-              </div>
-              <div class="text-xs font-medium text-canopy/90 dark:text-skyfresh">Rumah Sakit Hasan Sadikin (RSHS), Bandung</div>
-              <p class="text-xs sm:text-[13px] text-ink/70 dark:text-mist/70 leading-relaxed pt-0.5">Conducted primary data collection through structured community satisfaction surveys, ensuring completeness, consistency, and accuracy of respondent feedback.</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 04 · ORGANIZATIONAL & EVENT LEADERSHIP ==================== -->
-    <section id="organizations" class="py-20 border-t border-canopy/15 dark:border-skyfresh/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="flex items-baseline gap-4">
-            <span class="font-mono-tabular text-xs font-medium text-canopy dark:text-sunlime">04</span>
-            <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-ink dark:text-mist">Organizational Leadership</h2>
-          </div>
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter organizational experiences">
-            <button data-org-filter="all" class="interactive-target org-pill active px-3.5 py-1.5 rounded-lg text-xs font-medium border border-canopy/20 dark:border-skyfresh/20 bg-white/80 dark:bg-canopy-900 transition">All (7)</button>
-            <button data-org-filter="board" class="interactive-target org-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-canopy/20 dark:border-skyfresh/20 bg-white/80 dark:bg-canopy-900 text-ink dark:text-mist transition">Executive &amp; Cadre</button>
-            <button data-org-filter="event" class="interactive-target org-pill px-3.5 py-1.5 rounded-lg text-xs font-medium border border-canopy/20 dark:border-skyfresh/20 bg-white/80 dark:bg-canopy-900 text-ink dark:text-mist transition">Events &amp; Committees</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 border-t border-canopy/15 dark:border-skyfresh/15 pt-8">
-          <!-- 1: Lead Editorial Feature -->
-          <div data-org-cat="board" class="org-card md:col-span-2 lg:col-span-2 rounded-2xl border border-canopy/20 dark:border-skyfresh/20 bg-white/95 dark:bg-canopy-900 p-6 sm:p-7 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-              <span class="px-2.5 py-0.5 rounded bg-sunlime/70 dark:bg-sunlime text-ink font-semibold uppercase">Chairperson</span>
-              <span class="text-canopy dark:text-skyfresh">DEC 2025 – PRESENT</span>
-            </div>
-            <h3 class="font-display text-2xl font-normal text-ink dark:text-mist">Badan Eksekutif Himasta FMIPA Unpad</h3>
-            <p class="text-xs sm:text-sm text-ink/75 dark:text-mist/75 leading-relaxed">
-              Led and coordinated a <strong class="font-semibold text-ink dark:text-mist">123-member executive board</strong> across all departments and oversaw <strong class="font-semibold text-ink dark:text-mist">61 work programs</strong>. Developed the organizational roadmap and supervised flagship initiatives including Statistics Day (Padjadjaran Statistics Olympiade, Seminar Nasional Statistika, Blazture), Studi Pengenalan Lingkungan, and Musyawarah Nasional IHMSI XVIII.
-            </p>
-          </div>
-
-          <!-- 2 -->
-          <div data-org-cat="board" class="org-card border-t border-canopy/15 dark:border-skyfresh/15 pt-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-              <span class="text-canopy dark:text-sunlime font-medium uppercase">Associate Cadre Dev</span>
-              <span class="text-ink/55 dark:text-skyfresh/70">MAY – DEC 2025</span>
-            </div>
-            <h3 class="font-display text-xl text-ink dark:text-mist">BEM FMIPA Unpad</h3>
-            <p class="text-xs text-ink/70 dark:text-mist/70 leading-relaxed">
-              Designed faculty-level cadre development programs and facilitated leadership mentoring for first- and second-year FMIPA students.
-            </p>
-          </div>
-
-          <!-- 3 -->
-          <div data-org-cat="event" class="org-card border-t border-canopy/15 dark:border-skyfresh/15 pt-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-              <span class="text-canopy dark:text-sunlime font-medium uppercase">Vice Project Manager</span>
-              <span class="text-ink/55 dark:text-skyfresh/70">JUL – OCT 2025</span>
-            </div>
-            <h3 class="font-display text-xl text-ink dark:text-mist">MIPA Bersatu — FMIPA Unpad</h3>
-            <p class="text-xs text-ink/70 dark:text-mist/70 leading-relaxed">
-              Formulated the global concept, vision, and operational framework for the faculty-level orientation program and coordinated technical execution.
-            </p>
-          </div>
-
-          <!-- 4 -->
-          <div data-org-cat="event" class="org-card border-t border-canopy/15 dark:border-skyfresh/15 pt-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-              <span class="text-canopy dark:text-sunlime font-medium uppercase">Project Officer</span>
-              <span class="text-ink/55 dark:text-skyfresh/70">OCT – DEC 2024</span>
-            </div>
-            <h3 class="font-display text-xl text-ink dark:text-mist">P2U | MATRIKS — Unpad</h3>
-            <p class="text-xs text-ink/70 dark:text-mist/70 leading-relaxed">
-              Led and coordinated <strong class="font-semibold text-ink dark:text-mist">88 committee members</strong> to execute the student association general election in compliance with governance regulations.
-            </p>
-          </div>
-
-          <!-- 5 -->
-          <div data-org-cat="event" class="org-card border-t border-canopy/15 dark:border-skyfresh/15 pt-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-              <span class="text-canopy dark:text-sunlime font-medium uppercase">Project Supervisor</span>
-              <span class="text-ink/55 dark:text-skyfresh/70">MAR – NOV 2025</span>
-            </div>
-            <h3 class="font-display text-xl text-ink dark:text-mist">Studi Pengenalan Lingkungan</h3>
-            <p class="text-xs text-ink/70 dark:text-mist/70 leading-relaxed">
-              Developed foundational theme, vision, and global framework for departmental orientation while supervising division-level innovation.
-            </p>
-          </div>
-
-          <!-- 6 -->
-          <div data-org-cat="board" class="org-card border-t border-canopy/15 dark:border-skyfresh/15 pt-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-              <span class="text-canopy dark:text-sunlime font-medium uppercase">Staff Cadre Dev</span>
-              <span class="text-ink/55 dark:text-skyfresh/70">JAN – DEC 2025</span>
-            </div>
-            <h3 class="font-display text-xl text-ink dark:text-mist">BE Himasta FMIPA Unpad</h3>
-            <p class="text-xs text-ink/70 dark:text-mist/70 leading-relaxed">
-              Facilitated onboarding for incoming Statistics cohorts and ran leadership regeneration programs for second-year students.
-            </p>
-          </div>
-
-          <!-- 7 -->
-          <div data-org-cat="event" class="org-card border-t border-canopy/15 dark:border-skyfresh/15 pt-5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-              <span class="text-canopy dark:text-sunlime font-medium uppercase">Staff Event Division</span>
-              <span class="text-ink/55 dark:text-skyfresh/70">NOV 2025</span>
-            </div>
-            <h3 class="font-display text-xl text-ink dark:text-mist">Webinar Nasional Statistika</h3>
-            <p class="text-xs text-ink/70 dark:text-mist/70 leading-relaxed">
-              Organized event flow and real-time Zoom broadcasting for a national-scale Applied AI webinar attended by <strong class="font-semibold text-ink dark:text-mist">700+ participants</strong>.
-            </p>
           </div>
         </div>
 
         <!-- Live GitHub Repositories Strip -->
-        <div class="pt-10 border-t border-canopy/15 dark:border-skyfresh/10 space-y-5">
+        <div class="space-y-5">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h3 class="font-display text-2xl font-normal text-ink dark:text-mist">GitHub Repositories</h3>
-              <p class="font-mono-tabular text-[11px] text-canopy/80 dark:text-skyfresh/75 mt-0.5">LIVE FEED · @Muhamad-Fadhli-Alfarizi</p>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-ink dark:text-white">GitHub Repositories</h3>
+              <p class="font-mono-tabular text-[11px] font-medium text-muted dark:text-slate-400 mt-0.5">LIVE FEED · @Muhamad-Fadhli-Alfarizi</p>
             </div>
             <div class="flex items-center gap-2">
-              <span id="gh-api-status" class="font-mono-tabular text-[11px] px-2.5 py-1 rounded border border-canopy/20 dark:border-skyfresh/20 text-canopy dark:text-skyfresh">Syncing...</span>
-              <button id="reload-repos-btn" class="interactive-target px-3 py-1 rounded-lg text-xs font-medium border border-canopy/20 dark:border-skyfresh/20 bg-white/80 dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime transition">Refresh</button>
+              <span id="gh-api-status" class="font-mono-tabular text-[11px] font-semibold px-2.5 py-1 rounded border border-slate-300 dark:border-slate-700 text-muted dark:text-slate-300">Syncing...</span>
+              <button id="reload-repos-btn" class="interactive-target px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-navy dark:hover:border-tealaccent-light transition">Refresh</button>
             </div>
           </div>
           <div id="live-repo-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="col-span-full text-sm text-ink/60 dark:text-mist/60 py-6 text-center rounded-xl border border-dashed border-canopy/20 dark:border-skyfresh/20">
+            <div class="col-span-full text-sm text-muted dark:text-slate-400 py-6 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
               Loading public repositories from GitHub API...
             </div>
           </div>
@@ -657,219 +549,306 @@
       </div>
     </section>
 
-    <!-- ==================== 05 · RESEARCH & PUBLICATIONS (LARGE EDITORIAL COVERFLOW) ==================== -->
-    <section id="research" class="py-20 border-t border-canopy/15 dark:border-skyfresh/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
+    <!-- ==================== 04 · ORGANIZATIONAL LEADERSHIP ==================== -->
+    <section id="leadership" class="py-20 border-t border-line dark:border-slate-800/90">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-9 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="flex items-baseline gap-4">
-              <span class="font-mono-tabular text-xs font-medium text-canopy dark:text-sunlime">05</span>
-              <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-ink dark:text-mist">Research &amp; Publications</h2>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3">
+              <span class="font-mono-tabular text-xs font-semibold text-tealaccent dark:text-tealaccent-light">04</span>
+              <span class="h-px w-8 bg-slate-300 dark:bg-slate-700"></span>
+              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-muted dark:text-slate-400">Governance &amp; Events</span>
             </div>
-            <p class="text-xs sm:text-sm text-ink/65 dark:text-mist/65 pl-0 sm:pl-9">
-              Drag, swipe, or select side cards to inspect published articles and conference proceedings.
-            </p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-white">Organizational Leadership</h2>
           </div>
-          <div class="flex items-center gap-3">
-            <span class="font-mono-tabular text-[11px] uppercase tracking-wider text-ink/60 dark:text-skyfresh/75">Slide</span>
-            <span id="pub-counter" class="font-mono-tabular px-3 py-1 rounded-lg text-xs font-semibold border border-canopy/25 dark:border-sunlime/40 bg-sunlime/45 dark:bg-sunlime text-ink">1 / 2</span>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter organizational experiences">
+            <button data-org-filter="all" class="interactive-target org-pill active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 transition">All (7)</button>
+            <button data-org-filter="board" class="interactive-target org-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-ink dark:text-slate-200 transition">Executive &amp; Cadre</button>
+            <button data-org-filter="event" class="interactive-target org-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-ink dark:text-slate-200 transition">Events &amp; Committees</button>
           </div>
         </div>
 
-        <div class="relative">
-          <!-- Left / Right Large Arrows -->
-          <button id="prev-pub" aria-label="Previous publication" class="interactive-target absolute left-0 sm:left-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-canopy/25 dark:border-skyfresh/25 bg-mist/95 dark:bg-canopy-900/95 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist shadow-md flex items-center justify-center transition">
-            <i data-lucide="chevron-left" class="w-5 h-5"></i>
-          </button>
-          <button id="next-pub" aria-label="Next publication" class="interactive-target absolute right-0 sm:right-3 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-canopy/25 dark:border-skyfresh/25 bg-mist/95 dark:bg-canopy-900/95 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist shadow-md flex items-center justify-center transition">
-            <i data-lucide="chevron-right" class="w-5 h-5"></i>
-          </button>
+        <!-- Flagship Role + Clean 2-Column Directory -->
+        <div class="space-y-8">
+          <div data-org-cat="board" class="org-card rounded-2xl border border-navy/20 dark:border-slate-700 bg-navy dark:bg-slate-900 text-white p-6 sm:p-8 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <div class="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px] font-semibold">
+                  <span class="px-2.5 py-0.5 rounded bg-tealaccent-light text-[#0B1120] uppercase">Chairperson</span>
+                  <span class="text-slate-300">DEC 2025 – PRESENT</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                  Badan Eksekutif Himasta FMIPA Unpad
+                </h3>
+                <p class="text-sm text-slate-200 leading-relaxed">
+                  Directed organizational strategy and cross-departmental operations, supervising flagship programs including Statistics Day (Padjadjaran Statistics Olympiade, Seminar Nasional Statistika, Blazture), Studi Pengenalan Lingkungan, and Musyawarah Nasional IHMSI XVIII.
+                </p>
+              </div>
+              <div class="lg:col-span-4 grid grid-cols-2 gap-4 pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-white/15">
+                <div>
+                  <div class="font-display text-3xl font-bold text-tealaccent-light font-mono-tabular">123</div>
+                  <div class="text-xs font-medium text-slate-300 mt-0.5">Executive Board Members</div>
+                </div>
+                <div>
+                  <div class="font-display text-3xl font-bold text-tealaccent-light font-mono-tabular">61</div>
+                  <div class="text-xs font-medium text-slate-300 mt-0.5">Work Programs Overseen</div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <!-- Large 3D Coverflow Publication Stage -->
-          <div id="pub-stage" class="pub-stage relative h-[540px] sm:h-[500px] md:h-[425px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+            <div data-org-cat="board" class="org-card border-t border-slate-200 dark:border-slate-800 pt-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-tealaccent dark:text-tealaccent-light uppercase">Associate Cadre Dev</span>
+                <span class="text-muted dark:text-slate-400">MAY – DEC 2025</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">BEM FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Designed faculty-level cadre development programs and facilitated leadership mentoring for first- and second-year FMIPA students.
+              </p>
+            </div>
+
+            <div data-org-cat="event" class="org-card border-t border-slate-200 dark:border-slate-800 pt-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-tealaccent dark:text-tealaccent-light uppercase">Vice Project Manager</span>
+                <span class="text-muted dark:text-slate-400">JUL – OCT 2025</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">MIPA Bersatu — FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Formulated the concept, vision, and operational framework for the faculty-level orientation program and coordinated technical execution.
+              </p>
+            </div>
+
+            <div data-org-cat="event" class="org-card border-t border-slate-200 dark:border-slate-800 pt-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-tealaccent dark:text-tealaccent-light uppercase">Project Officer</span>
+                <span class="text-muted dark:text-slate-400">OCT – DEC 2024</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">P2U | MATRIKS — Unpad</h3>
+              <p class="text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Led and coordinated <strong class="font-semibold text-ink dark:text-slate-200">88 committee members</strong> to deliver the student association general election in compliance with governance regulations.
+              </p>
+            </div>
+
+            <div data-org-cat="event" class="org-card border-t border-slate-200 dark:border-slate-800 pt-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-tealaccent dark:text-tealaccent-light uppercase">Project Supervisor</span>
+                <span class="text-muted dark:text-slate-400">MAR – NOV 2025</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">Studi Pengenalan Lingkungan</h3>
+              <p class="text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Developed the foundational theme, vision, and operational framework for departmental orientation while supervising division innovation.
+              </p>
+            </div>
+
+            <div data-org-cat="board" class="org-card border-t border-slate-200 dark:border-slate-800 pt-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-tealaccent dark:text-tealaccent-light uppercase">Staff Cadre Dev</span>
+                <span class="text-muted dark:text-slate-400">JAN – DEC 2025</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">BE Himasta FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Facilitated onboarding for incoming Statistics cohorts and ran leadership regeneration programs for second-year students.
+              </p>
+            </div>
+
+            <div data-org-cat="event" class="org-card border-t border-slate-200 dark:border-slate-800 pt-5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="text-tealaccent dark:text-tealaccent-light uppercase">Staff Event Division</span>
+                <span class="text-muted dark:text-slate-400">NOV 2025</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-ink dark:text-white">Webinar Nasional Statistika</h3>
+              <p class="text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Managed event flow and live Zoom broadcasting for a national-scale Applied AI webinar attended by <strong class="font-semibold text-ink dark:text-slate-200">700+ participants</strong>.
+              </p>
+            </div>
+          </div>
         </div>
-
-        <!-- Publication Dots -->
-        <div id="pub-dots" class="flex items-center justify-center gap-2.5"></div>
       </div>
     </section>
 
-    <!-- ==================== 06 · ACHIEVEMENTS & SWIPEABLE COVERFLOW CERTIFICATES ==================== -->
-    <section id="achievements" class="py-20 border-t border-canopy/15 dark:border-skyfresh/10">
+    <!-- ==================== 05 · ACHIEVEMENTS & CERTIFICATES ==================== -->
+    <section id="achievements" class="py-20 border-t border-line dark:border-slate-800/90 bg-white/60 dark:bg-slate-900/35">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
-        <div class="flex items-baseline gap-4">
-          <span class="font-mono-tabular text-xs font-medium text-canopy dark:text-sunlime">06</span>
-          <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-tight text-ink dark:text-mist">Achievements &amp; Certificates</h2>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3">
+            <span class="font-mono-tabular text-xs font-semibold text-tealaccent dark:text-tealaccent-light">05</span>
+            <span class="h-px w-8 bg-slate-300 dark:bg-slate-700"></span>
+            <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-muted dark:text-slate-400">Honors &amp; Verification</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink dark:text-white">Achievements &amp; Certificates</h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Left Achievements Timeline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Reverse-Chronological Achievements Timeline -->
           <div class="lg:col-span-5 space-y-5">
-            <div class="font-mono-tabular text-[11px] uppercase tracking-wider text-canopy dark:text-skyfresh">Selected Honors &amp; Credentials</div>
-            <div class="space-y-6 border-l border-canopy/25 dark:border-skyfresh/20 pl-5">
+            <div class="space-y-6 border-l-2 border-slate-200 dark:border-slate-700 pl-5">
               <div class="relative">
-                <span class="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-canopy dark:bg-sunlime ring-4 ring-mist dark:ring-canopy-950"></span>
-                <div class="font-mono-tabular text-[11px] text-canopy dark:text-sunlime">2025</div>
-                <div class="font-display text-lg text-ink dark:text-mist mt-0.5 leading-snug">Putra Himpunan Mahasiswa Statistika Intelegensia</div>
-                <div class="text-xs text-ink/65 dark:text-mist/65 mt-1">Selected as representative of the Statistics student community at FMIPA Unpad.</div>
-                <button data-goto-cert="0" class="interactive-target see-proof-btn mt-1.5 text-xs font-semibold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-ink dark:hover:text-sunlime transition">See proof</button>
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-tealaccent dark:bg-tealaccent-light ring-4 ring-canvas dark:ring-[#0B1120]"></span>
+                <div class="font-mono-tabular text-xs font-semibold text-tealaccent dark:text-tealaccent-light">OCT 2026</div>
+                <div class="font-display font-bold text-base text-ink dark:text-white mt-0.5">Skill Specialization: Data Analysis — MySkill</div>
+                <div class="text-xs text-muted dark:text-slate-400 mt-1">Data Science &amp; Data Analysis learning path · 16 courses (16 hours) · ID: MS-20261005-lAR7C2DUSwnUJ91ewKfo.</div>
+                <button data-goto-cert="0" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-navy dark:text-sky-300 underline underline-offset-4 hover:text-tealaccent dark:hover:text-tealaccent-light transition">See proof</button>
               </div>
 
               <div class="relative">
-                <span class="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-canopy/45 dark:bg-skyfresh ring-4 ring-mist dark:ring-canopy-950"></span>
-                <div class="font-mono-tabular text-[11px] text-canopy/80 dark:text-skyfresh">2022 &amp; 2023</div>
-                <div class="font-display text-lg text-ink dark:text-mist mt-0.5 leading-snug">Delegate, National Science Olympiad (OSN) — Economics</div>
-                <div class="text-xs text-ink/65 dark:text-mist/65 mt-1">Represented SMA PKP Jakarta Islamic School in two consecutive National Science Olympiads.</div>
-                <button data-goto-cert="1" class="interactive-target see-proof-btn mt-1.5 text-xs font-semibold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-ink dark:hover:text-sunlime transition">See proof</button>
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-navy dark:bg-sky-300 ring-4 ring-canvas dark:ring-[#0B1120]"></span>
+                <div class="font-mono-tabular text-xs font-semibold text-navy dark:text-sky-300">2025 – 2026</div>
+                <div class="font-display font-bold text-base text-ink dark:text-white mt-0.5">Chairperson, BE Himasta FMIPA Unpad</div>
+                <div class="text-xs text-muted dark:text-slate-400 mt-1">Led 123 executive board members and oversaw 61 strategic work programs.</div>
+                <button data-goto-cert="1" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-navy dark:text-sky-300 underline underline-offset-4 hover:text-tealaccent dark:hover:text-tealaccent-light transition">See proof</button>
               </div>
 
               <div class="relative">
-                <span class="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-canopy dark:bg-sunlime ring-4 ring-mist dark:ring-canopy-950"></span>
-                <div class="font-mono-tabular text-[11px] text-canopy dark:text-sunlime">2025 – 2026</div>
-                <div class="font-display text-lg text-ink dark:text-mist mt-0.5 leading-snug">Chairperson, BE Himasta FMIPA Unpad</div>
-                <div class="text-xs text-ink/65 dark:text-mist/65 mt-1">Led 123 executive board members and oversaw 61 strategic work programs.</div>
-                <button data-goto-cert="2" class="interactive-target see-proof-btn mt-1.5 text-xs font-semibold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-ink dark:hover:text-sunlime transition">See proof</button>
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-500 ring-4 ring-canvas dark:ring-[#0B1120]"></span>
+                <div class="font-mono-tabular text-xs font-semibold text-muted dark:text-slate-400">2025</div>
+                <div class="font-display font-bold text-base text-ink dark:text-white mt-0.5">Putra Himpunan Mahasiswa Statistika Intelegensia</div>
+                <div class="text-xs text-muted dark:text-slate-400 mt-1">Selected as representative of the Statistics student community at FMIPA Unpad.</div>
+                <button data-goto-cert="2" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-navy dark:text-sky-300 underline underline-offset-4 hover:text-tealaccent dark:hover:text-tealaccent-light transition">See proof</button>
               </div>
 
               <div class="relative">
-                <span class="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-canopy/45 dark:bg-skyfresh ring-4 ring-mist dark:ring-canopy-950"></span>
-                <div class="font-mono-tabular text-[11px] text-canopy/80 dark:text-skyfresh">OCT 2026</div>
-                <div class="font-display text-lg text-ink dark:text-mist mt-0.5 leading-snug">Skill Specialization: Data Analysis — MySkill</div>
-                <div class="text-xs text-ink/65 dark:text-mist/65 mt-1">Data Science &amp; Data Analysis learning path · 16 courses (16 hours) · ID: MS-20261005-lAR7C2DUSwnUJ91ewKfo.</div>
-                <button data-goto-cert="3" class="interactive-target see-proof-btn mt-1.5 text-xs font-semibold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-ink dark:hover:text-sunlime transition">See proof</button>
+                <span class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-slate-400 dark:bg-slate-500 ring-4 ring-canvas dark:ring-[#0B1120]"></span>
+                <div class="font-mono-tabular text-xs font-semibold text-muted dark:text-slate-400">2022 &amp; 2023</div>
+                <div class="font-display font-bold text-base text-ink dark:text-white mt-0.5">Delegate, National Science Olympiad (OSN) — Economics</div>
+                <div class="text-xs text-muted dark:text-slate-400 mt-1">Represented SMA PKP Jakarta Islamic School in two consecutive National Science Olympiads.</div>
+                <button data-goto-cert="3" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-navy dark:text-sky-300 underline underline-offset-4 hover:text-tealaccent dark:hover:text-tealaccent-light transition">See proof</button>
               </div>
             </div>
           </div>
 
-          <!-- Right Fluid 3-Card Coverflow Certificate Slider -->
+          <!-- Right 3-Card Coverflow Certificate Slider -->
           <div class="lg:col-span-7 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono-tabular text-[11px] uppercase tracking-wider text-ink/60 dark:text-skyfresh/75">Drag or Click to Slide</span>
-              <span id="cert-counter" class="font-mono-tabular text-xs font-semibold text-canopy dark:text-sunlime">1 / 4</span>
+              <span class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-muted dark:text-slate-400">Drag or Click to Slide</span>
+              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-navy dark:text-tealaccent-light">1 / 4</span>
             </div>
 
             <div class="relative">
-              <!-- Left / Right Arrows -->
-              <button id="prev-cert" aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-canopy/25 dark:border-skyfresh/25 bg-mist/95 dark:bg-canopy-900/95 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist shadow-md flex items-center justify-center transition">
+              <button id="prev-cert" aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-white shadow-md flex items-center justify-center transition">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
               </button>
-              <button id="next-cert" aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-canopy/25 dark:border-skyfresh/25 bg-mist/95 dark:bg-canopy-900/95 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist shadow-md flex items-center justify-center transition">
+              <button id="next-cert" aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-white shadow-md flex items-center justify-center transition">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
               </button>
 
-              <!-- 3D Coverflow Track -->
-              <div id="cert-stage" class="cert-stage relative h-[355px] sm:h-[375px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
+              <div id="cert-stage" class="cert-stage relative h-[365px] sm:h-[385px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
             </div>
 
-            <!-- Dots -->
             <div id="cert-dots" class="flex items-center justify-center gap-2"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ASYMMETRIC EDITORIAL CLOSING SPREAD ==================== -->
-    <section id="contact" class="py-24 border-t border-canopy/15 dark:border-skyfresh/10">
+    <!-- ==================== 06 · EXECUTIVE CONTACT BAND ==================== -->
+    <section id="contact" class="py-20 border-t border-line dark:border-slate-800/90">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="font-mono-tabular text-xs text-canopy dark:text-sunlime uppercase tracking-wider">Correspondence · Open to Collaborate</div>
-            <h2 class="font-display text-4xl sm:text-5xl font-normal tracking-tight text-ink dark:text-mist leading-[1.08]">
-              Let's build something <em class="italic text-canopy dark:text-sunlime">rigorous</em> and meaningful together.
-            </h2>
-            <p class="text-sm sm:text-[15px] text-ink/70 dark:text-mist/70 max-w-lg leading-relaxed">
-              Open to data analytics internships, statistical research partnerships, and collaborative quantitative projects.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-ink transition">
-                <i data-lucide="mail" class="w-4 h-4"></i>
-                <span>Start a Conversation</span>
-              </a>
-              <button id="copy-email-btn" class="interactive-target inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium border border-canopy/25 dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist transition">
-                <i data-lucide="copy" class="w-4 h-4"></i>
-                <span>Copy email</span>
-              </button>
+        <div class="rounded-2xl bg-navy dark:bg-slate-900 border border-navy-800 dark:border-slate-800 text-white p-8 sm:p-12 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="font-mono-tabular text-xs font-semibold uppercase tracking-wider text-tealaccent-light">
+                06 · Open to Collaborate
+              </div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
+                Let's build rigorous, data-driven solutions together.
+              </h2>
+              <p class="text-sm sm:text-[15px] text-slate-300 max-w-xl leading-relaxed">
+                Available for data analytics internships, statistical research collaborations, and quantitative projects.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-bold bg-tealaccent-light hover:bg-teal-300 text-[#0B1120] transition">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span>Send Email</span>
+                </a>
+                <button id="copy-email-btn" class="interactive-target inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold border border-white/25 hover:border-tealaccent-light text-white transition">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Copy Email</span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div class="lg:col-span-5 divide-y divide-canopy/15 dark:divide-skyfresh/15 border-y border-canopy/15 dark:border-skyfresh/15">
-            <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target py-4 flex items-center justify-between gap-4 group">
-              <div>
-                <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-ink/55 dark:text-skyfresh/70">Email</div>
-                <div class="text-sm font-medium text-ink dark:text-mist group-hover:text-canopy dark:group-hover:text-sunlime transition">alfarizifadhli20@gmail.com</div>
-              </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-canopy dark:text-sunlime shrink-0"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-4 flex items-center justify-between gap-4 group">
-              <div>
-                <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-ink/55 dark:text-skyfresh/70">LinkedIn</div>
-                <div class="text-sm font-medium text-ink dark:text-mist group-hover:text-canopy dark:group-hover:text-sunlime transition">linkedin.com/in/fadhlialfarizi</div>
-              </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-canopy dark:text-sunlime shrink-0"></i>
-            </a>
-            <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-4 flex items-center justify-between gap-4 group">
-              <div>
-                <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-ink/55 dark:text-skyfresh/70">GitHub</div>
-                <div class="text-sm font-medium text-ink dark:text-mist group-hover:text-canopy dark:group-hover:text-sunlime transition">@Muhamad-Fadhli-Alfarizi</div>
-              </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-canopy dark:text-sunlime shrink-0"></i>
-            </a>
-            <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-4 flex items-center justify-between gap-4 group">
-              <div>
-                <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-ink/55 dark:text-skyfresh/70">Instagram</div>
-                <div class="text-sm font-medium text-ink dark:text-mist group-hover:text-canopy dark:group-hover:text-sunlime transition">@fadhlialfarizi</div>
-              </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-canopy dark:text-sunlime shrink-0"></i>
-            </a>
+            <div class="lg:col-span-5 divide-y divide-white/15 border-y border-white/15">
+              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
+                <div>
+                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-slate-400">Email</div>
+                  <div class="text-sm font-semibold text-white group-hover:text-tealaccent-light transition">alfarizifadhli20@gmail.com</div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-tealaccent-light shrink-0"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
+                <div>
+                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-slate-400">LinkedIn</div>
+                  <div class="text-sm font-semibold text-white group-hover:text-tealaccent-light transition">linkedin.com/in/fadhlialfarizi</div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-tealaccent-light shrink-0"></i>
+              </a>
+              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
+                <div>
+                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-slate-400">GitHub</div>
+                  <div class="text-sm font-semibold text-white group-hover:text-tealaccent-light transition">@Muhamad-Fadhli-Alfarizi</div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-tealaccent-light shrink-0"></i>
+              </a>
+              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target py-3.5 flex items-center justify-between gap-4 group">
+                <div>
+                  <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-slate-400">Instagram</div>
+                  <div class="text-sm font-semibold text-white group-hover:text-tealaccent-light transition">@fadhlialfarizi</div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-tealaccent-light shrink-0"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="py-8 border-t border-canopy/15 dark:border-skyfresh/10">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tabular text-[11px] text-ink/55 dark:text-mist/55">
+  <footer class="py-8 border-t border-line dark:border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tabular text-[11px] font-medium text-muted dark:text-slate-400">
       <span>© 2026 Muhamad Fadhli Alfarizi</span>
       <span>Statistics · Universitas Padjadjaran</span>
     </div>
   </footer>
 
-  <!-- Certificate Preview Modal -->
-  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 p-6 shadow-2xl space-y-4">
+  <!-- Credential & Publication Preview Modal -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="modal-cert-badge" class="text-[11px] font-bold uppercase tracking-wider text-canopy dark:text-sunlime">CERTIFICATE</span>
-          <h3 id="modal-cert-title" class="text-lg font-extrabold text-black dark:text-mist mt-0.5">Title</h3>
-          <p id="modal-cert-org" class="text-xs text-canopy dark:text-skyfresh/80 mt-0.5">Org</p>
+          <span id="modal-cert-badge" class="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-tealaccent dark:text-tealaccent-light">CERTIFICATE</span>
+          <h3 id="modal-cert-title" class="font-display text-lg font-bold text-ink dark:text-white mt-0.5">Title</h3>
+          <p id="modal-cert-org" class="text-xs font-medium text-muted dark:text-slate-400 mt-0.5">Org</p>
         </div>
-        <button id="close-cert-modal" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-skyfresh/40 dark:hover:bg-canopy-800 text-black dark:text-mist">
+        <button id="close-cert-modal" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-ink dark:text-slate-200 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="modal-cert-img-wrap" class="hidden rounded-xl overflow-hidden border border-skyfresh dark:border-skyfresh/15">
-        <img id="modal-cert-img" src="" alt="Certificate full view" class="w-full h-auto" />
+      <div id="modal-cert-img-wrap" class="hidden rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white">
+        <img id="modal-cert-img" src="" alt="Credential full view" class="w-full h-auto max-h-[60vh] object-contain" />
       </div>
-      <p id="modal-cert-desc" class="text-sm text-black/80 dark:text-mist/80 leading-relaxed"></p>
-      <div class="flex items-center justify-between pt-2 border-t border-skyfresh dark:border-skyfresh/10">
-        <span id="modal-cert-file-hint" class="text-[11px] text-canopy dark:text-skyfresh/70"></span>
-        <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg text-xs font-bold bg-canopy dark:bg-sunlime text-mist dark:text-black">Open File</a>
+      <p id="modal-cert-desc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <span id="modal-cert-file-hint" class="font-mono-tabular text-[11px] text-muted dark:text-slate-400 truncate"></span>
+        <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-navy hover:bg-navy-700 dark:bg-tealaccent-light dark:hover:bg-teal-300 text-white dark:text-[#0B1120] transition">Open File</a>
       </div>
     </div>
   </div>
 
   <!-- Scroll to Top Button -->
-  <button id="scroll-top-btn" aria-label="Scroll to top" class="interactive-target fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full border border-skyfresh dark:border-skyfresh/25 bg-white dark:bg-canopy-900 hover:border-canopy dark:hover:border-sunlime text-canopy dark:text-sunlime shadow-lg flex items-center justify-center transition">
+  <button id="scroll-top-btn" aria-label="Scroll to top" class="interactive-target fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-navy dark:hover:border-tealaccent-light text-navy dark:text-tealaccent-light shadow-md flex items-center justify-center transition">
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </button>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-canopy dark:bg-sunlime text-mist dark:text-black text-xs font-bold shadow-lg"></div>
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg bg-navy dark:bg-tealaccent-light text-white dark:text-[#0B1120] text-xs font-bold shadow-lg"></div>
 
   <script>
     const GITHUB_USERNAME = 'Muhamad-Fadhli-Alfarizi';
 
-    // Drop your real certificate images/PDFs into a "certificates/" folder in your repository
+    // Drop your real certificate/publication images or PDFs into "certificates/" in your repository
     // with the filenames below and they will automatically render inside the Coverflow sliders.
     const PUBLICATIONS = [
       {
@@ -879,8 +858,8 @@
         title: "Analysis of the Rupiah's Performance Against Global Currencies Using an X̄ Control Chart",
         org: 'BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70 · Unpad',
         authors: 'Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, Muhamad Fadhli Alfarizi',
-        desc: "Applied Z-score standardization and X̄ Control Charts to monthly exchange rates for 155 global currencies from April 2021 to April 2026 to assess the Indonesian Rupiah's relative position and stability.",
-        tags: ['Z-Score Standardization', 'X̄ Control Chart', '155 Currencies', 'R'],
+        desc: "Applied Z-score standardization and X̄ Control Charts to five years of monthly exchange rates across 155 global currencies (April 2021 – April 2026) to benchmark the Indonesian Rupiah's relative position and stability.",
+        tags: ['Z-Score Standardization', 'X̄ Control Chart', '155 Currencies', 'R & Excel'],
         image: 'certificates/biastatistics-2026.jpg',
         pdf: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
         linkLabel: 'Read Article on BIAStatistics'
@@ -892,7 +871,7 @@
         title: 'Seminar Nasional Statistika Aktuaria V — Co-Author & Research Presentation',
         org: 'Department of Statistics, FMIPA Universitas Padjadjaran · 2026',
         authors: 'Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, Muhamad Fadhli Alfarizi',
-        desc: 'Presented and published the study "Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart" at Seminar Nasional Statistika Aktuaria V (2026) hosted by Universitas Padjadjaran.',
+        desc: 'Presented and published the research study "Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart" at Seminar Nasional Statistika Aktuaria V (2026) hosted by Universitas Padjadjaran.',
         tags: ['Statistical Quality Control', 'SNSA V 2026', 'Published Proceedings', 'Unpad'],
         image: 'certificates/snsa-v-2026.jpg',
         pdf: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
@@ -901,6 +880,22 @@
     ];
 
     const CERTIFICATES = [
+      {
+        badge: 'SPECIALIZATION · OCT 2026',
+        title: 'Data Analysis — Skill Specialization',
+        org: 'MySkill · 16 Courses · 16 Hours · 5 Oct 2026',
+        desc: 'Completed Full Topic with Skill Specialization (2-Star) during 16 hours across 16 courses in Data Analysis (Learning Path: Data Science & Data Analysis). Credential ID: MS-20261005-lAR7C2DUSwnUJ91ewKfo.',
+        image: 'certificates/myskill-data-analysis.jpg',
+        pdf: 'certificates/myskill-data-analysis.pdf'
+      },
+      {
+        badge: 'LEADERSHIP · 2025–2026',
+        title: 'Chairperson — BE Himasta FMIPA Unpad',
+        org: 'Universitas Padjadjaran · 123 Board Members',
+        desc: 'Led 123 executive board members across all departments and oversaw 61 strategic work programs including Statistics Day and Munas IHMSI XVIII.',
+        image: 'certificates/chairperson-himasta.jpg',
+        pdf: 'certificates/chairperson-himasta.pdf'
+      },
       {
         badge: 'AWARD · 2025',
         title: 'Putra Himpunan Mahasiswa Statistika Intelegensia',
@@ -916,22 +911,6 @@
         desc: 'Represented SMA PKP Jakarta Islamic School as a delegate in the National Science Olympiad in Economics for two consecutive years.',
         image: 'certificates/osn-economics.jpg',
         pdf: 'certificates/osn-economics.pdf'
-      },
-      {
-        badge: 'LEADERSHIP · 2025–2026',
-        title: 'Chairperson — BE Himasta FMIPA Unpad',
-        org: 'Universitas Padjadjaran · 123 Board Members',
-        desc: 'Led 123 executive board members across all departments and oversaw 61 strategic work programs including Statistics Day and Munas IHMSI XVIII.',
-        image: 'certificates/chairperson-himasta.jpg',
-        pdf: 'certificates/chairperson-himasta.pdf'
-      },
-      {
-        badge: 'SPECIALIZATION · OCT 2026',
-        title: 'Data Analysis — Skill Specialization',
-        org: 'MySkill · 16 Courses · 16 Hours · 5 Oct 2026',
-        desc: 'Completed Full Topic with Skill Specialization (2-Star) during 16 hours across 16 courses in Data Analysis (Learning Path: Data Science & Data Analysis). Credential ID: MS-20261005-lAR7C2DUSwnUJ91ewKfo.',
-        image: 'certificates/myskill-data-analysis.jpg',
-        pdf: 'certificates/myskill-data-analysis.pdf'
       }
     ];
 
@@ -970,53 +949,6 @@
       document.body.removeChild(ta);
     }
 
-    /* Minimal Precision Cursor Dot */
-    function initCursorMotion() {
-      const dot = document.getElementById('cursor-dot');
-      if (!dot) return;
-
-      let targetX = window.innerWidth / 2;
-      let targetY = window.innerHeight / 2;
-      let dotX = targetX, dotY = targetY;
-      let active = false;
-
-      window.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        targetX = e.clientX;
-        targetY = e.clientY;
-        if (!active) {
-          active = true;
-          dot.style.opacity = '0.85';
-        }
-      });
-
-      document.addEventListener('pointerleave', () => {
-        active = false;
-        dot.style.opacity = '0';
-      });
-
-      document.addEventListener('mouseover', (e) => {
-        if (e.target.closest('a, button, .interactive-target, .cert-item, .pub-item')) {
-          dot.classList.add('hovering');
-        }
-      });
-
-      document.addEventListener('mouseout', (e) => {
-        if (e.target.closest('a, button, .interactive-target, .cert-item, .pub-item')) {
-          dot.classList.remove('hovering');
-        }
-      });
-
-      function tick() {
-        dotX += (targetX - dotX) * 0.28;
-        dotY += (targetY - dotY) * 0.28;
-        dot.style.transform = `translate3d(${dotX - 3.5}px, ${dotY - 3.5}px, 0)`;
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-
-    /* Scroll-Reveal Animations */
     function initScrollReveal() {
       const els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
@@ -1030,105 +962,8 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.08 });
       els.forEach((el) => io.observe(el));
-    }
-
-    /* Fluid 3-Card Coverflow Certificate Slider */
-    function buildCoverflow() {
-      const stage = document.getElementById('cert-stage');
-      stage.innerHTML = CERTIFICATES.map((c, idx) => `
-        <div data-cert-idx="${idx}" class="cert-item rounded-2xl border border-canopy/20 dark:border-skyfresh/20 bg-white dark:bg-canopy-900 p-4 shadow-lg space-y-3 cursor-pointer">
-          <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-canopy/15 dark:border-skyfresh/15 bg-canopy dark:bg-canopy-950 flex flex-col justify-between p-4 text-mist">
-            <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
-            <div data-cert-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-tabular px-2 py-0.5 rounded text-[10px] font-medium tracking-wider uppercase bg-black/30 text-sunlime border border-sunlime/35">${c.badge}</span>
-                <span class="font-mono-tabular text-[10px] text-skyfresh/80">0${idx + 1}</span>
-              </div>
-              <div class="space-y-1">
-                <div class="font-mono-tabular text-[9px] uppercase tracking-widest text-skyfresh/80">Credential Plate</div>
-                <div class="font-display text-lg font-normal leading-snug line-clamp-2">${c.title}</div>
-                <div class="text-[11px] text-skyfresh/90 line-clamp-1">${c.org}</div>
-              </div>
-            </div>
-          </div>
-          <div class="space-y-0.5">
-            <h3 class="font-display text-base text-ink dark:text-mist line-clamp-1">${c.title}</h3>
-            <p class="text-[11px] text-ink/60 dark:text-skyfresh/75 line-clamp-1">${c.org}</p>
-          </div>
-          <div class="flex items-center justify-between pt-2 border-t border-canopy/10 dark:border-skyfresh/10">
-            <button data-open-modal="${idx}" class="open-cert-modal-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-canopy/20 dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist transition">
-              Preview Details
-            </button>
-            <span class="font-mono-tabular text-[10px] text-ink/55 dark:text-skyfresh/70">${idx + 1} / ${CERTIFICATES.length}</span>
-          </div>
-        </div>
-      `).join('');
-
-      CERTIFICATES.forEach((_, idx) => {
-        const img = stage.querySelector(`[data-cert-img="${idx}"]`);
-        const fb = stage.querySelector(`[data-cert-fb="${idx}"]`);
-        if (img && fb) {
-          const showImg = () => {
-            img.classList.remove('hidden');
-            fb.classList.add('hidden');
-          };
-          const showFb = () => {
-            img.classList.add('hidden');
-            fb.classList.remove('hidden');
-          };
-          img.addEventListener('load', showImg);
-          img.addEventListener('error', showFb);
-          if (img.complete) {
-            if (img.naturalWidth > 0) showImg();
-            else showFb();
-          }
-        }
-      });
-
-      updateCoverflow();
-    }
-
-    function updateCoverflow() {
-      const total = CERTIFICATES.length;
-      const cards = document.querySelectorAll('.cert-item');
-      cards.forEach((card, idx) => {
-        let offset = idx - certIndex;
-        if (offset > total / 2) offset -= total;
-        if (offset < -total / 2) offset += total;
-
-        if (offset === 0) {
-          card.style.transform = 'translateX(-50%) translateY(12px) scale(1) rotateY(0deg)';
-          card.style.opacity = '1';
-          card.style.zIndex = '20';
-          card.style.filter = 'none';
-          card.style.pointerEvents = 'auto';
-        } else if (offset === -1) {
-          card.style.transform = 'translateX(-92%) translateY(26px) scale(0.84) rotateY(14deg)';
-          card.style.opacity = '0.58';
-          card.style.zIndex = '10';
-          card.style.filter = 'blur(0.4px)';
-          card.style.pointerEvents = 'auto';
-        } else if (offset === 1) {
-          card.style.transform = 'translateX(-8%) translateY(26px) scale(0.84) rotateY(-14deg)';
-          card.style.opacity = '0.58';
-          card.style.zIndex = '10';
-          card.style.filter = 'blur(0.4px)';
-          card.style.pointerEvents = 'auto';
-        } else {
-          card.style.transform = 'translateX(-50%) translateY(36px) scale(0.72)';
-          card.style.opacity = '0';
-          card.style.zIndex = '1';
-          card.style.pointerEvents = 'none';
-        }
-      });
-
-      document.getElementById('cert-counter').textContent = (certIndex + 1) + ' / ' + total;
-      const dots = document.getElementById('cert-dots');
-      dots.innerHTML = CERTIFICATES.map((_, idx) => `
-        <button data-dot-idx="${idx}" aria-label="Go to certificate ${idx + 1}" class="cert-dot h-2 rounded-full transition-all ${idx === certIndex ? 'w-6 bg-canopy dark:bg-sunlime' : 'w-2 bg-skyfresh dark:bg-skyfresh/25'}"></button>
-      `).join('');
     }
 
     /* Large Editorial Coverflow Publication Slider */
@@ -1136,57 +971,57 @@
       const stage = document.getElementById('pub-stage');
       if (!stage) return;
       stage.innerHTML = PUBLICATIONS.map((p, idx) => `
-        <article data-pub-idx="${idx}" class="pub-item rounded-2xl border border-canopy/20 dark:border-skyfresh/20 bg-white dark:bg-canopy-900 shadow-xl overflow-hidden cursor-pointer">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 p-5 sm:p-8 items-center">
-            <!-- Left Visual Proof / Journal Cover Slot -->
+        <article data-pub-idx="${idx}" class="pub-item rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl overflow-hidden cursor-pointer">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 p-5 sm:p-7 items-center">
+            <!-- Left Visual Plate / Cover Slot -->
             <div class="md:col-span-5">
-              <div class="relative aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-canopy/15 dark:border-skyfresh/15 bg-canopy dark:bg-canopy-950 flex flex-col justify-between p-5 text-mist">
+              <div class="relative aspect-[16/10] md:aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-navy dark:bg-slate-950 flex flex-col justify-between p-5 text-white">
                 <img data-pub-img="${idx}" src="${p.image}" alt="${p.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
                 <div data-pub-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
-                  <div class="flex items-center justify-between gap-2 border-b border-mist/15 pb-2.5">
-                    <span class="font-mono-tabular text-[10px] tracking-wider uppercase text-sunlime">${p.badge}</span>
-                    <span class="font-mono-tabular text-xs text-skyfresh/85">${p.num}</span>
+                  <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+                    <span class="font-mono-tabular text-[10px] font-semibold tracking-wider uppercase text-tealaccent-light">${p.badge}</span>
+                    <span class="font-mono-tabular text-xs font-bold text-slate-300">${p.num}</span>
                   </div>
                   <div class="space-y-1.5">
-                    <div class="font-mono-tabular text-[9px] uppercase tracking-widest text-skyfresh/80">Publication Plate</div>
-                    <div class="font-display text-lg font-normal leading-snug line-clamp-3">${p.title}</div>
-                    <div class="text-[11px] text-skyfresh/90 line-clamp-1">${p.org}</div>
+                    <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-sky-300">Academic Publication</div>
+                    <div class="font-display text-base sm:text-lg font-bold leading-snug line-clamp-3">${p.title}</div>
+                    <div class="text-[11px] text-slate-300 line-clamp-1">${p.org}</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right Editorial Details -->
+            <!-- Right Publication Content -->
             <div class="md:col-span-7 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px]">
-                <span class="px-2.5 py-0.5 rounded bg-sunlime/60 dark:bg-sunlime text-ink font-semibold uppercase">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[11px] font-semibold">
+                <span class="px-2.5 py-0.5 rounded bg-tealaccent/10 dark:bg-tealaccent-light/15 text-tealaccent dark:text-tealaccent-light uppercase">
                   ${p.status}
                 </span>
-                <span class="text-ink/55 dark:text-skyfresh/75">NO. ${p.num} · ${idx + 1} / ${PUBLICATIONS.length}</span>
+                <span class="text-muted dark:text-slate-400">NO. ${p.num} · ${idx + 1} / ${PUBLICATIONS.length}</span>
               </div>
 
-              <h3 class="font-display text-xl sm:text-2xl font-normal text-ink dark:text-mist leading-snug line-clamp-2">
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink dark:text-white leading-snug line-clamp-2">
                 ${p.title}
               </h3>
 
-              <p class="text-xs italic text-canopy dark:text-skyfresh line-clamp-1">
+              <p class="text-xs font-semibold text-navy dark:text-sky-300 line-clamp-1">
                 ${p.org}
               </p>
 
-              <p class="text-xs sm:text-sm text-ink/75 dark:text-mist/75 leading-relaxed line-clamp-3">
+              <p class="text-xs sm:text-sm text-muted dark:text-slate-300 leading-relaxed line-clamp-3">
                 ${p.desc}
               </p>
 
-              <div class="font-mono-tabular text-[10px] text-canopy/85 dark:text-skyfresh/80 pt-0.5">
-                ${p.tags.join(' · ')}
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                ${p.tags.map((t) => `<span class="font-mono-tabular px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
               </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-canopy/15 dark:border-skyfresh/10">
-                <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="pub-external-link inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-canopy hover:bg-canopy-700 dark:bg-sunlime dark:hover:bg-sunlime/90 text-mist dark:text-ink transition">
+              <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="pub-external-link inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-navy hover:bg-navy-700 dark:bg-tealaccent-light dark:hover:bg-teal-300 text-white dark:text-[#0B1120] transition">
                   <span>${p.linkLabel || 'Read Publication'}</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
-                <button data-open-pub-modal="${idx}" class="open-pub-modal-btn px-3.5 py-2 rounded-lg text-xs font-medium border border-canopy/20 dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-ink dark:text-mist transition">
+                <button data-open-pub-modal="${idx}" class="open-pub-modal-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-slate-200 transition">
                   Preview Details
                 </button>
               </div>
@@ -1238,15 +1073,15 @@
           card.style.pointerEvents = 'auto';
         } else if (offset === -1) {
           card.style.transform = 'translateX(-96%) translateY(24px) scale(0.84) rotateY(12deg)';
-          card.style.opacity = '0.5';
+          card.style.opacity = '0.45';
           card.style.zIndex = '10';
-          card.style.filter = 'blur(0.6px)';
+          card.style.filter = 'blur(0.5px)';
           card.style.pointerEvents = 'auto';
         } else if (offset === 1) {
           card.style.transform = 'translateX(-4%) translateY(24px) scale(0.84) rotateY(-12deg)';
-          card.style.opacity = '0.5';
+          card.style.opacity = '0.45';
           card.style.zIndex = '10';
-          card.style.filter = 'blur(0.6px)';
+          card.style.filter = 'blur(0.5px)';
           card.style.pointerEvents = 'auto';
         } else {
           card.style.transform = 'translateX(-50%) translateY(36px) scale(0.72)';
@@ -1261,9 +1096,106 @@
       const dots = document.getElementById('pub-dots');
       if (dots) {
         dots.innerHTML = PUBLICATIONS.map((_, idx) => `
-          <button data-pub-dot-idx="${idx}" aria-label="Go to publication ${idx + 1}" class="pub-dot h-2.5 rounded-full transition-all ${idx === pubIndex ? 'w-8 bg-canopy dark:bg-sunlime' : 'w-2.5 bg-skyfresh dark:bg-skyfresh/25'}"></button>
+          <button data-pub-dot-idx="${idx}" aria-label="Go to publication ${idx + 1}" class="pub-dot h-2.5 rounded-full transition-all ${idx === pubIndex ? 'w-8 bg-navy dark:bg-tealaccent-light' : 'w-2.5 bg-slate-300 dark:bg-slate-700'}"></button>
         `).join('');
       }
+    }
+
+    /* Fluid 3-Card Coverflow Certificate Slider */
+    function buildCoverflow() {
+      const stage = document.getElementById('cert-stage');
+      stage.innerHTML = CERTIFICATES.map((c, idx) => `
+        <div data-cert-idx="${idx}" class="cert-item rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-lg space-y-3 cursor-pointer">
+          <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-navy dark:bg-slate-950 flex flex-col justify-between p-4 text-white">
+            <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
+            <div data-cert-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-tabular px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-white/10 text-tealaccent-light border border-tealaccent-light/30">${c.badge}</span>
+                <span class="font-mono-tabular text-[11px] font-semibold text-slate-300">0${idx + 1}</span>
+              </div>
+              <div class="space-y-1">
+                <div class="font-mono-tabular text-[9px] font-semibold uppercase tracking-widest text-sky-300">Verified Credential</div>
+                <div class="font-display text-base font-bold leading-snug line-clamp-2">${c.title}</div>
+                <div class="text-[11px] text-slate-300 line-clamp-1">${c.org}</div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-0.5">
+            <h3 class="font-display text-sm font-bold text-ink dark:text-white line-clamp-1">${c.title}</h3>
+            <p class="text-[11px] font-medium text-muted dark:text-slate-400 line-clamp-1">${c.org}</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+            <button data-open-modal="${idx}" class="open-cert-modal-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-navy dark:hover:border-tealaccent-light text-ink dark:text-slate-200 transition">
+              Preview Details
+            </button>
+            <span class="font-mono-tabular text-[11px] font-semibold text-muted dark:text-slate-400">${idx + 1} / ${CERTIFICATES.length}</span>
+          </div>
+        </div>
+      `).join('');
+
+      CERTIFICATES.forEach((_, idx) => {
+        const img = stage.querySelector(`[data-cert-img="${idx}"]`);
+        const fb = stage.querySelector(`[data-cert-fb="${idx}"]`);
+        if (img && fb) {
+          const showImg = () => {
+            img.classList.remove('hidden');
+            fb.classList.add('hidden');
+          };
+          const showFb = () => {
+            img.classList.add('hidden');
+            fb.classList.remove('hidden');
+          };
+          img.addEventListener('load', showImg);
+          img.addEventListener('error', showFb);
+          if (img.complete) {
+            if (img.naturalWidth > 0) showImg();
+            else showFb();
+          }
+        }
+      });
+
+      updateCoverflow();
+    }
+
+    function updateCoverflow() {
+      const total = CERTIFICATES.length;
+      const cards = document.querySelectorAll('.cert-item');
+      cards.forEach((card, idx) => {
+        let offset = idx - certIndex;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        if (offset === 0) {
+          card.style.transform = 'translateX(-50%) translateY(12px) scale(1) rotateY(0deg)';
+          card.style.opacity = '1';
+          card.style.zIndex = '20';
+          card.style.filter = 'none';
+          card.style.pointerEvents = 'auto';
+        } else if (offset === -1) {
+          card.style.transform = 'translateX(-92%) translateY(26px) scale(0.84) rotateY(14deg)';
+          card.style.opacity = '0.52';
+          card.style.zIndex = '10';
+          card.style.filter = 'blur(0.4px)';
+          card.style.pointerEvents = 'auto';
+        } else if (offset === 1) {
+          card.style.transform = 'translateX(-8%) translateY(26px) scale(0.84) rotateY(-14deg)';
+          card.style.opacity = '0.52';
+          card.style.zIndex = '10';
+          card.style.filter = 'blur(0.4px)';
+          card.style.pointerEvents = 'auto';
+        } else {
+          card.style.transform = 'translateX(-50%) translateY(36px) scale(0.72)';
+          card.style.opacity = '0';
+          card.style.zIndex = '1';
+          card.style.pointerEvents = 'none';
+        }
+      });
+
+      document.getElementById('cert-counter').textContent = (certIndex + 1) + ' / ' + total;
+      const dots = document.getElementById('cert-dots');
+      dots.innerHTML = CERTIFICATES.map((_, idx) => `
+        <button data-dot-idx="${idx}" aria-label="Go to certificate ${idx + 1}" class="cert-dot h-2 rounded-full transition-all ${idx === certIndex ? 'w-6 bg-navy dark:bg-tealaccent-light' : 'w-2 bg-slate-300 dark:bg-slate-700'}"></button>
+      `).join('');
     }
 
     function openProofModal(c) {
@@ -1272,7 +1204,7 @@
       document.getElementById('modal-cert-title').textContent = c.title;
       document.getElementById('modal-cert-org').textContent = c.org;
       document.getElementById('modal-cert-desc').textContent = c.desc;
-      document.getElementById('modal-cert-file-hint').textContent = 'Image slot: ' + c.image;
+      document.getElementById('modal-cert-file-hint').textContent = 'File: ' + c.image;
 
       const wrap = document.getElementById('modal-cert-img-wrap');
       const mImg = document.getElementById('modal-cert-img');
@@ -1293,14 +1225,6 @@
       }
 
       document.getElementById('cert-modal').classList.remove('hidden');
-    }
-
-    function openCertModal(idx) {
-      openProofModal(CERTIFICATES[idx]);
-    }
-
-    function openPubModal(idx) {
-      openProofModal(PUBLICATIONS[idx]);
     }
 
     function filterOrgs(cat) {
@@ -1325,32 +1249,32 @@
         statusEl.textContent = 'Live GitHub API';
 
         if (!Array.isArray(repos) || repos.length === 0) {
-          grid.innerHTML = '<div class="col-span-full text-sm text-black/65 dark:text-mist/65 py-6 text-center rounded-2xl border border-dashed border-skyfresh dark:border-skyfresh/20">No public repositories found yet.</div>';
+          grid.innerHTML = '<div class="col-span-full text-sm text-muted dark:text-slate-400 py-6 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700">No public repositories found yet.</div>';
           return;
         }
 
         grid.innerHTML = repos.slice(0, 6).map((r) => `
-          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="interactive-target smooth-card rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-5 flex flex-col justify-between gap-4 hover:border-canopy dark:hover:border-sunlime shadow-sm">
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="interactive-target lift-card rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between gap-4 hover:border-navy dark:hover:border-tealaccent-light">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm text-black dark:text-mist truncate">${r.name}</span>
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-skyfresh/70 dark:bg-canopy/45 text-canopy dark:text-skyfresh shrink-0">${r.language || 'Repo'}</span>
+                <span class="font-display font-bold text-sm text-ink dark:text-white truncate">${r.name}</span>
+                <span class="font-mono-tabular text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-navy dark:text-sky-300 shrink-0">${r.language || 'Repo'}</span>
               </div>
-              <p class="text-xs text-black/75 dark:text-mist/70 line-clamp-2 leading-relaxed">
+              <p class="text-xs text-muted dark:text-slate-400 line-clamp-2 leading-relaxed">
                 ${r.description || 'Public repository on GitHub.'}
               </p>
             </div>
-            <div class="flex items-center justify-between text-xs text-canopy dark:text-skyfresh/80 pt-3 border-t border-skyfresh/70 dark:border-skyfresh/10">
+            <div class="flex items-center justify-between font-mono-tabular text-[11px] font-semibold text-muted dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
               <span>★ ${r.stargazers_count || 0} · ⑂ ${r.forks_count || 0}</span>
-              <span class="font-bold text-canopy dark:text-sunlime">View →</span>
+              <span class="text-navy dark:text-tealaccent-light">View →</span>
             </div>
           </a>
         `).join('');
       } catch (err) {
         statusEl.textContent = 'Offline Preview';
         grid.innerHTML = `
-          <div class="col-span-full text-xs text-black/70 dark:text-mist/70 py-6 px-4 text-center rounded-2xl border border-dashed border-skyfresh dark:border-skyfresh/20 bg-white/70 dark:bg-canopy-900/50">
-            Live repository feed will automatically populate on GitHub Pages (<a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-canopy dark:text-sunlime">View GitHub Profile</a>).
+          <div class="col-span-full text-xs text-muted dark:text-slate-400 py-6 px-4 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/50">
+            Live repository feed will automatically populate on GitHub Pages (<a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-navy dark:text-tealaccent-light">View GitHub Profile</a>).
           </div>
         `;
       }
@@ -1365,7 +1289,6 @@
         document.getElementById('hero-avatar-fallback').classList.remove('hidden');
       });
 
-      // Default: Light Mode (#F2FEFE), with Dark Mode toggle persisted safely
       try {
         const saved = localStorage.getItem('fadhli_light_primary_theme');
         if (saved === 'dark') document.documentElement.classList.add('dark');
@@ -1388,7 +1311,7 @@
         btn.addEventListener('click', () => filterOrgs(btn.dataset.orgFilter));
       });
 
-      // Large Publications Coverflow interactions
+      // Publications Large Coverflow
       buildPubCoverflow();
 
       document.getElementById('prev-pub').addEventListener('click', () => {
@@ -1415,7 +1338,7 @@
         const modalBtn = e.target.closest('.open-pub-modal-btn');
         if (modalBtn) {
           e.stopPropagation();
-          openPubModal(Number(modalBtn.dataset.openPubModal));
+          openProofModal(PUBLICATIONS[Number(modalBtn.dataset.openPubModal)]);
           return;
         }
         const card = e.target.closest('.pub-item');
@@ -1442,7 +1365,7 @@
         pubDragStartX = null;
       });
 
-      // Coverflow interactions: arrows, dots, click side card, drag/swipe
+      // Certificates Coverflow
       buildCoverflow();
 
       document.getElementById('prev-cert').addEventListener('click', () => {
@@ -1468,7 +1391,7 @@
         const modalBtn = e.target.closest('.open-cert-modal-btn');
         if (modalBtn) {
           e.stopPropagation();
-          openCertModal(Number(modalBtn.dataset.openModal));
+          openProofModal(CERTIFICATES[Number(modalBtn.dataset.openModal)]);
           return;
         }
         const card = e.target.closest('.cert-item');
@@ -1481,7 +1404,6 @@
         }
       });
 
-      // Drag / Swipe support on Coverflow
       let dragStartX = null;
       stage.addEventListener('pointerdown', (e) => { dragStartX = e.clientX; });
       stage.addEventListener('pointerup', (e) => {
@@ -1500,7 +1422,7 @@
         btn.addEventListener('click', () => {
           certIndex = Number(btn.dataset.gotoCert);
           updateCoverflow();
-          showToast('Showing certificate #' + (certIndex + 1));
+          showToast('Showing credential #' + (certIndex + 1));
         });
       });
 
@@ -1524,7 +1446,6 @@
 
       document.getElementById('reload-repos-btn').addEventListener('click', loadGitHubRepos);
 
-      initCursorMotion();
       initScrollReveal();
       loadGitHubRepos();
     }
