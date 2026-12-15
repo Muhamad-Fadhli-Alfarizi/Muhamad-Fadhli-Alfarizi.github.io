@@ -468,7 +468,7 @@
                 </span>
                 <div>
                   <div class="font-display text-xs font-bold text-cocoa-900 dark:text-porcelain">Published Co-Author</div>
-                  <div class="text-[11px] text-cocoa/75 dark:text-aqua">155 Currencies · 2026</div>
+                  <div class="text-[11px] text-cocoa/75 dark:text-aqua">Journal &amp; SQC E-Book</div>
                 </div>
               </button>
 
@@ -495,7 +495,7 @@
           <!-- Bento 1: Rich Cocoa-to-Terracotta Gradient Hero Stat Card -->
           <button type="button" data-jump="#research" data-tilt class="proof-jump-btn tilt-card grad-cocoa interactive-target md:col-span-5 text-left rounded-[1.75rem] border border-cocoa-800/40 dark:border-cocoa-700 text-porcelain p-7 flex flex-col justify-between gap-6 shadow-md">
             <div class="flex items-center justify-between gap-3">
-              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-aqua/20 border border-aqua/35 text-aqua">Published Research</span>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-aqua/20 border border-aqua/35 text-aqua">Research &amp; E-Book</span>
               <span class="w-9 h-9 rounded-full bg-porcelain/15 flex items-center justify-center text-porcelain">
                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </span>
@@ -503,7 +503,7 @@
             <div class="space-y-2">
               <div class="font-display text-4xl sm:text-5xl font-extrabold text-porcelain">155 Currencies</div>
               <p class="text-sm text-oat/95 leading-relaxed">
-                Co-authored a BIAStatistics journal study benchmarking Indonesian Rupiah stability using Z-scores and X̄ Control Charts (2021–2026).
+                Co-authored a BIAStatistics journal study on Rupiah stability (X̄ Control Charts, 2021–2026) and a 6-chapter Statistical Quality Control e-book at Unpad.
               </p>
             </div>
           </button>
@@ -587,12 +587,12 @@
               Research &amp; Publications
             </h2>
             <p class="text-sm sm:text-base text-cocoa-800/75 dark:text-oat/80 max-w-xl">
-              Drag, swipe, or click the side cards to explore published work—and copy APA citations in one click.
+              Drag, swipe, or click the side cards to explore published papers &amp; co-authored e-books—and copy APA citations in one click.
             </p>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
             <span class="text-xs font-semibold text-cocoa/75 dark:text-oat">Showcase</span>
-            <span id="pub-counter" class="grad-btn font-mono-tabular px-3.5 py-1.5 rounded-full text-xs font-bold text-porcelain dark:text-cocoa-950">1 / 2</span>
+            <span id="pub-counter" class="grad-btn font-mono-tabular px-3.5 py-1.5 rounded-full text-xs font-bold text-porcelain dark:text-cocoa-950">1 / 3</span>
           </div>
         </div>
 
@@ -1079,8 +1079,8 @@
         target: '#experience'
       },
       sqc: {
-        name: 'Quality Control (X̄):',
-        desc: 'Primary method in my published BIAStatistics Vol. 6 No. 2 (2026) paper evaluating Rupiah stability against 155 global currencies.',
+        name: 'Quality Control (SQC):',
+        desc: 'Co-authored the 6-chapter Statistical Quality Control e-book (SPC, OCAP, X̄/R, Attributes, Gage R&R, MSPC) and published the BIAStatistics (2026) Rupiah X̄ Control Chart paper.',
         target: '#research'
       },
       eda: {
@@ -1090,8 +1090,8 @@
       },
       multivariate: {
         name: 'Multivariate Analysis:',
-        desc: 'Core Statistics coursework at Unpad covering dimensionality, structure, and clustering models.',
-        target: '#experience'
+        desc: 'Covered Hotelling T², PCA-based T², MEWMA, and MCUSUM in Chapter 6 of our Statistical Quality Control e-book alongside core Statistics coursework at Unpad.',
+        target: '#research'
       },
       timeseries: {
         name: 'Time Series:',
@@ -1113,6 +1113,20 @@
     const PUBLICATIONS = [
       {
         num: '01',
+        status: 'Co-Authored E-Book',
+        badge: 'E-Book · 6 Chapters · 107 Pages',
+        title: 'Statistical Quality Control',
+        org: 'Co-authored with Prof. Yuyun Hidayat & 15 Statistics Peers · Unpad',
+        citation: 'Hidayat, Y., Febrianggi C. I., Rayyan I. F., Rovita D. P., Gregorius A. P., ... Alfarizi, M. F., et al. (2025). Statistical Quality Control: Everything Is Bad Until Quality Control Find It Otherwise. Department of Statistics, Universitas Padjadjaran.',
+        desc: 'Co-authored a 107-page applied e-book ("Everything is bad until Quality Control find it otherwise") featuring 5 real-world case studies and 6 structured chapters: SPC & OCAP, X̄ & R charts, Attribute charts (NP/P/C/U/D), Process & Measurement Capability (Cp, Cpk, Gage R&R), advanced SPC (Short Run/DNOM, Autocorrelated, Cuscore), and Multivariate QC (Hotelling T², MEWMA, MCUSUM).',
+        tags: ['SPC & OCAP', 'X̄/R & Attributes', 'Gage R&R', 'Multivariate MSPC'],
+        image: 'certificates/sqc-book-cover.jpg',
+        imgBg: 'bg-[#2B1B11]',
+        pdf: 'certificates/statistical-quality-control.pdf',
+        linkLabel: 'Read E-Book (PDF)'
+      },
+      {
+        num: '02',
         status: 'Published',
         badge: 'Journal Article · 10 Aug 2026',
         title: "Analysis of the Rupiah's Performance Against Global Currencies Using an X̄ Control Chart",
@@ -1125,7 +1139,7 @@
         linkLabel: 'Read Article'
       },
       {
-        num: '02',
+        num: '03',
         status: 'Conference',
         badge: 'Conference · SNSA V 2026',
         title: 'Seminar Nasional Statistika Aktuaria V — Co-Author & Research Presentation',
@@ -1357,7 +1371,7 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 p-5 sm:p-7 items-center">
             <div class="md:col-span-5">
               <div class="grad-cocoa relative aspect-[16/10] md:aspect-[4/3] rounded-2xl overflow-hidden border border-oat/60 dark:border-cocoa-700 flex flex-col justify-between p-5 text-porcelain">
-                <img data-pub-img="${idx}" src="${p.image}" alt="${p.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
+                <img data-pub-img="${idx}" src="${p.image}" alt="${p.title}" class="hidden absolute inset-0 w-full h-full object-contain ${p.imgBg || 'bg-white'} ${p.imgBg ? 'p-2' : ''}" />
                 <div data-pub-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
                   <div class="flex items-center justify-between gap-2">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-aqua/20 border border-aqua/35 text-aqua">${p.badge}</span>
@@ -1591,7 +1605,7 @@
 
       const wrap = document.getElementById('modal-cert-img-wrap');
       const mImg = document.getElementById('modal-cert-img');
-      wrap.classList.add('hidden');
+      wrap.className = 'hidden rounded-2xl overflow-hidden border border-oat/80 dark:border-cocoa-700 ' + (c.imgBg || 'bg-white');
       if (c.image) {
         mImg.onload = () => wrap.classList.remove('hidden');
         mImg.onerror = () => wrap.classList.add('hidden');
@@ -1602,6 +1616,7 @@
       const pdfBtn = document.getElementById('modal-cert-pdf');
       if (c.pdf) {
         pdfBtn.href = c.pdf;
+        pdfBtn.textContent = c.linkLabel || 'Open File';
         pdfBtn.classList.remove('hidden');
       } else {
         pdfBtn.classList.add('hidden');
