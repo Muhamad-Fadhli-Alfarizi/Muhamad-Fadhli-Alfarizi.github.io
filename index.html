@@ -146,15 +146,13 @@
       will-change: transform, opacity;
     }
 
-    /* Org & cert filter pills */
-    .org-pill.active,
-    .ms-pill.active {
+    /* Org filter pills */
+    .org-pill.active {
       background-color: #385B0B;
       color: #F2FEFE;
       border-color: #385B0B;
     }
-    html.dark .org-pill.active,
-    html.dark .ms-pill.active {
+    html.dark .org-pill.active {
       background-color: #E7EA51;
       color: #000000;
       border-color: #E7EA51;
@@ -777,8 +775,8 @@
               <div class="relative">
                 <span class="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-canopy dark:bg-sunlime ring-4 ring-mist dark:ring-black"></span>
                 <div class="text-xs font-bold text-canopy dark:text-sunlime">Oct 2026</div>
-                <div class="font-bold text-base text-black dark:text-mist mt-0.5">MySkill Specialization — Data Analysis</div>
-                <div class="text-xs text-black/70 dark:text-mist/70 mt-0.5">Completed 16 courses (16 hours) in Data Science &amp; Data Analysis learning path.</div>
+                <div class="font-bold text-base text-black dark:text-mist mt-0.5">Skill Specialization: Data Analysis — MySkill</div>
+                <div class="text-xs text-black/70 dark:text-mist/70 mt-0.5">Data Science &amp; Data Analysis learning path · 16 courses (16 hours) · ID: MS-20261005-lAR7C2DUSwnUJ91ewKfo.</div>
                 <button data-goto-cert="4" class="interactive-target see-proof-btn mt-1.5 text-xs font-bold text-canopy dark:text-skyfresh underline underline-offset-4 hover:text-black dark:hover:text-sunlime transition">See proof</button>
               </div>
             </div>
@@ -807,40 +805,6 @@
             <!-- Dots -->
             <div id="cert-dots" class="flex items-center justify-center gap-2"></div>
           </div>
-        </div>
-
-        <!-- ==================== MYSKILL CERTIFICATIONS SHOWCASE ==================== -->
-        <div id="myskill-certs" class="pt-10 border-t border-skyfresh/80 dark:border-skyfresh/10 space-y-6">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-sunlime/45 dark:bg-sunlime/15 text-black dark:text-sunlime border border-canopy/20 dark:border-sunlime/35">
-                <span>MySkill E-Learning · Oct 2026</span>
-                <span>·</span>
-                <span>1 Specialization + 13 Courses</span>
-              </div>
-              <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-black dark:text-mist">
-                MySkill Certifications
-              </h3>
-              <p class="text-xs sm:text-sm text-black/70 dark:text-mist/70">
-                Learning Path: <strong class="text-black dark:text-mist">Data Science &amp; Data Analysis</strong> — verified course completions &amp; skill specialization.
-              </p>
-            </div>
-
-            <div id="myskill-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter MySkill certificates">
-              <button data-ms-filter="all" class="interactive-target ms-pill active px-3 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 transition">All (14)</button>
-              <button data-ms-filter="specialization" class="interactive-target ms-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist transition">Specialization (1)</button>
-              <button data-ms-filter="modeling" class="interactive-target ms-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist transition">Modeling &amp; Projects (4)</button>
-              <button data-ms-filter="metrics" class="interactive-target ms-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist transition">Metrics &amp; Testing (4)</button>
-              <button data-ms-filter="eda" class="interactive-target ms-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist transition">EDA, Text &amp; Viz (4)</button>
-              <button data-ms-filter="datascience" class="interactive-target ms-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 text-black dark:text-mist transition">Data Science (1)</button>
-            </div>
-          </div>
-
-          <!-- Featured Skill Specialization Card -->
-          <div id="myskill-featured-wrap"></div>
-
-          <!-- Course Completion Grid -->
-          <div id="myskill-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </div>
     </section>
@@ -922,29 +886,10 @@
       <div id="modal-cert-img-wrap" class="hidden rounded-xl overflow-hidden border border-skyfresh dark:border-skyfresh/15">
         <img id="modal-cert-img" src="" alt="Certificate full view" class="w-full h-auto" />
       </div>
-      <div id="modal-cert-card-wrap" class="hidden rounded-xl border border-skyfresh dark:border-skyfresh/20 bg-gradient-to-br from-mist via-white to-skyfresh/45 dark:from-canopy-950 dark:via-canopy-900 dark:to-black p-5 space-y-3 relative overflow-hidden">
-        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-canopy via-sunlime to-skyfresh"></div>
-        <div class="flex items-center justify-between gap-2 text-[11px]">
-          <span id="modal-card-type" class="font-bold uppercase tracking-wider text-canopy dark:text-sunlime">Certificate</span>
-          <span id="modal-card-date" class="font-semibold text-black/65 dark:text-skyfresh/80">Date</span>
-        </div>
-        <div class="space-y-1">
-          <div id="modal-card-topic" class="text-[11px] font-semibold text-canopy dark:text-skyfresh">Topic</div>
-          <div id="modal-card-title" class="font-display text-lg font-extrabold text-black dark:text-mist leading-snug">Title</div>
-          <div class="text-xs text-black/70 dark:text-mist/70">Awarded to <strong class="text-black dark:text-mist">Muhamad Fadhli Alfarizi</strong></div>
-        </div>
-        <div class="pt-2.5 border-t border-skyfresh/80 dark:border-skyfresh/15 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span id="modal-card-meta" class="font-semibold text-black/75 dark:text-mist/80">Duration</span>
-          <code id="modal-card-id" class="px-2 py-0.5 rounded bg-skyfresh/50 dark:bg-canopy-850 text-canopy dark:text-sunlime font-mono text-[10px]">ID</code>
-        </div>
-      </div>
       <p id="modal-cert-desc" class="text-sm text-black/80 dark:text-mist/80 leading-relaxed"></p>
-      <div class="flex items-center justify-between gap-3 pt-2 border-t border-skyfresh dark:border-skyfresh/10">
-        <span id="modal-cert-file-hint" class="text-[11px] text-canopy dark:text-skyfresh/70 truncate"></span>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="modal-copy-id" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs font-bold border border-skyfresh dark:border-skyfresh/25 hover:border-canopy dark:hover:border-sunlime text-black dark:text-mist transition">Copy ID</button>
-          <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg text-xs font-bold bg-canopy dark:bg-sunlime text-mist dark:text-black">Open File</a>
-        </div>
+      <div class="flex items-center justify-between pt-2 border-t border-skyfresh dark:border-skyfresh/10">
+        <span id="modal-cert-file-hint" class="text-[11px] text-canopy dark:text-skyfresh/70"></span>
+        <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg text-xs font-bold bg-canopy dark:bg-sunlime text-mist dark:text-black">Open File</a>
       </div>
     </div>
   </div>
@@ -997,160 +942,11 @@
       },
       {
         badge: 'SPECIALIZATION · OCT 2026',
-        title: 'Data Analysis — Skill Specialization (16 Courses)',
-        org: 'MySkill · Learning Path: Data Science & Data Analysis',
-        desc: 'Completed full specialization topic in Data Analysis during 16 hours across 16 courses, including Clustering & Prediction Model projects, A/B Testing, Regression, Cohort Analysis, and Data Storytelling.',
-        credentialId: 'MS-20261005-lAR7C2DUSwnUJ91ewKfo',
-        certType: 'Certificate of Skill Specialization',
-        topic: 'Learning Path: Data Science & Data Analysis',
-        date: 'October 5, 2026',
-        meta: '16 Courses · 16 Hours · CEO Angga Fauzan',
-        image: 'certificates/myskill-data-analysis-specialization.jpg',
-        pdf: ''
-      }
-    ];
-
-    const MYSKILL_CERTIFICATES = [
-      {
-        type: 'Certificate of Skill Specialization',
-        category: 'specialization',
-        topic: 'Learning Path: Data Science & Data Analysis',
-        title: 'Data Analysis (Full Topic Specialization)',
-        date: 'October 5, 2026',
-        hours: '16 hours',
-        courses: '16 courses',
-        credentialId: 'MS-20261005-lAR7C2DUSwnUJ91ewKfo',
-        desc: 'Completed Full Topic with Specialization during 16 hours in Data Analysis (16 courses completed) under PT. Linimuda Inspirasi Negeri (MySkill).'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'modeling',
-        topic: 'Data Analysis',
-        title: 'Project: Clustering Model',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-r60wqNLeLlccgzBo8vet',
-        desc: 'Hands-on applied project building and evaluating a customer/data segmentation clustering model.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'modeling',
-        topic: 'Data Analysis',
-        title: 'Project: Prediction Model',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-K7yYoSPkVOCk0PPqeolq',
-        desc: 'Hands-on applied project designing, training, and validating a predictive modeling workflow.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'modeling',
-        topic: 'Data Analysis',
-        title: 'Clustering Analysis',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-1pLjnauuGggOhaPUNRi7',
-        desc: 'Unsupervised learning techniques for grouping observations, distance metrics, and cluster interpretation.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'modeling',
-        topic: 'Data Analysis',
-        title: 'Regression and Inferential Analysis',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-IfgxVfhc4CxIHYw1BmXw',
-        desc: 'Statistical inference, regression modeling, parameter interpretation, and model diagnostics.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'metrics',
-        topic: 'Data Analysis',
-        title: 'Hypothetical Testing & AB Test',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-PpvjEPQKqM81YJGZzN3T',
-        desc: 'Hypothesis formulation, significance testing, and A/B experimentation for data-driven product decisions.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'metrics',
-        topic: 'Data Analysis',
-        title: 'Cohort and Retention Analysis',
-        date: 'October 4, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261004-DBuBxNnBmGPOZBcr1iQI',
-        desc: 'Tracking user cohorts over time to measure retention curves, churn behavior, and lifecycle performance.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'metrics',
-        topic: 'Data Analysis',
-        title: 'Product Metrics',
-        date: 'October 4, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261004-XRA7m1XwMrnbGQqPtDM3',
-        desc: 'Defining and evaluating product KPIs, funnel conversion, engagement, and North Star metrics.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'metrics',
-        topic: 'Data Analysis',
-        title: 'Marketing Business Metrics',
-        date: 'October 4, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261004-SGVbbIiGpzR379gXPhJt',
-        desc: 'Measuring marketing funnel performance, CAC, ROI, and campaign conversion analytics.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'eda',
-        topic: 'Data Analysis',
-        title: 'Data Communication',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-e7dF03NGMHwOag8VH2uC',
-        desc: 'Structuring analytical findings into clear, persuasive narratives for business and technical stakeholders.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'eda',
-        topic: 'Data Analysis',
-        title: 'Data Visualization',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-CrhBM0bv09GzEi29ID9d',
-        desc: 'Selecting effective chart types, visual hierarchy, and encoding best practices for analytical dashboards.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'eda',
-        topic: 'Data Analysis',
-        title: 'Text Analysis',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-seYDutONbyjBLHXiKcnZ',
-        desc: 'Preprocessing and extracting quantitative insights and patterns from unstructured text data.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'eda',
-        topic: 'Data Analysis',
-        title: 'Correlation Analysis',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-nmcel2h5lG6QB27iyUhn',
-        desc: 'Evaluating linear and monotonic relationships between variables while distinguishing correlation from causation.'
-      },
-      {
-        type: 'Certificate of Course Completion',
-        category: 'datascience',
-        topic: 'Data Science',
-        title: 'Data Science Fundamental',
-        date: 'October 5, 2026',
-        hours: '1 hour',
-        credentialId: 'MS-20261005-ousP8LVjyHiNrc4L93Ve',
-        desc: 'Core foundations of the data science lifecycle, problem framing, data preparation, and analytical workflows.'
+        title: 'Data Analysis — Skill Specialization',
+        org: 'MySkill · 16 Courses · 16 Hours · 5 Oct 2026',
+        desc: 'Completed Full Topic with Skill Specialization (2-Star) during 16 hours across 16 courses in Data Analysis (Learning Path: Data Science & Data Analysis). Credential ID: MS-20261005-lAR7C2DUSwnUJ91ewKfo.',
+        image: 'certificates/myskill-data-analysis.jpg',
+        pdf: 'certificates/myskill-data-analysis.pdf'
       }
     ];
 
@@ -1164,16 +960,15 @@
       window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    function copyText(text, label) {
-      const msg = (label || 'Email copied: ') + text;
+    function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        navigator.clipboard.writeText(text).then(() => showToast('Email copied: ' + text)).catch(() => fallbackCopy(text));
       } else {
-        fallbackCopy(text, msg);
+        fallbackCopy(text);
       }
     }
 
-    function fallbackCopy(text, msg) {
+    function fallbackCopy(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -1182,7 +977,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(msg || ('Copied: ' + text));
+        showToast('Email copied: ' + text);
       } catch (e) {
         showToast('Unable to copy automatically');
       }
@@ -1273,7 +1068,7 @@
                 <span class="text-sunlime text-xs font-extrabold">★</span>
               </div>
               <div class="space-y-0.5">
-                <div class="text-[10px] uppercase tracking-widest text-skyfresh/90">${c.certType || 'Certificate of Recognition'}</div>
+                <div class="text-[10px] uppercase tracking-widest text-skyfresh/90">Certificate of Recognition</div>
                 <div class="font-display text-base font-extrabold leading-snug line-clamp-2">${c.title}</div>
                 <div class="text-[11px] text-skyfresh">${c.org}</div>
               </div>
@@ -1351,28 +1146,6 @@
       `).join('');
     }
 
-    let activeModalCredentialId = '';
-
-    function showCredentialCardInModal(opts) {
-      const cardWrap = document.getElementById('modal-cert-card-wrap');
-      const copyBtn = document.getElementById('modal-copy-id');
-      if (!opts || !opts.credentialId) {
-        cardWrap.classList.add('hidden');
-        copyBtn.classList.add('hidden');
-        activeModalCredentialId = '';
-        return;
-      }
-      document.getElementById('modal-card-type').textContent = opts.certType;
-      document.getElementById('modal-card-date').textContent = opts.date;
-      document.getElementById('modal-card-topic').textContent = opts.topic;
-      document.getElementById('modal-card-title').textContent = opts.title;
-      document.getElementById('modal-card-meta').textContent = opts.meta;
-      document.getElementById('modal-card-id').textContent = opts.credentialId;
-      cardWrap.classList.remove('hidden');
-      copyBtn.classList.remove('hidden');
-      activeModalCredentialId = opts.credentialId;
-    }
-
     function openCertModal(idx) {
       const c = CERTIFICATES[idx];
       if (!c) return;
@@ -1380,18 +1153,7 @@
       document.getElementById('modal-cert-title').textContent = c.title;
       document.getElementById('modal-cert-org').textContent = c.org;
       document.getElementById('modal-cert-desc').textContent = c.desc;
-      document.getElementById('modal-cert-file-hint').textContent = c.credentialId
-        ? 'Credential ID: ' + c.credentialId
-        : 'Image slot: ' + c.image;
-
-      showCredentialCardInModal(c.credentialId ? {
-        certType: c.certType,
-        date: c.date,
-        topic: c.topic,
-        title: c.title,
-        meta: c.meta,
-        credentialId: c.credentialId
-      } : null);
+      document.getElementById('modal-cert-file-hint').textContent = 'Image slot: ' + c.image;
 
       const wrap = document.getElementById('modal-cert-img-wrap');
       const mImg = document.getElementById('modal-cert-img');
@@ -1411,119 +1173,6 @@
       }
 
       document.getElementById('cert-modal').classList.remove('hidden');
-    }
-
-    function openMySkillModal(idx) {
-      const c = MYSKILL_CERTIFICATES[idx];
-      if (!c) return;
-      const isSpec = c.category === 'specialization';
-      document.getElementById('modal-cert-badge').textContent = isSpec ? 'MYSKILL · SKILL SPECIALIZATION' : 'MYSKILL · COURSE COMPLETION';
-      document.getElementById('modal-cert-title').textContent = c.title;
-      document.getElementById('modal-cert-org').textContent = 'MySkill E-Learning (PT. Linimuda Inspirasi Negeri) · ' + c.date;
-      document.getElementById('modal-cert-desc').textContent = c.desc;
-      document.getElementById('modal-cert-file-hint').textContent = 'Credential ID: ' + c.credentialId;
-
-      document.getElementById('modal-cert-img-wrap').classList.add('hidden');
-      document.getElementById('modal-cert-pdf').classList.add('hidden');
-
-      showCredentialCardInModal({
-        certType: c.type,
-        date: c.date,
-        topic: isSpec ? c.topic : ('Topic: ' + c.topic),
-        title: c.title,
-        meta: isSpec ? (c.courses + ' · ' + c.hours) : ('Learning & Self-Practice: ' + c.hours),
-        credentialId: c.credentialId
-      });
-
-      document.getElementById('cert-modal').classList.remove('hidden');
-    }
-
-    let activeMySkillFilter = 'all';
-
-    function renderMySkillCerts() {
-      const featuredWrap = document.getElementById('myskill-featured-wrap');
-      const grid = document.getElementById('myskill-grid');
-      if (!featuredWrap || !grid) return;
-
-      const specIdx = MYSKILL_CERTIFICATES.findIndex((c) => c.category === 'specialization');
-      const spec = MYSKILL_CERTIFICATES[specIdx];
-      const showSpec = activeMySkillFilter === 'all' || activeMySkillFilter === 'specialization';
-
-      if (spec && showSpec) {
-        featuredWrap.classList.remove('hidden');
-        featuredWrap.innerHTML = `
-          <div data-ms-idx="${specIdx}" class="ms-card-trigger interactive-target smooth-card cursor-pointer rounded-2xl border-2 border-canopy/30 dark:border-sunlime/40 bg-gradient-to-br from-white via-mist to-skyfresh/45 dark:from-canopy-900 dark:via-canopy-950 dark:to-black p-6 shadow-md relative overflow-hidden">
-            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-canopy via-sunlime to-skyfresh"></div>
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-              <div class="space-y-2.5">
-                <div class="flex flex-wrap items-center gap-2 text-[11px]">
-                  <span class="px-2.5 py-0.5 rounded-full bg-canopy dark:bg-sunlime text-mist dark:text-black font-bold uppercase tracking-wider">Skill Specialization</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-skyfresh/70 dark:bg-canopy/50 text-canopy dark:text-skyfresh font-semibold">${spec.topic}</span>
-                  <span class="font-semibold text-black/65 dark:text-mist/70">${spec.date}</span>
-                </div>
-                <h4 class="font-display text-xl sm:text-2xl font-extrabold text-black dark:text-mist">
-                  ${spec.title}
-                </h4>
-                <p class="text-xs sm:text-sm text-black/75 dark:text-mist/75 max-w-3xl leading-relaxed">
-                  ${spec.desc}
-                </p>
-              </div>
-              <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-skyfresh/70 dark:border-skyfresh/15">
-                <div class="flex items-center gap-2 text-xs font-bold">
-                  <span class="px-3 py-1 rounded-xl bg-sunlime/60 dark:bg-sunlime text-black">${spec.courses}</span>
-                  <span class="px-3 py-1 rounded-xl bg-white dark:bg-canopy-850 border border-skyfresh dark:border-skyfresh/20 text-canopy dark:text-skyfresh">${spec.hours}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <code class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/90 dark:bg-canopy-900 border border-skyfresh dark:border-skyfresh/20 text-canopy dark:text-sunlime">${spec.credentialId}</code>
-                  <span class="text-xs font-bold text-canopy dark:text-sunlime">View →</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else {
-        featuredWrap.classList.add('hidden');
-        featuredWrap.innerHTML = '';
-      }
-
-      const courses = MYSKILL_CERTIFICATES
-        .map((c, idx) => ({ ...c, idx }))
-        .filter((c) => c.category !== 'specialization' && (activeMySkillFilter === 'all' || c.category === activeMySkillFilter));
-
-      if (courses.length === 0) {
-        grid.classList.add('hidden');
-        grid.innerHTML = '';
-      } else {
-        grid.classList.remove('hidden');
-        grid.innerHTML = courses.map((c) => `
-          <div data-ms-idx="${c.idx}" class="ms-card-trigger interactive-target smooth-card cursor-pointer rounded-2xl border border-skyfresh dark:border-skyfresh/15 bg-white/95 dark:bg-canopy-900 p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-canopy dark:hover:border-sunlime">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="px-2.5 py-0.5 rounded-full font-bold ${c.topic === 'Data Science' ? 'bg-sunlime/65 dark:bg-sunlime text-black' : 'bg-skyfresh/75 dark:bg-canopy/50 text-canopy dark:text-skyfresh'}">${c.topic}</span>
-                <span class="font-semibold text-black/60 dark:text-mist/65">${c.date}</span>
-              </div>
-              <h4 class="font-display font-bold text-sm sm:text-base text-black dark:text-mist leading-snug">
-                ${c.title}
-              </h4>
-              <p class="text-xs text-black/70 dark:text-mist/70 line-clamp-2 leading-relaxed">
-                ${c.desc}
-              </p>
-            </div>
-            <div class="pt-3 border-t border-skyfresh/70 dark:border-skyfresh/10 flex items-center justify-between gap-2 text-[11px]">
-              <code class="font-mono text-[10px] text-canopy dark:text-skyfresh/85 truncate">${c.credentialId}</code>
-              <span class="font-bold text-canopy dark:text-sunlime shrink-0">${c.hours} · View</span>
-            </div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function filterMySkill(cat) {
-      activeMySkillFilter = cat;
-      document.querySelectorAll('.ms-pill').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.msFilter === cat);
-      });
-      renderMySkillCerts();
     }
 
     function filterOrgs(cat) {
@@ -1611,22 +1260,8 @@
         btn.addEventListener('click', () => filterOrgs(btn.dataset.orgFilter));
       });
 
-      document.querySelectorAll('.ms-pill').forEach((btn) => {
-        btn.addEventListener('click', () => filterMySkill(btn.dataset.msFilter));
-      });
-
-      document.getElementById('myskill-certs').addEventListener('click', (e) => {
-        const card = e.target.closest('.ms-card-trigger');
-        if (card) openMySkillModal(Number(card.dataset.msIdx));
-      });
-
-      document.getElementById('modal-copy-id').addEventListener('click', () => {
-        if (activeModalCredentialId) copyText(activeModalCredentialId, 'Credential ID copied: ');
-      });
-
       // Coverflow interactions: arrows, dots, click side card, drag/swipe
       buildCoverflow();
-      renderMySkillCerts();
 
       document.getElementById('prev-cert').addEventListener('click', () => {
         certIndex = (certIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
