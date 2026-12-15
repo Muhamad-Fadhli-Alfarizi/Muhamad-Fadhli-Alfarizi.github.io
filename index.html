@@ -21,18 +21,16 @@
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           },
           colors: {
-            plaster: '#ECECEC',
-            paper: '#FAF8F5',
-            cream: '#F3EFEA',
-            linen: '#D6CFC7',
-            sand: '#C0AF9F',
-            caramel: '#AA8F7A',
-            espresso: {
-              DEFAULT: '#5B4837',
-              700: '#4A3A2C',
-              800: '#362A20',
-              900: '#241C15',
-              950: '#16110D'
+            porcelain: '#F4F5F0',
+            oat: '#D8CDB1',
+            clay: '#B3755E',
+            aqua: '#A9D9DB',
+            cocoa: {
+              DEFAULT: '#542E23',
+              700: '#42231A',
+              800: '#2E1812',
+              900: '#21120E',
+              950: '#160C09'
             }
           }
         }
@@ -52,26 +50,72 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Warm Natural Studio Canvas */
+    /* Sunlit Coastal Aqua, Oat & Porcelain Studio Canvas */
     .studio-bg {
       position: fixed;
       inset: 0;
       z-index: -3;
       pointer-events: none;
       background:
-        radial-gradient(60% 48% at 10% 4%, rgba(214, 207, 199, 0.72) 0%, rgba(236, 236, 236, 0) 68%),
-        radial-gradient(48% 42% at 92% 16%, rgba(192, 175, 159, 0.36) 0%, rgba(236, 236, 236, 0) 66%),
-        radial-gradient(50% 45% at 50% 96%, rgba(170, 143, 122, 0.16) 0%, rgba(236, 236, 236, 0) 70%),
-        #ECECEC;
+        radial-gradient(58% 48% at 92% 6%, rgba(169, 217, 219, 0.56) 0%, rgba(244, 245, 240, 0) 68%),
+        radial-gradient(55% 46% at 8% 14%, rgba(216, 205, 177, 0.54) 0%, rgba(244, 245, 240, 0) 68%),
+        radial-gradient(52% 45% at 78% 82%, rgba(179, 117, 94, 0.14) 0%, rgba(244, 245, 240, 0) 70%),
+        radial-gradient(48% 42% at 18% 92%, rgba(169, 217, 219, 0.34) 0%, rgba(244, 245, 240, 0) 70%),
+        #F4F5F0;
     }
     html.dark .studio-bg {
       background:
-        radial-gradient(55% 45% at 12% 6%, rgba(91, 72, 55, 0.42) 0%, rgba(22, 17, 13, 0) 70%),
-        radial-gradient(45% 40% at 88% 18%, rgba(170, 143, 122, 0.18) 0%, rgba(22, 17, 13, 0) 65%),
-        #16110D;
+        radial-gradient(56% 46% at 90% 8%, rgba(169, 217, 219, 0.16) 0%, rgba(22, 12, 9, 0) 68%),
+        radial-gradient(54% 46% at 10% 10%, rgba(84, 46, 35, 0.62) 0%, rgba(22, 12, 9, 0) 70%),
+        radial-gradient(48% 42% at 74% 86%, rgba(179, 117, 94, 0.18) 0%, rgba(22, 12, 9, 0) 68%),
+        #160C09;
     }
 
-    /* Soft Organic Warm Cursor Glow */
+    /* Tasteful Brand Gradients */
+    .grad-cocoa {
+      background: linear-gradient(135deg, #542E23 0%, #6D3D2F 54%, #9A604B 100%);
+    }
+    html.dark .grad-cocoa {
+      background: linear-gradient(135deg, #2E1812 0%, #4A271D 58%, #6D3F31 100%);
+    }
+    .grad-btn {
+      background: linear-gradient(135deg, #542E23 0%, #7F4C3B 100%);
+    }
+    .grad-btn:hover {
+      background: linear-gradient(135deg, #42231A 0%, #6E3E2F 100%);
+    }
+    html.dark .grad-btn {
+      background: linear-gradient(135deg, #A9D9DB 0%, #D8CDB1 100%);
+    }
+    html.dark .grad-btn:hover {
+      background: linear-gradient(135deg, #BEE5E7 0%, #E5DBC3 100%);
+    }
+    .grad-aqua-soft {
+      background: linear-gradient(145deg, rgba(169, 217, 219, 0.36) 0%, rgba(244, 245, 240, 0.94) 68%, rgba(255, 255, 255, 0.96) 100%);
+    }
+    html.dark .grad-aqua-soft {
+      background: linear-gradient(145deg, rgba(169, 217, 219, 0.13) 0%, rgba(33, 18, 14, 0.92) 72%);
+    }
+    .grad-oat-soft {
+      background: linear-gradient(145deg, rgba(216, 205, 177, 0.44) 0%, rgba(244, 245, 240, 0.95) 70%, rgba(255, 255, 255, 0.96) 100%);
+    }
+    html.dark .grad-oat-soft {
+      background: linear-gradient(145deg, rgba(179, 117, 94, 0.18) 0%, rgba(33, 18, 14, 0.92) 72%);
+    }
+    .grad-headline {
+      background: linear-gradient(95deg, #542E23 0%, #8E523F 55%, #B3755E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html.dark .grad-headline {
+      background: linear-gradient(95deg, #A9D9DB 0%, #F4F5F0 52%, #D8CDB1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Soft Organic Cursor Glow (Aqua + Terracotta Blend) */
     #cursor-glow {
       position: fixed;
       top: 0;
@@ -83,13 +127,13 @@
       z-index: -2;
       opacity: 0;
       transform: translate3d(-50%, -50%, 0);
-      background: radial-gradient(circle, rgba(170, 143, 122, 0.24) 0%, rgba(192, 175, 159, 0.12) 45%, transparent 72%);
+      background: radial-gradient(circle, rgba(169, 217, 219, 0.34) 0%, rgba(179, 117, 94, 0.16) 44%, transparent 72%);
       filter: blur(26px);
       transition: opacity 0.35s ease;
       will-change: transform;
     }
     html.dark #cursor-glow {
-      background: radial-gradient(circle, rgba(192, 175, 159, 0.18) 0%, rgba(91, 72, 55, 0.18) 44%, transparent 72%);
+      background: radial-gradient(circle, rgba(169, 217, 219, 0.18) 0%, rgba(179, 117, 94, 0.16) 44%, transparent 72%);
     }
 
     /* Smooth Precision Cursor Dot + Elastic Ring */
@@ -102,17 +146,17 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 70;
-      background: #5B4837;
+      background: #542E23;
       opacity: 0;
       transform: translate3d(-50%, -50%, 0);
       transition: width 0.18s ease, height 0.18s ease, background-color 0.2s ease, opacity 0.25s ease;
       will-change: transform;
     }
-    html.dark #cursor-dot { background: #FAF8F5; }
+    html.dark #cursor-dot { background: #A9D9DB; }
     #cursor-dot.pressed {
       width: 13px;
       height: 13px;
-      background: #AA8F7A;
+      background: #B3755E;
     }
 
     #cursor-ring {
@@ -124,22 +168,22 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 69;
-      border: 1.5px solid rgba(91, 72, 55, 0.42);
+      border: 1.5px solid rgba(84, 46, 35, 0.42);
       opacity: 0;
       transform: translate3d(-50%, -50%, 0);
       transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
       will-change: transform;
     }
-    html.dark #cursor-ring { border-color: rgba(192, 175, 159, 0.52); }
+    html.dark #cursor-ring { border-color: rgba(169, 217, 219, 0.5); }
     #cursor-ring.hovering {
       width: 52px;
       height: 52px;
-      border-color: #5B4837;
-      background: rgba(170, 143, 122, 0.13);
+      border-color: #B3755E;
+      background: rgba(169, 217, 219, 0.2);
     }
     html.dark #cursor-ring.hovering {
-      border-color: #C0AF9F;
-      background: rgba(192, 175, 159, 0.14);
+      border-color: #A9D9DB;
+      background: rgba(169, 217, 219, 0.14);
     }
     #cursor-ring.pressed {
       width: 26px;
@@ -152,19 +196,19 @@
       width: 16px;
       height: 16px;
       border-radius: 9999px;
-      border: 1.5px solid rgba(91, 72, 55, 0.55);
+      border: 1.5px solid rgba(179, 117, 94, 0.6);
       pointer-events: none;
       z-index: 68;
       transform: translate(-50%, -50%) scale(0.35);
       animation: rippleOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    html.dark .click-ripple { border-color: rgba(192, 175, 159, 0.62); }
+    html.dark .click-ripple { border-color: rgba(169, 217, 219, 0.65); }
     @keyframes rippleOut {
       0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.78; }
       100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
     }
 
-    /* 3D Tilt + Warm Cursor Glint */
+    /* 3D Tilt + Coastal Aqua/Clay Glint */
     .tilt-card {
       position: relative;
       transform-style: preserve-3d;
@@ -178,7 +222,7 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(170, 143, 122, 0.17), transparent 65%);
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(169, 217, 219, 0.24), transparent 65%);
       transition: opacity 0.25s ease;
     }
     .tilt-card:hover::after { opacity: 1; }
@@ -191,12 +235,12 @@
 
     /* Accessible Focus & Press Feedback */
     a:focus-visible, button:focus-visible {
-      outline: 2px solid #5B4837;
+      outline: 2px solid #542E23;
       outline-offset: 2px;
       border-radius: 9999px;
     }
     html.dark a:focus-visible, html.dark button:focus-visible {
-      outline-color: #C0AF9F;
+      outline-color: #A9D9DB;
     }
     button:active:not(:disabled), a.interactive-target:active {
       transform: scale(0.975);
@@ -218,9 +262,9 @@
       animation: sectionPulse 1.15s ease;
     }
     @keyframes sectionPulse {
-      0% { box-shadow: 0 0 0 0 rgba(170, 143, 122, 0.45); }
-      65% { box-shadow: 0 0 0 12px rgba(170, 143, 122, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(170, 143, 122, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(169, 217, 219, 0.65); }
+      65% { box-shadow: 0 0 0 12px rgba(169, 217, 219, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(169, 217, 219, 0); }
     }
 
     /* Coverflow Stages */
@@ -256,24 +300,24 @@
 
     /* Active Pills */
     .org-pill.active, .skill-btn.active {
-      background-color: #5B4837;
-      color: #FAF8F5;
-      border-color: #5B4837;
+      background: linear-gradient(135deg, #542E23 0%, #834F3E 100%);
+      color: #F4F5F0;
+      border-color: #542E23;
     }
     html.dark .org-pill.active, html.dark .skill-btn.active {
-      background-color: #C0AF9F;
-      color: #16110D;
-      border-color: #C0AF9F;
+      background: linear-gradient(135deg, #A9D9DB 0%, #D8CDB1 100%);
+      color: #160C09;
+      border-color: #A9D9DB;
     }
 
     /* Active Certificate Timeline Item */
     .cert-timeline-btn.active-item {
-      background-color: rgba(250, 248, 245, 0.95);
-      border-color: #AA8F7A;
+      background: linear-gradient(135deg, rgba(169, 217, 219, 0.25) 0%, rgba(255, 255, 255, 0.96) 100%);
+      border-color: #B3755E;
     }
     html.dark .cert-timeline-btn.active-item {
-      background-color: rgba(36, 28, 21, 0.95);
-      border-color: #C0AF9F;
+      background: linear-gradient(135deg, rgba(169, 217, 219, 0.14) 0%, rgba(33, 18, 14, 0.96) 100%);
+      border-color: #A9D9DB;
     }
 
     /* Accordion Chevron */
@@ -285,7 +329,7 @@
     }
   </style>
 </head>
-<body class="bg-plaster text-espresso-900 dark:bg-espresso-950 dark:text-paper antialiased selection:bg-caramel/35 selection:text-espresso-950 dark:selection:bg-sand/35 dark:selection:text-white">
+<body class="bg-porcelain text-cocoa-900 dark:bg-cocoa-950 dark:text-porcelain antialiased selection:bg-aqua/60 selection:text-cocoa-950 dark:selection:bg-aqua/35 dark:selection:text-white">
   <div class="studio-bg" aria-hidden="true"></div>
 
   <!-- Cursor-Following Motion Layers -->
@@ -295,47 +339,47 @@
 
   <!-- Floating Modern Frosted Pill Navbar -->
   <header class="sticky top-3 z-40 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto rounded-full border border-linen/90 dark:border-espresso-800 bg-paper/82 dark:bg-espresso-900/82 backdrop-blur-xl shadow-sm px-4 sm:px-5 h-14 flex items-center justify-between gap-4">
+    <div class="max-w-5xl mx-auto rounded-full border border-oat/80 dark:border-cocoa-800 bg-white/80 dark:bg-cocoa-900/85 backdrop-blur-xl shadow-sm px-4 sm:px-5 h-14 flex items-center justify-between gap-4">
       <a href="#top" class="interactive-target flex items-center gap-2.5 min-w-0">
-        <span class="font-display w-8 h-8 rounded-full bg-espresso dark:bg-sand text-paper dark:text-espresso-950 flex items-center justify-center text-xs font-extrabold shrink-0">
+        <span class="grad-btn font-display w-8 h-8 rounded-full text-porcelain dark:text-cocoa-950 flex items-center justify-center text-xs font-extrabold shrink-0">
           MF
         </span>
-        <span class="font-display text-sm sm:text-[15px] font-bold tracking-tight text-espresso-900 dark:text-paper truncate">
+        <span class="font-display text-sm sm:text-[15px] font-bold tracking-tight text-cocoa-900 dark:text-porcelain truncate">
           Fadhli Alfarizi
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 text-[13px] font-semibold text-espresso-800/80 dark:text-linen/80" aria-label="Main navigation">
-        <a href="#overview" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Overview</a>
-        <a href="#research" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Publications</a>
-        <a href="#experience" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Experience</a>
-        <a href="#leadership" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Leadership</a>
-        <a href="#achievements" class="interactive-target px-3 py-1.5 rounded-full hover:bg-linen/50 dark:hover:bg-espresso-800 hover:text-espresso-900 dark:hover:text-paper transition">Certificates</a>
+      <nav class="hidden md:flex items-center gap-1 text-[13px] font-semibold text-cocoa-800/80 dark:text-oat/85" aria-label="Main navigation">
+        <a href="#overview" class="interactive-target px-3 py-1.5 rounded-full hover:bg-aqua/30 dark:hover:bg-cocoa-800 hover:text-cocoa-900 dark:hover:text-aqua transition">Overview</a>
+        <a href="#research" class="interactive-target px-3 py-1.5 rounded-full hover:bg-aqua/30 dark:hover:bg-cocoa-800 hover:text-cocoa-900 dark:hover:text-aqua transition">Publications</a>
+        <a href="#experience" class="interactive-target px-3 py-1.5 rounded-full hover:bg-aqua/30 dark:hover:bg-cocoa-800 hover:text-cocoa-900 dark:hover:text-aqua transition">Experience</a>
+        <a href="#leadership" class="interactive-target px-3 py-1.5 rounded-full hover:bg-aqua/30 dark:hover:bg-cocoa-800 hover:text-cocoa-900 dark:hover:text-aqua transition">Leadership</a>
+        <a href="#achievements" class="interactive-target px-3 py-1.5 rounded-full hover:bg-aqua/30 dark:hover:bg-cocoa-800 hover:text-cocoa-900 dark:hover:text-aqua transition">Certificates</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#contact" data-magnetic class="interactive-target hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">
+        <a href="#contact" data-magnetic class="grad-btn interactive-target hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-porcelain dark:text-cocoa-950 transition shadow-sm">
           <span>Say Hello</span>
           <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </a>
-        <button id="theme-toggle" data-magnetic aria-label="Switch Light or Dark mode" title="Switch Light / Dark mode" class="interactive-target w-9 h-9 rounded-full border border-linen dark:border-espresso-700 bg-cream/80 dark:bg-espresso-800 hover:border-espresso dark:hover:border-sand text-espresso dark:text-sand flex items-center justify-center transition">
+        <button id="theme-toggle" data-magnetic aria-label="Switch Light or Dark mode" title="Switch Light / Dark mode" class="interactive-target w-9 h-9 rounded-full border border-oat dark:border-cocoa-700 bg-porcelain/90 dark:bg-cocoa-800 hover:border-clay dark:hover:border-aqua text-cocoa dark:text-aqua flex items-center justify-center transition">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-        <button id="mobile-menu-btn" aria-label="Open menu" class="interactive-target md:hidden w-9 h-9 rounded-full border border-linen dark:border-espresso-700 bg-cream/80 dark:bg-espresso-800 text-espresso-900 dark:text-paper flex items-center justify-center">
+        <button id="mobile-menu-btn" aria-label="Open menu" class="interactive-target md:hidden w-9 h-9 rounded-full border border-oat dark:border-cocoa-700 bg-porcelain/90 dark:bg-cocoa-800 text-cocoa-900 dark:text-porcelain flex items-center justify-center">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Dropdown Pill -->
-    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl border border-linen dark:border-espresso-800 bg-paper/96 dark:bg-espresso-900/96 backdrop-blur-xl p-4 space-y-1 text-sm font-semibold shadow-lg">
-      <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Overview</a>
-      <a href="#research" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Publications</a>
-      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Experience</a>
-      <a href="#leadership" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Leadership</a>
-      <a href="#achievements" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-linen/50 dark:hover:bg-espresso-800">Certificates</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-espresso dark:text-sand font-bold">Say Hello →</a>
+    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl border border-oat dark:border-cocoa-800 bg-white/95 dark:bg-cocoa-900/95 backdrop-blur-xl p-4 space-y-1 text-sm font-semibold shadow-lg">
+      <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-aqua/25 dark:hover:bg-cocoa-800">Overview</a>
+      <a href="#research" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-aqua/25 dark:hover:bg-cocoa-800">Publications</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-aqua/25 dark:hover:bg-cocoa-800">Experience</a>
+      <a href="#leadership" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-aqua/25 dark:hover:bg-cocoa-800">Leadership</a>
+      <a href="#achievements" class="mobile-nav-link block px-3 py-2 rounded-xl hover:bg-aqua/25 dark:hover:bg-cocoa-800">Certificates</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-clay dark:text-aqua font-bold">Say Hello →</a>
     </div>
   </header>
 
@@ -346,93 +390,96 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Left Conversational Authority -->
           <div class="lg:col-span-7 space-y-6 reveal">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paper/90 dark:bg-espresso-900/90 border border-linen dark:border-espresso-800 text-xs font-semibold text-espresso dark:text-sand shadow-sm">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/88 dark:bg-cocoa-900/90 border border-aqua/75 dark:border-cocoa-700 text-xs font-semibold text-cocoa dark:text-aqua shadow-sm">
               <span>Hi, I'm Muhamad Fadhli Alfarizi</span>
-              <span class="text-sand dark:text-espresso-700">·</span>
-              <span class="text-caramel dark:text-linen">Statistics @ Unpad</span>
+              <span class="text-clay/60 dark:text-oat/40">·</span>
+              <span class="text-clay dark:text-oat">Statistics @ Unpad</span>
             </div>
 
-            <h1 class="font-display text-5xl sm:text-7xl font-extrabold tracking-tight leading-[0.98] text-espresso-900 dark:text-paper">
+            <h1 class="font-display text-5xl sm:text-7xl font-extrabold tracking-tight leading-[0.98] text-cocoa-900 dark:text-porcelain">
               Making complex data<br />
-              <span class="inline-block text-espresso dark:text-sand">clear, structured,</span><br />
+              <span class="grad-headline inline-block">clear, structured,</span><br />
               and actionable.
             </h1>
 
-            <p class="text-base sm:text-lg text-espresso-800/80 dark:text-linen/80 leading-relaxed max-w-xl">
-              Third-year Statistics student at <strong class="font-semibold text-espresso-900 dark:text-paper">Universitas Padjadjaran</strong> working across statistical modeling, exploratory data analysis, and quality control—while leading 123 peers as Chairperson of BE Himasta FMIPA Unpad.
+            <p class="text-base sm:text-lg text-cocoa-800/80 dark:text-oat/85 leading-relaxed max-w-xl">
+              Third-year Statistics student at <strong class="font-semibold text-cocoa-900 dark:text-porcelain">Universitas Padjadjaran</strong> working across statistical modeling, exploratory data analysis, and quality control—while leading 123 peers as Chairperson of BE Himasta FMIPA Unpad.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#research" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition shadow-sm">
+              <a href="#research" data-magnetic class="grad-btn interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-porcelain dark:text-cocoa-950 transition shadow-md">
                 <span>Explore My Work</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
-              <a href="#achievements" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-paper/90 dark:bg-espresso-900 border border-sand/80 dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">
+              <a href="#achievements" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold bg-white/90 dark:bg-cocoa-900 border border-oat dark:border-cocoa-700 hover:border-clay dark:hover:border-aqua text-cocoa-900 dark:text-porcelain transition">
                 <span>View Certificates</span>
               </a>
             </div>
 
             <!-- Clean Tactile Social Chips -->
             <div class="flex flex-wrap items-center gap-2.5 pt-2">
-              <a href="mailto:alfarizifadhli20@gmail.com" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
-                <i data-lucide="mail" class="w-3.5 h-3.5 text-caramel"></i>
+              <a href="mailto:alfarizifadhli20@gmail.com" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/82 dark:bg-cocoa-900/85 border border-oat/85 dark:border-cocoa-800 hover:border-clay dark:hover:border-aqua text-xs font-semibold text-cocoa-900 dark:text-porcelain transition">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-clay dark:text-aqua"></i>
                 <span>Email</span>
               </a>
-              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
-                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-caramel"></i>
+              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/82 dark:bg-cocoa-900/85 border border-oat/85 dark:border-cocoa-800 hover:border-clay dark:hover:border-aqua text-xs font-semibold text-cocoa-900 dark:text-porcelain transition">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-clay dark:text-aqua"></i>
                 <span>LinkedIn</span>
               </a>
-              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
-                <i data-lucide="github" class="w-3.5 h-3.5 text-caramel"></i>
+              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/82 dark:bg-cocoa-900/85 border border-oat/85 dark:border-cocoa-800 hover:border-clay dark:hover:border-aqua text-xs font-semibold text-cocoa-900 dark:text-porcelain transition">
+                <i data-lucide="github" class="w-3.5 h-3.5 text-clay dark:text-aqua"></i>
                 <span>GitHub</span>
               </a>
-              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-paper/80 dark:bg-espresso-900/80 border border-linen dark:border-espresso-800 hover:border-espresso dark:hover:border-sand text-xs font-semibold text-espresso-800 dark:text-linen transition">
-                <i data-lucide="instagram" class="w-3.5 h-3.5 text-caramel"></i>
+              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/82 dark:bg-cocoa-900/85 border border-oat/85 dark:border-cocoa-800 hover:border-clay dark:hover:border-aqua text-xs font-semibold text-cocoa-900 dark:text-porcelain transition">
+                <i data-lucide="instagram" class="w-3.5 h-3.5 text-clay dark:text-aqua"></i>
                 <span>Instagram</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Eye-Catching Portrait + Cursor-Parallax Glass Chips -->
+          <!-- Right Eye-Catching Portrait + Gradient Aura + Cursor-Parallax Glass Chips -->
           <div class="lg:col-span-5 flex justify-center lg:justify-end reveal">
             <div class="relative w-full max-w-[345px] sm:max-w-[375px]">
-              <figure data-tilt class="tilt-card rounded-[2rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-3 shadow-lg">
-                <div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-linen/60 dark:bg-espresso-800">
+              <!-- Soft Coastal Aqua to Oat Halo behind Portrait -->
+              <div class="absolute -inset-2.5 rounded-[2.25rem] bg-gradient-to-br from-aqua/55 via-oat/45 to-clay/30 dark:from-aqua/20 dark:via-clay/20 dark:to-cocoa/40 blur-md opacity-90 pointer-events-none" aria-hidden="true"></div>
+
+              <figure data-tilt class="tilt-card relative rounded-[2rem] border border-white/90 dark:border-cocoa-700 bg-white/92 dark:bg-cocoa-900 p-3 shadow-xl">
+                <div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-aqua/35 via-porcelain to-oat/45 dark:from-cocoa-800 dark:to-cocoa-950">
                   <img id="hero-avatar" src="https://avatars.githubusercontent.com/Muhamad-Fadhli-Alfarizi" alt="Muhamad Fadhli Alfarizi" class="w-full h-full object-cover object-top" />
-                  <div id="hero-avatar-fallback" class="hidden w-full h-full bg-espresso flex items-center justify-center text-paper text-6xl font-display font-extrabold">
+                  <div id="hero-avatar-fallback" class="hidden w-full h-full grad-cocoa flex items-center justify-center text-porcelain text-6xl font-display font-extrabold">
                     MF
                   </div>
                 </div>
                 <figcaption class="pt-3.5 px-2 pb-1 flex items-center justify-between gap-2">
                   <div>
-                    <div class="font-display text-sm font-bold text-espresso-900 dark:text-paper">S-1 Statistika · Unpad</div>
-                    <div class="text-xs text-espresso/75 dark:text-sand">Bandung, Indonesia</div>
+                    <div class="font-display text-sm font-bold text-cocoa-900 dark:text-porcelain">S-1 Statistika · Unpad</div>
+                    <div class="text-xs text-cocoa/75 dark:text-oat/80">Bandung, Indonesia</div>
                   </div>
-                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-aqua/40 dark:bg-aqua/15 border border-aqua/70 dark:border-aqua/30 text-cocoa dark:text-aqua">
                     Class of 2024
                   </span>
                 </figcaption>
               </figure>
 
               <!-- Interactive Parallax Glass Chip 1 -->
-              <button type="button" data-jump="#research" data-parallax="14" class="proof-jump-btn interactive-target hidden sm:flex items-center gap-2.5 absolute -left-8 bottom-20 z-20 px-4 py-2.5 rounded-2xl border border-linen/90 dark:border-espresso-700 bg-paper/92 dark:bg-espresso-900/92 backdrop-blur-md shadow-md text-left hover:border-espresso dark:hover:border-sand transition">
-                <span class="w-8 h-8 rounded-xl bg-espresso dark:bg-sand text-paper dark:text-espresso-950 flex items-center justify-center shrink-0">
+              <button type="button" data-jump="#research" data-parallax="14" class="proof-jump-btn interactive-target hidden sm:flex items-center gap-2.5 absolute -left-8 bottom-20 z-20 px-4 py-2.5 rounded-2xl border border-aqua/70 dark:border-cocoa-700 bg-white/90 dark:bg-cocoa-900/92 backdrop-blur-md shadow-lg text-left hover:border-clay dark:hover:border-aqua transition">
+                <span class="grad-btn w-8 h-8 rounded-xl text-porcelain dark:text-cocoa-950 flex items-center justify-center shrink-0">
                   <i data-lucide="book-open" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <div class="font-display text-xs font-bold text-espresso-900 dark:text-paper">Published Co-Author</div>
-                  <div class="text-[11px] text-espresso/75 dark:text-sand">155 Currencies · 2026</div>
+                  <div class="font-display text-xs font-bold text-cocoa-900 dark:text-porcelain">Published Co-Author</div>
+                  <div class="text-[11px] text-cocoa/75 dark:text-aqua">155 Currencies · 2026</div>
                 </div>
               </button>
 
               <!-- Interactive Parallax Glass Chip 2 -->
-              <button type="button" data-jump="#leadership" data-parallax="-12" class="proof-jump-btn interactive-target hidden sm:flex items-center gap-2.5 absolute -right-5 top-8 z-20 px-4 py-2.5 rounded-2xl border border-linen/90 dark:border-espresso-700 bg-paper/92 dark:bg-espresso-900/92 backdrop-blur-md shadow-md text-left hover:border-espresso dark:hover:border-sand transition">
-                <span class="w-8 h-8 rounded-xl bg-caramel/25 dark:bg-espresso-800 text-espresso dark:text-sand flex items-center justify-center shrink-0">
+              <button type="button" data-jump="#leadership" data-parallax="-12" class="proof-jump-btn interactive-target hidden sm:flex items-center gap-2.5 absolute -right-5 top-8 z-20 px-4 py-2.5 rounded-2xl border border-oat/90 dark:border-cocoa-700 bg-white/90 dark:bg-cocoa-900/92 backdrop-blur-md shadow-lg text-left hover:border-clay dark:hover:border-aqua transition">
+                <span class="w-8 h-8 rounded-xl bg-aqua/45 dark:bg-aqua/20 text-cocoa dark:text-aqua flex items-center justify-center shrink-0">
                   <i data-lucide="users" class="w-4 h-4"></i>
                 </span>
                 <div>
-                  <div class="font-display text-xs font-bold text-espresso-900 dark:text-paper">BE Himasta Chair</div>
-                  <div class="text-[11px] text-espresso/75 dark:text-sand">123 Board · 61 Programs</div>
+                  <div class="font-display text-xs font-bold text-cocoa-900 dark:text-porcelain">BE Himasta Chair</div>
+                  <div class="text-[11px] text-cocoa/75 dark:text-oat">123 Board · 61 Programs</div>
                 </div>
               </button>
             </div>
@@ -445,82 +492,82 @@
     <section id="overview" class="py-10 sm:py-14">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-5 reveal">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-          <!-- Bento 1: Warm Espresso Hero Stat Card -->
-          <button type="button" data-jump="#research" data-tilt class="proof-jump-btn tilt-card interactive-target md:col-span-5 text-left rounded-[1.75rem] bg-espresso dark:bg-espresso-900 border border-espresso-800 text-paper p-7 flex flex-col justify-between gap-6 shadow-sm">
+          <!-- Bento 1: Rich Cocoa-to-Terracotta Gradient Hero Stat Card -->
+          <button type="button" data-jump="#research" data-tilt class="proof-jump-btn tilt-card grad-cocoa interactive-target md:col-span-5 text-left rounded-[1.75rem] border border-cocoa-800/40 dark:border-cocoa-700 text-porcelain p-7 flex flex-col justify-between gap-6 shadow-md">
             <div class="flex items-center justify-between gap-3">
-              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-paper/15 text-linen">Published Research</span>
-              <span class="w-9 h-9 rounded-full bg-paper/15 flex items-center justify-center text-paper">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-aqua/20 border border-aqua/35 text-aqua">Published Research</span>
+              <span class="w-9 h-9 rounded-full bg-porcelain/15 flex items-center justify-center text-porcelain">
                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </span>
             </div>
             <div class="space-y-2">
-              <div class="font-display text-4xl sm:text-5xl font-extrabold text-paper">155 Currencies</div>
-              <p class="text-sm text-linen/85 leading-relaxed">
+              <div class="font-display text-4xl sm:text-5xl font-extrabold text-porcelain">155 Currencies</div>
+              <p class="text-sm text-oat/95 leading-relaxed">
                 Co-authored a BIAStatistics journal study benchmarking Indonesian Rupiah stability using Z-scores and X̄ Control Charts (2021–2026).
               </p>
             </div>
           </button>
 
-          <!-- Bento 2: Soft Paper Education & Teaching Card -->
+          <!-- Bento 2: Aqua-Soft & Oat-Soft Tactile Cards + Interactive Skills Playground -->
           <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <button type="button" data-jump="#leadership" data-tilt class="proof-jump-btn tilt-card interactive-target text-left rounded-[1.75rem] bg-cream dark:bg-espresso-900/90 border border-linen dark:border-espresso-800 p-6 flex flex-col justify-between gap-5">
+            <button type="button" data-jump="#leadership" data-tilt class="proof-jump-btn tilt-card grad-aqua-soft interactive-target text-left rounded-[1.75rem] border border-aqua/75 dark:border-cocoa-700 p-6 flex flex-col justify-between gap-5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-caramel dark:text-sand">Leadership Scale</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-espresso dark:text-sand"></i>
+                <span class="text-xs font-bold text-cocoa dark:text-aqua">Leadership Scale</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-cocoa dark:text-aqua"></i>
               </div>
               <div>
-                <div class="font-display text-4xl font-extrabold text-espresso-900 dark:text-paper">123 <span class="text-xl font-bold text-caramel">&amp; 61</span></div>
-                <p class="text-xs sm:text-sm text-espresso-800/80 dark:text-linen/80 mt-1.5 leading-relaxed">
+                <div class="font-display text-4xl font-extrabold text-cocoa-900 dark:text-porcelain">123 <span class="text-xl font-bold text-clay dark:text-aqua">&amp; 61</span></div>
+                <p class="text-xs sm:text-sm text-cocoa-800/80 dark:text-oat/85 mt-1.5 leading-relaxed">
                   Executive board members led and annual work programs overseen at BE Himasta FMIPA Unpad.
                 </p>
               </div>
             </button>
 
-            <button type="button" data-jump="#experience" data-tilt class="proof-jump-btn tilt-card interactive-target text-left rounded-[1.75rem] bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-800 p-6 flex flex-col justify-between gap-5">
+            <button type="button" data-jump="#experience" data-tilt class="proof-jump-btn tilt-card grad-oat-soft interactive-target text-left rounded-[1.75rem] border border-oat dark:border-cocoa-700 p-6 flex flex-col justify-between gap-5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-caramel dark:text-sand">Applied Teaching &amp; Field</span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-espresso dark:text-sand"></i>
+                <span class="text-xs font-bold text-clay dark:text-oat">Applied Teaching &amp; Field</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-cocoa dark:text-oat"></i>
               </div>
               <div>
-                <div class="font-display text-4xl font-extrabold text-espresso-900 dark:text-paper">2× Lab TA</div>
-                <p class="text-xs sm:text-sm text-espresso-800/80 dark:text-linen/80 mt-1.5 leading-relaxed">
+                <div class="font-display text-4xl font-extrabold text-cocoa-900 dark:text-porcelain">2× Lab TA</div>
+                <p class="text-xs sm:text-sm text-cocoa-800/80 dark:text-oat/85 mt-1.5 leading-relaxed">
                   Parametric Methods &amp; EDA teaching assistant at Unpad, plus community survey fieldwork at RSHS Bandung.
                 </p>
               </div>
             </button>
 
-            <!-- Bento 3: Interactive Skills Playground (Spans 2 cols inside right Bento) -->
-            <div class="sm:col-span-2 rounded-[1.75rem] bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-800 p-6 space-y-4">
+            <!-- Interactive Skills Playground -->
+            <div class="sm:col-span-2 rounded-[1.75rem] bg-white/92 dark:bg-cocoa-900 border border-oat/85 dark:border-cocoa-800 p-6 space-y-4 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Toolkit &amp; Capabilities</h2>
-                  <p class="text-xs text-espresso/75 dark:text-sand">Tap any skill to see where I actually applied it</p>
+                  <h2 class="font-display text-lg font-bold text-cocoa-900 dark:text-porcelain">Toolkit &amp; Capabilities</h2>
+                  <p class="text-xs text-cocoa/75 dark:text-oat/80">Tap any skill to see where I actually applied it</p>
                 </div>
-                <div class="flex items-center gap-2 text-[11px] font-semibold">
-                  <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">ID · Native</span>
-                  <span class="px-2.5 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">EN · Proficient</span>
+                <div class="flex items-center gap-2 text-[11px] font-bold">
+                  <span class="px-2.5 py-1 rounded-full bg-aqua/35 dark:bg-aqua/15 text-cocoa dark:text-aqua">ID · Native</span>
+                  <span class="px-2.5 py-1 rounded-full bg-oat/55 dark:bg-cocoa-800 text-cocoa dark:text-oat">EN · Proficient</span>
                 </div>
               </div>
 
               <div class="flex flex-wrap gap-2">
-                <button type="button" data-skill="r" class="skill-btn active interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">R &amp; RStudio</button>
-                <button type="button" data-skill="python" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Python</button>
-                <button type="button" data-skill="sql" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">SQL</button>
-                <button type="button" data-skill="excel" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Microsoft Excel</button>
-                <button type="button" data-skill="sqc" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Quality Control (X̄)</button>
-                <button type="button" data-skill="eda" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">EDA</button>
-                <button type="button" data-skill="multivariate" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Multivariate</button>
-                <button type="button" data-skill="timeseries" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Time Series</button>
-                <button type="button" data-skill="web" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">HTML · CSS · JS</button>
-                <button type="button" data-skill="governance" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-linen dark:border-espresso-700 bg-cream/70 dark:bg-espresso-800/80 transition">Leadership</button>
+                <button type="button" data-skill="r" class="skill-btn active interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">R &amp; RStudio</button>
+                <button type="button" data-skill="python" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">Python</button>
+                <button type="button" data-skill="sql" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">SQL</button>
+                <button type="button" data-skill="excel" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">Microsoft Excel</button>
+                <button type="button" data-skill="sqc" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">Quality Control (X̄)</button>
+                <button type="button" data-skill="eda" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">EDA</button>
+                <button type="button" data-skill="multivariate" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">Multivariate</button>
+                <button type="button" data-skill="timeseries" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">Time Series</button>
+                <button type="button" data-skill="web" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">HTML · CSS · JS</button>
+                <button type="button" data-skill="governance" class="skill-btn interactive-target px-3.5 py-1.5 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 bg-porcelain dark:bg-cocoa-800/80 transition">Leadership</button>
               </div>
 
-              <div id="skill-evidence-bar" class="rounded-2xl bg-cream/90 dark:bg-espresso-800/75 border border-linen/80 dark:border-espresso-700 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p class="text-xs sm:text-[13px] text-espresso-900 dark:text-linen leading-relaxed">
-                  <strong id="skill-ev-name" class="text-espresso dark:text-sand">R &amp; RStudio:</strong>
+              <div id="skill-evidence-bar" class="rounded-2xl bg-gradient-to-r from-aqua/25 via-porcelain to-oat/35 dark:from-aqua/10 dark:via-cocoa-800/80 dark:to-clay/15 border border-oat/80 dark:border-cocoa-700 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-xs sm:text-[13px] text-cocoa-900 dark:text-porcelain leading-relaxed">
+                  <strong id="skill-ev-name" class="text-cocoa dark:text-aqua">R &amp; RStudio:</strong>
                   <span id="skill-ev-desc">Used to standardize and model 155 global currencies in BIAStatistics (2026) and troubleshoot undergraduate EDA lab practicums at Unpad.</span>
                 </p>
-                <button id="skill-ev-jump" type="button" data-jump="#research" class="proof-jump-btn interactive-target shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso dark:bg-sand text-paper dark:text-espresso-950 hover:bg-espresso-700 dark:hover:bg-linen transition">
+                <button id="skill-ev-jump" type="button" data-jump="#research" class="grad-btn proof-jump-btn interactive-target shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold text-porcelain dark:text-cocoa-950 transition">
                   <span>See it</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </button>
@@ -536,24 +583,24 @@
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2">
-            <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-cocoa-900 dark:text-porcelain">
               Research &amp; Publications
             </h2>
-            <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75 max-w-xl">
+            <p class="text-sm sm:text-base text-cocoa-800/75 dark:text-oat/80 max-w-xl">
               Drag, swipe, or click the side cards to explore published work—and copy APA citations in one click.
             </p>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
-            <span class="text-xs font-semibold text-espresso/75 dark:text-sand">Showcase</span>
-            <span id="pub-counter" class="font-mono-tabular px-3.5 py-1.5 rounded-full text-xs font-bold bg-espresso dark:bg-sand text-paper dark:text-espresso-950">1 / 2</span>
+            <span class="text-xs font-semibold text-cocoa/75 dark:text-oat">Showcase</span>
+            <span id="pub-counter" class="grad-btn font-mono-tabular px-3.5 py-1.5 rounded-full text-xs font-bold text-porcelain dark:text-cocoa-950">1 / 2</span>
           </div>
         </div>
 
         <div class="relative">
-          <button id="prev-pub" data-magnetic aria-label="Previous publication" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-lg flex items-center justify-center transition">
+          <button id="prev-pub" data-magnetic aria-label="Previous publication" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-oat dark:border-cocoa-700 bg-white/95 dark:bg-cocoa-900/95 hover:border-clay dark:hover:border-aqua text-cocoa-900 dark:text-porcelain shadow-lg flex items-center justify-center transition">
             <i data-lucide="chevron-left" class="w-5 h-5"></i>
           </button>
-          <button id="next-pub" data-magnetic aria-label="Next publication" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-lg flex items-center justify-center transition">
+          <button id="next-pub" data-magnetic aria-label="Next publication" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-oat dark:border-cocoa-700 bg-white/95 dark:bg-cocoa-900/95 hover:border-clay dark:hover:border-aqua text-cocoa-900 dark:text-porcelain shadow-lg flex items-center justify-center transition">
             <i data-lucide="chevron-right" class="w-5 h-5"></i>
           </button>
 
@@ -568,121 +615,120 @@
     <section id="experience" class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <!-- Left: Story + Education Cards -->
           <div class="lg:col-span-5 space-y-6">
             <div class="space-y-2.5">
-              <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+              <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-cocoa-900 dark:text-porcelain">
                 Experience &amp; Background
               </h2>
-              <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+              <p class="text-sm sm:text-base text-cocoa-800/75 dark:text-oat/80 leading-relaxed">
                 From guiding undergraduate statistics labs in R and Excel to collecting primary healthcare survey data on the ground. Click any role to expand details.
               </p>
             </div>
 
             <div class="space-y-3.5">
-              <div data-tilt class="tilt-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-5 space-y-1.5">
-                <div class="flex items-center justify-between text-xs font-semibold">
-                  <span class="text-caramel dark:text-sand">Universitas Padjadjaran</span>
-                  <span class="font-mono-tabular text-[11px] text-espresso/70 dark:text-linen/70">2024 – 2028</span>
+              <div data-tilt class="tilt-card grad-aqua-soft rounded-3xl border border-aqua/70 dark:border-cocoa-800 p-5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-cocoa dark:text-aqua">Universitas Padjadjaran</span>
+                  <span class="font-mono-tabular text-[11px] text-cocoa/70 dark:text-oat/75">2024 – 2028</span>
                 </div>
-                <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Bachelor of Statistics (S-1 Statistika)</div>
-                <p class="text-xs text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                <div class="font-display text-base font-bold text-cocoa-900 dark:text-porcelain">Bachelor of Statistics (S-1 Statistika)</div>
+                <p class="text-xs text-cocoa-800/80 dark:text-oat/80 leading-relaxed">
                   Multivariate analysis, time series, experimental design, and statistical quality control using R.
                 </p>
               </div>
 
-              <div data-tilt class="tilt-card rounded-3xl border border-linen dark:border-espresso-800 bg-cream/90 dark:bg-espresso-900/80 p-5 space-y-1.5">
-                <div class="flex items-center justify-between text-xs font-semibold">
-                  <span class="text-caramel dark:text-sand">SMA PKP Jakarta Islamic School</span>
-                  <span class="font-mono-tabular text-[11px] text-espresso/70 dark:text-linen/70">2021 – 2024</span>
+              <div data-tilt class="tilt-card grad-oat-soft rounded-3xl border border-oat dark:border-cocoa-800 p-5 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-clay dark:text-oat">SMA PKP Jakarta Islamic School</span>
+                  <span class="font-mono-tabular text-[11px] text-cocoa/70 dark:text-oat/75">2021 – 2024</span>
                 </div>
-                <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">OSN Economics Delegate (2022 &amp; 2023)</div>
-                <p class="text-xs text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+                <div class="font-display text-base font-bold text-cocoa-900 dark:text-porcelain">OSN Economics Delegate (2022 &amp; 2023)</div>
+                <p class="text-xs text-cocoa-800/80 dark:text-oat/80 leading-relaxed">
                   Represented the school in two consecutive National Science Olympiads in Economics.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Right: Clickable Soft Accordion Experience Cards -->
+          <!-- Clickable Accordion Experience Cards -->
           <div class="lg:col-span-7 space-y-4">
-            <article class="exp-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 transition hover:border-caramel dark:hover:border-sand" data-open="true">
+            <article class="exp-card rounded-3xl border border-oat/85 dark:border-cocoa-800 bg-white/92 dark:bg-cocoa-900 p-6 transition hover:border-clay dark:hover:border-aqua shadow-sm" data-open="true">
               <button type="button" class="exp-toggle interactive-target w-full text-left flex items-start justify-between gap-4" aria-expanded="true">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-espresso text-paper dark:bg-sand dark:text-espresso-950">Aug 2026 – Present</span>
-                    <span class="text-xs font-semibold text-caramel dark:text-sand">Department of Statistics, Unpad</span>
+                    <span class="grad-btn px-3 py-0.5 rounded-full text-[11px] font-bold text-porcelain dark:text-cocoa-950">Aug 2026 – Present</span>
+                    <span class="text-xs font-semibold text-clay dark:text-aqua">Department of Statistics, Unpad</span>
                   </div>
-                  <h3 class="font-display text-lg sm:text-xl font-bold text-espresso-900 dark:text-paper">
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-cocoa-900 dark:text-porcelain">
                     Lab Teaching Assistant — Parametric Statistical Method
                   </h3>
                 </div>
-                <span class="w-9 h-9 rounded-full bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand flex items-center justify-center shrink-0">
+                <span class="w-9 h-9 rounded-full bg-aqua/30 dark:bg-cocoa-800 border border-aqua/60 dark:border-cocoa-700 text-cocoa dark:text-aqua flex items-center justify-center shrink-0">
                   <i data-lucide="chevron-down" class="exp-chevron w-4 h-4"></i>
                 </span>
               </button>
-              <div class="exp-body mt-4 pt-4 border-t border-linen/80 dark:border-espresso-800 space-y-3">
-                <p class="text-sm text-espresso-800/80 dark:text-linen/80 leading-relaxed">
+              <div class="exp-body mt-4 pt-4 border-t border-oat/60 dark:border-cocoa-800 space-y-3">
+                <p class="text-sm text-cocoa-800/80 dark:text-oat/85 leading-relaxed">
                   Guided undergraduate students through hypothesis testing, parametric inference, and Excel workflow troubleshooting while contributing to practicum materials and assessments.
                 </p>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Hypothesis Testing</span>
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Excel Modeling</span>
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Student Mentoring</span>
+                  <span class="px-3 py-1 rounded-full bg-aqua/30 dark:bg-aqua/15 text-cocoa dark:text-aqua">Hypothesis Testing</span>
+                  <span class="px-3 py-1 rounded-full bg-oat/50 dark:bg-cocoa-800 text-cocoa dark:text-oat">Excel Modeling</span>
+                  <span class="px-3 py-1 rounded-full bg-oat/50 dark:bg-cocoa-800 text-cocoa dark:text-oat">Student Mentoring</span>
                 </div>
               </div>
             </article>
 
-            <article class="exp-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 transition hover:border-caramel dark:hover:border-sand" data-open="false">
+            <article class="exp-card rounded-3xl border border-oat/85 dark:border-cocoa-800 bg-white/92 dark:bg-cocoa-900 p-6 transition hover:border-clay dark:hover:border-aqua shadow-sm" data-open="false">
               <button type="button" class="exp-toggle interactive-target w-full text-left flex items-start justify-between gap-4" aria-expanded="false">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Feb – Jul 2026</span>
-                    <span class="text-xs font-semibold text-caramel dark:text-sand">Department of Statistics, Unpad</span>
+                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-oat/60 dark:bg-cocoa-800 text-cocoa dark:text-oat">Feb – Jul 2026</span>
+                    <span class="text-xs font-semibold text-clay dark:text-aqua">Department of Statistics, Unpad</span>
                   </div>
-                  <h3 class="font-display text-lg sm:text-xl font-bold text-espresso-900 dark:text-paper">
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-cocoa-900 dark:text-porcelain">
                     Lab Teaching Assistant — Exploratory Data Analysis
                   </h3>
                 </div>
-                <span class="w-9 h-9 rounded-full bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand flex items-center justify-center shrink-0">
+                <span class="w-9 h-9 rounded-full bg-porcelain dark:bg-cocoa-800 border border-oat dark:border-cocoa-700 text-cocoa dark:text-aqua flex items-center justify-center shrink-0">
                   <i data-lucide="chevron-down" class="exp-chevron w-4 h-4"></i>
                 </span>
               </button>
-              <div class="exp-body hidden mt-4 pt-4 border-t border-linen/80 dark:border-espresso-800 space-y-3">
-                <p class="text-sm text-espresso-800/80 dark:text-linen/80 leading-relaxed">
+              <div class="exp-body hidden mt-4 pt-4 border-t border-oat/60 dark:border-cocoa-800 space-y-3">
+                <p class="text-sm text-cocoa-800/80 dark:text-oat/85 leading-relaxed">
                   Facilitated hands-on lab sessions covering data exploration, statistical visualization, and R &amp; Excel code debugging across undergraduate EDA cohorts.
                 </p>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">R Programming</span>
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">EDA &amp; Visualization</span>
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Code Debugging</span>
+                  <span class="px-3 py-1 rounded-full bg-aqua/30 dark:bg-aqua/15 text-cocoa dark:text-aqua">R Programming</span>
+                  <span class="px-3 py-1 rounded-full bg-oat/50 dark:bg-cocoa-800 text-cocoa dark:text-oat">EDA &amp; Visualization</span>
+                  <span class="px-3 py-1 rounded-full bg-oat/50 dark:bg-cocoa-800 text-cocoa dark:text-oat">Code Debugging</span>
                 </div>
               </div>
             </article>
 
-            <article class="exp-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 transition hover:border-caramel dark:hover:border-sand" data-open="false">
+            <article class="exp-card rounded-3xl border border-oat/85 dark:border-cocoa-800 bg-white/92 dark:bg-cocoa-900 p-6 transition hover:border-clay dark:hover:border-aqua shadow-sm" data-open="false">
               <button type="button" class="exp-toggle interactive-target w-full text-left flex items-start justify-between gap-4" aria-expanded="false">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Jun 2026</span>
-                    <span class="text-xs font-semibold text-caramel dark:text-sand">RS Hasan Sadikin (RSHS), Bandung</span>
+                    <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-oat/60 dark:bg-cocoa-800 text-cocoa dark:text-oat">Jun 2026</span>
+                    <span class="text-xs font-semibold text-clay dark:text-aqua">RS Hasan Sadikin (RSHS), Bandung</span>
                   </div>
-                  <h3 class="font-display text-lg sm:text-xl font-bold text-espresso-900 dark:text-paper">
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-cocoa-900 dark:text-porcelain">
                     Community Satisfaction Surveyor
                   </h3>
                 </div>
-                <span class="w-9 h-9 rounded-full bg-cream dark:bg-espresso-800 border border-linen dark:border-espresso-700 text-espresso dark:text-sand flex items-center justify-center shrink-0">
+                <span class="w-9 h-9 rounded-full bg-porcelain dark:bg-cocoa-800 border border-oat dark:border-cocoa-700 text-cocoa dark:text-aqua flex items-center justify-center shrink-0">
                   <i data-lucide="chevron-down" class="exp-chevron w-4 h-4"></i>
                 </span>
               </button>
-              <div class="exp-body hidden mt-4 pt-4 border-t border-linen/80 dark:border-espresso-800 space-y-3">
-                <p class="text-sm text-espresso-800/80 dark:text-linen/80 leading-relaxed">
+              <div class="exp-body hidden mt-4 pt-4 border-t border-oat/60 dark:border-cocoa-800 space-y-3">
+                <p class="text-sm text-cocoa-800/80 dark:text-oat/85 leading-relaxed">
                   Executed primary fieldwork via structured community satisfaction interviews, ensuring completeness, consistency, and accuracy of respondent feedback for service evaluation.
                 </p>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Primary Surveys</span>
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Data Quality Assurance</span>
-                  <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Healthcare Fieldwork</span>
+                  <span class="px-3 py-1 rounded-full bg-aqua/30 dark:bg-aqua/15 text-cocoa dark:text-aqua">Primary Surveys</span>
+                  <span class="px-3 py-1 rounded-full bg-oat/50 dark:bg-cocoa-800 text-cocoa dark:text-oat">Data Quality Assurance</span>
+                  <span class="px-3 py-1 rounded-full bg-oat/50 dark:bg-cocoa-800 text-cocoa dark:text-oat">Healthcare Fieldwork</span>
                 </div>
               </div>
             </article>
@@ -696,115 +742,115 @@
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2">
-            <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-cocoa-900 dark:text-porcelain">
               Leadership &amp; Community
             </h2>
-            <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75">
+            <p class="text-sm sm:text-base text-cocoa-800/75 dark:text-oat/80">
               Building teams, running student governance, and delivering large-scale campus initiatives.
             </p>
           </div>
 
           <div class="flex flex-wrap gap-2" role="group" aria-label="Filter organizational experiences">
-            <button data-org-filter="all" class="interactive-target org-pill active px-4 py-2 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 transition">All (7)</button>
-            <button data-org-filter="board" class="interactive-target org-pill px-4 py-2 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 text-espresso-900 dark:text-linen transition">Executive &amp; Cadre</button>
-            <button data-org-filter="event" class="interactive-target org-pill px-4 py-2 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 text-espresso-900 dark:text-linen transition">Events &amp; Committees</button>
+            <button data-org-filter="all" class="interactive-target org-pill active px-4 py-2 rounded-full text-xs font-bold border border-oat dark:border-cocoa-700 bg-white dark:bg-cocoa-900 transition">All (7)</button>
+            <button data-org-filter="board" class="interactive-target org-pill px-4 py-2 rounded-full text-xs font-bold border border-oat dark:border-cocoa-700 bg-white dark:bg-cocoa-900 text-cocoa-900 dark:text-porcelain transition">Executive &amp; Cadre</button>
+            <button data-org-filter="event" class="interactive-target org-pill px-4 py-2 rounded-full text-xs font-bold border border-oat dark:border-cocoa-700 bg-white dark:bg-cocoa-900 text-cocoa-900 dark:text-porcelain transition">Events &amp; Committees</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Flagship Leadership Bento Card -->
-          <div data-org-cat="board" data-tilt class="org-card tilt-card md:col-span-2 lg:col-span-2 rounded-[2rem] bg-espresso dark:bg-espresso-900 border border-espresso-800 text-paper p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-sm">
+          <!-- Flagship Cocoa-Terracotta Gradient Leadership Card -->
+          <div data-org-cat="board" data-tilt class="org-card tilt-card grad-cocoa md:col-span-2 lg:col-span-2 rounded-[2rem] border border-cocoa-800/40 dark:border-cocoa-700 text-porcelain p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-md">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-              <span class="px-3.5 py-1 rounded-full bg-sand text-espresso-950">Chairperson</span>
-              <span class="text-linen/80">Dec 2025 – Present</span>
+              <span class="px-3.5 py-1 rounded-full bg-aqua text-cocoa-950">Chairperson</span>
+              <span class="text-oat">Dec 2025 – Present</span>
             </div>
             <div class="space-y-2.5">
-              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-paper">
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-porcelain">
                 Badan Eksekutif Himasta FMIPA Unpad
               </h3>
-              <p class="text-sm text-linen/90 leading-relaxed">
-                Leading a <strong class="text-paper">123-member executive board</strong> and overseeing <strong class="text-paper">61 strategic work programs</strong>—including Statistics Day (Padjadjaran Statistics Olympiade, Seminar Nasional Statistika, Blazture), Studi Pengenalan Lingkungan, and Munas IHMSI XVIII.
+              <p class="text-sm text-porcelain/90 leading-relaxed">
+                Leading a <strong class="text-aqua">123-member executive board</strong> and overseeing <strong class="text-aqua">61 strategic work programs</strong>—including Statistics Day (Padjadjaran Statistics Olympiade, Seminar Nasional Statistika, Blazture), Studi Pengenalan Lingkungan, and Munas IHMSI XVIII.
               </p>
             </div>
           </div>
 
-          <div data-org-cat="board" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between text-xs font-semibold">
-              <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Associate Cadre Dev</span>
-              <span class="text-espresso/70 dark:text-linen/65">May – Dec 2025</span>
+          <div data-org-cat="board" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-oat/85 dark:border-cocoa-800 bg-white/92 dark:bg-cocoa-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-aqua/35 dark:bg-aqua/15 text-cocoa dark:text-aqua">Associate Cadre Dev</span>
+              <span class="text-cocoa/70 dark:text-oat/70">May – Dec 2025</span>
             </div>
             <div class="space-y-1.5">
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">BEM FMIPA Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+              <h3 class="font-display text-lg font-bold text-cocoa-900 dark:text-porcelain">BEM FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-cocoa-800/75 dark:text-oat/80 leading-relaxed">
                 Designed faculty-level cadre development programs and mentored first- and second-year FMIPA students.
               </p>
             </div>
           </div>
 
-          <div data-org-cat="event" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-cream/90 dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between text-xs font-semibold">
-              <span class="px-3 py-1 rounded-full bg-paper dark:bg-espresso-800 text-espresso dark:text-sand">Vice Project Manager</span>
-              <span class="text-espresso/70 dark:text-linen/65">Jul – Oct 2025</span>
+          <div data-org-cat="event" data-tilt class="org-card tilt-card grad-oat-soft rounded-[1.75rem] border border-oat dark:border-cocoa-800 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-white/85 dark:bg-cocoa-800 text-clay dark:text-oat">Vice Project Manager</span>
+              <span class="text-cocoa/70 dark:text-oat/70">Jul – Oct 2025</span>
             </div>
             <div class="space-y-1.5">
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">MIPA Bersatu — FMIPA Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+              <h3 class="font-display text-lg font-bold text-cocoa-900 dark:text-porcelain">MIPA Bersatu — FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-cocoa-800/75 dark:text-oat/80 leading-relaxed">
                 Formulated the global concept, vision, and operational framework for the faculty orientation program.
               </p>
             </div>
           </div>
 
-          <div data-org-cat="event" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between text-xs font-semibold">
-              <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Project Officer</span>
-              <span class="text-espresso/70 dark:text-linen/65">Oct – Dec 2024</span>
+          <div data-org-cat="event" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-oat/85 dark:border-cocoa-800 bg-white/92 dark:bg-cocoa-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-aqua/35 dark:bg-aqua/15 text-cocoa dark:text-aqua">Project Officer</span>
+              <span class="text-cocoa/70 dark:text-oat/70">Oct – Dec 2024</span>
             </div>
             <div class="space-y-1.5">
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">P2U | MATRIKS — Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
-                Led <strong class="text-espresso-900 dark:text-paper">88 committee members</strong> to deliver the student association general election under governance standards.
+              <h3 class="font-display text-lg font-bold text-cocoa-900 dark:text-porcelain">P2U | MATRIKS — Unpad</h3>
+              <p class="text-xs sm:text-sm text-cocoa-800/75 dark:text-oat/80 leading-relaxed">
+                Led <strong class="text-cocoa-900 dark:text-porcelain">88 committee members</strong> to deliver the student association general election under governance standards.
               </p>
             </div>
           </div>
 
-          <div data-org-cat="event" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-cream/90 dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between text-xs font-semibold">
-              <span class="px-3 py-1 rounded-full bg-paper dark:bg-espresso-800 text-espresso dark:text-sand">Project Supervisor</span>
-              <span class="text-espresso/70 dark:text-linen/65">Mar – Nov 2025</span>
+          <div data-org-cat="event" data-tilt class="org-card tilt-card grad-aqua-soft rounded-[1.75rem] border border-aqua/70 dark:border-cocoa-800 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-white/85 dark:bg-cocoa-800 text-cocoa dark:text-aqua">Project Supervisor</span>
+              <span class="text-cocoa/70 dark:text-oat/70">Mar – Nov 2025</span>
             </div>
             <div class="space-y-1.5">
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Studi Pengenalan Lingkungan</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+              <h3 class="font-display text-lg font-bold text-cocoa-900 dark:text-porcelain">Studi Pengenalan Lingkungan</h3>
+              <p class="text-xs sm:text-sm text-cocoa-800/75 dark:text-oat/80 leading-relaxed">
                 Crafted the theme, vision, and departmental orientation framework while supervising division innovation.
               </p>
             </div>
           </div>
 
-          <div data-org-cat="board" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col justify-between gap-4">
-            <div class="flex items-center justify-between text-xs font-semibold">
-              <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Staff Cadre Dev</span>
-              <span class="text-espresso/70 dark:text-linen/65">Jan – Dec 2025</span>
+          <div data-org-cat="board" data-tilt class="org-card tilt-card rounded-[1.75rem] border border-oat/85 dark:border-cocoa-800 bg-white/92 dark:bg-cocoa-900 p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="px-3 py-1 rounded-full bg-oat/55 dark:bg-cocoa-800 text-cocoa dark:text-oat">Staff Cadre Dev</span>
+              <span class="text-cocoa/70 dark:text-oat/70">Jan – Dec 2025</span>
             </div>
             <div class="space-y-1.5">
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">BE Himasta FMIPA Unpad</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed">
+              <h3 class="font-display text-lg font-bold text-cocoa-900 dark:text-porcelain">BE Himasta FMIPA Unpad</h3>
+              <p class="text-xs sm:text-sm text-cocoa-800/75 dark:text-oat/80 leading-relaxed">
                 Facilitated onboarding for incoming Statistics cohorts and leadership regeneration programs.
               </p>
             </div>
           </div>
 
-          <div data-org-cat="event" data-tilt class="org-card tilt-card md:col-span-2 lg:col-span-2 rounded-[1.75rem] border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div data-org-cat="event" data-tilt class="org-card tilt-card grad-oat-soft md:col-span-2 lg:col-span-2 rounded-[1.75rem] border border-oat dark:border-cocoa-800 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
-              <div class="flex items-center gap-2 text-xs font-semibold">
-                <span class="px-3 py-1 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">Staff Event Division</span>
-                <span class="text-espresso/70 dark:text-linen/65">Nov 2025</span>
+              <div class="flex items-center gap-2 text-xs font-bold">
+                <span class="px-3 py-1 rounded-full bg-white/85 dark:bg-cocoa-800 text-clay dark:text-aqua">Staff Event Division</span>
+                <span class="text-cocoa/70 dark:text-oat/70">Nov 2025</span>
               </div>
-              <h3 class="font-display text-lg font-bold text-espresso-900 dark:text-paper">Webinar Nasional Statistika — Applied AI</h3>
-              <p class="text-xs sm:text-sm text-espresso-800/75 dark:text-linen/75 leading-relaxed max-w-2xl">
-                Coordinated event flow and live Zoom broadcasting for a national-scale Applied AI webinar attended by <strong class="text-espresso-900 dark:text-paper">700+ participants</strong>.
+              <h3 class="font-display text-lg font-bold text-cocoa-900 dark:text-porcelain">Webinar Nasional Statistika — Applied AI</h3>
+              <p class="text-xs sm:text-sm text-cocoa-800/80 dark:text-oat/80 leading-relaxed max-w-2xl">
+                Coordinated event flow and live Zoom broadcasting for a national-scale Applied AI webinar attended by <strong class="text-cocoa-900 dark:text-porcelain">700+ participants</strong>.
               </p>
             </div>
-            <div class="shrink-0 font-display text-3xl font-extrabold text-caramel dark:text-sand">700+</div>
+            <div class="shrink-0 font-display text-3xl font-extrabold grad-headline">700+</div>
           </div>
         </div>
 
@@ -812,16 +858,16 @@
         <div class="pt-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-display text-2xl font-bold text-espresso-900 dark:text-paper">Open on GitHub</h3>
-              <p class="text-xs text-espresso/75 dark:text-sand">Live synced from @Muhamad-Fadhli-Alfarizi</p>
+              <h3 class="font-display text-2xl font-bold text-cocoa-900 dark:text-porcelain">Open on GitHub</h3>
+              <p class="text-xs text-cocoa/75 dark:text-oat/80">Live synced from @Muhamad-Fadhli-Alfarizi</p>
             </div>
             <div class="flex items-center gap-2">
-              <span id="gh-api-status" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-paper dark:bg-espresso-900 border border-linen dark:border-espresso-700 text-espresso dark:text-sand">Syncing...</span>
-              <button id="reload-repos-btn" data-magnetic class="interactive-target px-3.5 py-1.5 rounded-full text-xs font-bold border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 hover:border-espresso dark:hover:border-sand transition">Refresh</button>
+              <span id="gh-api-status" class="px-3 py-1 rounded-full text-[11px] font-bold bg-aqua/35 dark:bg-aqua/15 border border-aqua/60 dark:border-aqua/30 text-cocoa dark:text-aqua">Syncing...</span>
+              <button id="reload-repos-btn" data-magnetic class="interactive-target px-3.5 py-1.5 rounded-full text-xs font-bold border border-oat dark:border-cocoa-700 bg-white dark:bg-cocoa-900 hover:border-clay dark:hover:border-aqua transition">Refresh</button>
             </div>
           </div>
           <div id="live-repo-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="col-span-full text-sm text-espresso/75 dark:text-sand py-6 text-center rounded-3xl border border-dashed border-sand dark:border-espresso-700 bg-paper/60 dark:bg-espresso-900/50">
+            <div class="col-span-full text-sm text-cocoa/75 dark:text-oat py-6 text-center rounded-3xl border border-dashed border-clay/50 dark:border-cocoa-700 bg-white/60 dark:bg-cocoa-900/50">
               Loading public repositories from GitHub API...
             </div>
           </div>
@@ -833,66 +879,64 @@
     <section id="achievements" class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
         <div class="space-y-2">
-          <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-espresso-900 dark:text-paper">
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-cocoa-900 dark:text-porcelain">
             Achievements &amp; Certificates
           </h2>
-          <p class="text-sm sm:text-base text-espresso-800/75 dark:text-linen/75">
+          <p class="text-sm sm:text-base text-cocoa-800/75 dark:text-oat/80">
             Click any milestone on the left or drag the 3D cards on the right to inspect proofs and credentials.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Interactive Selectable Milestone List -->
           <div class="lg:col-span-5 space-y-3">
-            <button type="button" data-goto-cert="0" class="cert-timeline-btn active-item see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+            <button type="button" data-goto-cert="0" class="cert-timeline-btn active-item see-proof-btn interactive-target w-full text-left rounded-2xl border border-oat/85 dark:border-cocoa-800 bg-white/75 dark:bg-cocoa-900/70 hover:border-clay dark:hover:border-aqua p-4 transition space-y-1">
               <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-caramel dark:text-sand">Oct 2026 · MySkill</span>
-                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
+                <span class="text-clay dark:text-aqua">Oct 2026 · MySkill</span>
+                <span class="text-cocoa dark:text-oat underline underline-offset-4">See proof</span>
               </div>
-              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Skill Specialization: Data Analysis</div>
-              <div class="text-xs text-espresso-800/75 dark:text-linen/75">16 courses (16 hours) · Data Science &amp; Data Analysis path.</div>
+              <div class="font-display text-base font-bold text-cocoa-900 dark:text-porcelain">Skill Specialization: Data Analysis</div>
+              <div class="text-xs text-cocoa-800/75 dark:text-oat/80">16 courses (16 hours) · Data Science &amp; Data Analysis path.</div>
             </button>
 
-            <button type="button" data-goto-cert="1" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+            <button type="button" data-goto-cert="1" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-oat/85 dark:border-cocoa-800 bg-white/75 dark:bg-cocoa-900/70 hover:border-clay dark:hover:border-aqua p-4 transition space-y-1">
               <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-caramel dark:text-sand">2025 – 2026 · Unpad</span>
-                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
+                <span class="text-clay dark:text-aqua">2025 – 2026 · Unpad</span>
+                <span class="text-cocoa dark:text-oat underline underline-offset-4">See proof</span>
               </div>
-              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Chairperson, BE Himasta FMIPA Unpad</div>
-              <div class="text-xs text-espresso-800/75 dark:text-linen/75">Led 123 executive board members across 61 programs.</div>
+              <div class="font-display text-base font-bold text-cocoa-900 dark:text-porcelain">Chairperson, BE Himasta FMIPA Unpad</div>
+              <div class="text-xs text-cocoa-800/75 dark:text-oat/80">Led 123 executive board members across 61 programs.</div>
             </button>
 
-            <button type="button" data-goto-cert="2" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+            <button type="button" data-goto-cert="2" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-oat/85 dark:border-cocoa-800 bg-white/75 dark:bg-cocoa-900/70 hover:border-clay dark:hover:border-aqua p-4 transition space-y-1">
               <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-caramel dark:text-sand">2025 · Award</span>
-                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
+                <span class="text-clay dark:text-aqua">2025 · Award</span>
+                <span class="text-cocoa dark:text-oat underline underline-offset-4">See proof</span>
               </div>
-              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Putra Himpunan Mahasiswa Statistika Intelegensia</div>
-              <div class="text-xs text-espresso-800/75 dark:text-linen/75">Representative of the Statistics student community at FMIPA Unpad.</div>
+              <div class="font-display text-base font-bold text-cocoa-900 dark:text-porcelain">Putra Himpunan Mahasiswa Statistika Intelegensia</div>
+              <div class="text-xs text-cocoa-800/75 dark:text-oat/80">Representative of the Statistics student community at FMIPA Unpad.</div>
             </button>
 
-            <button type="button" data-goto-cert="3" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-linen dark:border-espresso-800 bg-paper/60 dark:bg-espresso-900/60 hover:border-caramel dark:hover:border-sand p-4 transition space-y-1">
+            <button type="button" data-goto-cert="3" class="cert-timeline-btn see-proof-btn interactive-target w-full text-left rounded-2xl border border-oat/85 dark:border-cocoa-800 bg-white/75 dark:bg-cocoa-900/70 hover:border-clay dark:hover:border-aqua p-4 transition space-y-1">
               <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-caramel dark:text-sand">2022 &amp; 2023 · Olympiad</span>
-                <span class="text-espresso dark:text-sand underline underline-offset-4">See proof</span>
+                <span class="text-clay dark:text-aqua">2022 &amp; 2023 · Olympiad</span>
+                <span class="text-cocoa dark:text-oat underline underline-offset-4">See proof</span>
               </div>
-              <div class="font-display text-base font-bold text-espresso-900 dark:text-paper">Delegate, OSN — Economics</div>
-              <div class="text-xs text-espresso-800/75 dark:text-linen/75">Represented SMA PKP Jakarta Islamic School two years in a row.</div>
+              <div class="font-display text-base font-bold text-cocoa-900 dark:text-porcelain">Delegate, OSN — Economics</div>
+              <div class="text-xs text-cocoa-800/75 dark:text-oat/80">Represented SMA PKP Jakarta Islamic School two years in a row.</div>
             </button>
           </div>
 
-          <!-- 3D Coverflow Stage -->
           <div class="lg:col-span-7 space-y-4">
             <div class="flex items-center justify-between px-1">
-              <span class="text-xs font-semibold text-espresso/75 dark:text-sand">Drag, swipe, or tap a side card</span>
-              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-espresso dark:text-sand">1 / 4</span>
+              <span class="text-xs font-semibold text-cocoa/75 dark:text-oat">Drag, swipe, or tap a side card</span>
+              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-cocoa dark:text-aqua">1 / 4</span>
             </div>
 
             <div class="relative">
-              <button id="prev-cert" data-magnetic aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
+              <button id="prev-cert" data-magnetic aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-oat dark:border-cocoa-700 bg-white/95 dark:bg-cocoa-900/95 hover:border-clay dark:hover:border-aqua text-cocoa-900 dark:text-porcelain shadow-md flex items-center justify-center transition">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
               </button>
-              <button id="next-cert" data-magnetic aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper shadow-md flex items-center justify-center transition">
+              <button id="next-cert" data-magnetic aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-oat dark:border-cocoa-700 bg-white/95 dark:bg-cocoa-900/95 hover:border-clay dark:hover:border-aqua text-cocoa-900 dark:text-porcelain shadow-md flex items-center justify-center transition">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
               </button>
 
@@ -905,27 +949,27 @@
       </div>
     </section>
 
-    <!-- ==================== WARM MODERN CONTACT CARD ==================== -->
+    <!-- ==================== WARM GRADIENT CONTACT CARD ==================== -->
     <section id="contact" class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 reveal">
-        <div data-tilt class="tilt-card rounded-[2.25rem] bg-espresso dark:bg-espresso-900 border border-espresso-800 text-paper p-8 sm:p-14 shadow-lg">
+        <div data-tilt class="tilt-card grad-cocoa rounded-[2.25rem] border border-cocoa-800/40 dark:border-cocoa-700 text-porcelain p-8 sm:p-14 shadow-xl">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
-              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-paper/15 text-linen">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-aqua/20 border border-aqua/35 text-aqua">
                 Open to Internships &amp; Research
               </span>
-              <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-paper">
+              <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-porcelain">
                 Got a data project or idea? Let's talk.
               </h2>
-              <p class="text-sm sm:text-base text-linen/85 max-w-lg leading-relaxed">
+              <p class="text-sm sm:text-base text-oat/95 max-w-lg leading-relaxed">
                 Always happy to chat about data analytics internships, statistical research collaborations, or quantitative problem-solving.
               </p>
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="mailto:alfarizifadhli20@gmail.com" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-paper hover:bg-linen text-espresso-950 transition">
+                <a href="mailto:alfarizifadhli20@gmail.com" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-aqua hover:bg-porcelain text-cocoa-950 transition shadow-sm">
                   <i data-lucide="mail" class="w-4 h-4"></i>
                   <span>Email Me</span>
                 </a>
-                <button id="copy-email-btn" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold border border-sand/45 hover:border-paper text-paper transition">
+                <button id="copy-email-btn" data-magnetic class="interactive-target inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold border border-oat/50 hover:border-aqua text-porcelain transition">
                   <i data-lucide="copy" class="w-4 h-4"></i>
                   <span>Copy Email</span>
                 </button>
@@ -933,33 +977,33 @@
             </div>
 
             <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+              <a href="mailto:alfarizifadhli20@gmail.com" class="interactive-target rounded-2xl bg-porcelain/10 hover:bg-porcelain/18 border border-oat/25 px-5 py-3.5 flex items-center justify-between gap-3 transition">
                 <div class="min-w-0">
-                  <div class="text-[11px] font-semibold text-sand">Email</div>
-                  <div class="text-sm font-bold text-paper truncate">alfarizifadhli20@gmail.com</div>
+                  <div class="text-[11px] font-semibold text-aqua">Email</div>
+                  <div class="text-sm font-bold text-porcelain truncate">alfarizifadhli20@gmail.com</div>
                 </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-aqua shrink-0"></i>
               </a>
-              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+              <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-porcelain/10 hover:bg-porcelain/18 border border-oat/25 px-5 py-3.5 flex items-center justify-between gap-3 transition">
                 <div class="min-w-0">
-                  <div class="text-[11px] font-semibold text-sand">LinkedIn</div>
-                  <div class="text-sm font-bold text-paper truncate">linkedin.com/in/fadhlialfarizi</div>
+                  <div class="text-[11px] font-semibold text-aqua">LinkedIn</div>
+                  <div class="text-sm font-bold text-porcelain truncate">linkedin.com/in/fadhlialfarizi</div>
                 </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-aqua shrink-0"></i>
               </a>
-              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+              <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-porcelain/10 hover:bg-porcelain/18 border border-oat/25 px-5 py-3.5 flex items-center justify-between gap-3 transition">
                 <div class="min-w-0">
-                  <div class="text-[11px] font-semibold text-sand">GitHub</div>
-                  <div class="text-sm font-bold text-paper truncate">@Muhamad-Fadhli-Alfarizi</div>
+                  <div class="text-[11px] font-semibold text-aqua">GitHub</div>
+                  <div class="text-sm font-bold text-porcelain truncate">@Muhamad-Fadhli-Alfarizi</div>
                 </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-aqua shrink-0"></i>
               </a>
-              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-paper/10 hover:bg-paper/18 border border-sand/20 px-5 py-3.5 flex items-center justify-between gap-3 transition">
+              <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" class="interactive-target rounded-2xl bg-porcelain/10 hover:bg-porcelain/18 border border-oat/25 px-5 py-3.5 flex items-center justify-between gap-3 transition">
                 <div class="min-w-0">
-                  <div class="text-[11px] font-semibold text-sand">Instagram</div>
-                  <div class="text-sm font-bold text-paper truncate">@fadhlialfarizi</div>
+                  <div class="text-[11px] font-semibold text-aqua">Instagram</div>
+                  <div class="text-sm font-bold text-porcelain truncate">@fadhlialfarizi</div>
                 </div>
-                <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand shrink-0"></i>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-aqua shrink-0"></i>
               </a>
             </div>
           </div>
@@ -969,46 +1013,46 @@
   </main>
 
   <footer class="py-8">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-espresso/75 dark:text-sand/75">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-cocoa/75 dark:text-oat/75">
       <span>© 2026 Muhamad Fadhli Alfarizi</span>
       <span>Statistics · Universitas Padjadjaran</span>
     </div>
   </footer>
 
   <!-- Credential & Publication Preview Modal -->
-  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-espresso-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xl rounded-3xl border border-sand/60 dark:border-espresso-700 bg-paper dark:bg-espresso-900 p-6 shadow-2xl space-y-4">
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-cocoa-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-3xl border border-oat/80 dark:border-cocoa-700 bg-white dark:bg-cocoa-900 p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="modal-cert-badge" class="text-[11px] font-bold uppercase tracking-wider text-caramel dark:text-sand">CERTIFICATE</span>
-          <h3 id="modal-cert-title" class="font-display text-xl font-bold text-espresso-900 dark:text-paper mt-0.5">Title</h3>
-          <p id="modal-cert-org" class="text-xs font-medium text-espresso/75 dark:text-linen/75 mt-0.5">Org</p>
+          <span id="modal-cert-badge" class="text-[11px] font-bold uppercase tracking-wider text-clay dark:text-aqua">CERTIFICATE</span>
+          <h3 id="modal-cert-title" class="font-display text-xl font-bold text-cocoa-900 dark:text-porcelain mt-0.5">Title</h3>
+          <p id="modal-cert-org" class="text-xs font-medium text-cocoa/75 dark:text-oat/80 mt-0.5">Org</p>
         </div>
-        <button id="close-cert-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-linen/70 dark:hover:bg-espresso-800 text-espresso-900 dark:text-paper flex items-center justify-center transition">
+        <button id="close-cert-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-aqua/30 dark:hover:bg-cocoa-800 text-cocoa-900 dark:text-porcelain flex items-center justify-center transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="modal-cert-img-wrap" class="hidden rounded-2xl overflow-hidden border border-linen dark:border-espresso-700 bg-white">
+      <div id="modal-cert-img-wrap" class="hidden rounded-2xl overflow-hidden border border-oat/80 dark:border-cocoa-700 bg-white">
         <img id="modal-cert-img" src="" alt="Credential full view" class="w-full h-auto max-h-[60vh] object-contain" />
       </div>
-      <p id="modal-cert-desc" class="text-sm text-espresso-800 dark:text-linen/85 leading-relaxed"></p>
-      <div class="flex items-center justify-between gap-3 pt-3 border-t border-linen dark:border-espresso-800">
-        <span id="modal-cert-file-hint" class="font-mono-tabular text-[11px] text-espresso/75 dark:text-sand/80 truncate"></span>
+      <p id="modal-cert-desc" class="text-sm text-cocoa-800 dark:text-oat/90 leading-relaxed"></p>
+      <div class="flex items-center justify-between gap-3 pt-3 border-t border-oat/60 dark:border-cocoa-800">
+        <span id="modal-cert-file-hint" class="font-mono-tabular text-[11px] text-cocoa/75 dark:text-oat/80 truncate"></span>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="modal-copy-id" type="button" class="hidden px-4 py-2 rounded-full text-xs font-bold border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">Copy ID</button>
-          <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-full text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">Open File</a>
+          <button id="modal-copy-id" type="button" class="hidden px-4 py-2 rounded-full text-xs font-bold border border-oat dark:border-cocoa-700 hover:border-clay dark:hover:border-aqua text-cocoa-900 dark:text-porcelain transition">Copy ID</button>
+          <a id="modal-cert-pdf" href="#" target="_blank" rel="noopener noreferrer" class="grad-btn hidden px-4 py-2 rounded-full text-xs font-bold text-porcelain dark:text-cocoa-950 transition">Open File</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Scroll to Top Button -->
-  <button id="scroll-top-btn" data-magnetic aria-label="Scroll to top" class="interactive-target fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full border border-linen dark:border-espresso-700 bg-paper/95 dark:bg-espresso-900/95 hover:border-espresso dark:hover:border-sand text-espresso dark:text-sand shadow-md flex items-center justify-center transition">
+  <button id="scroll-top-btn" data-magnetic aria-label="Scroll to top" class="interactive-target fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full border border-oat dark:border-cocoa-700 bg-white/95 dark:bg-cocoa-900/95 hover:border-clay dark:hover:border-aqua text-cocoa dark:text-aqua shadow-md flex items-center justify-center transition">
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </button>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-espresso dark:bg-sand text-paper dark:text-espresso-950 text-xs font-bold shadow-lg"></div>
+  <div id="toast" class="grad-btn hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-porcelain dark:text-cocoa-950 text-xs font-bold shadow-lg"></div>
 
   <script>
     const GITHUB_USERNAME = 'Muhamad-Fadhli-Alfarizi';
@@ -1168,7 +1212,6 @@
       document.body.removeChild(ta);
     }
 
-    /* Cursor-Following Motion: Glow, Elastic Ring, Core Dot, Ripple, Tilt, Parallax & Magnetic Pull */
     function initCursorMotion() {
       const glow = document.getElementById('cursor-glow');
       const ring = document.getElementById('cursor-ring');
@@ -1310,20 +1353,20 @@
       const stage = document.getElementById('pub-stage');
       if (!stage) return;
       stage.innerHTML = PUBLICATIONS.map((p, idx) => `
-        <article data-pub-idx="${idx}" class="pub-item rounded-[2rem] border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 shadow-xl overflow-hidden cursor-pointer">
+        <article data-pub-idx="${idx}" class="pub-item rounded-[2rem] border border-oat/85 dark:border-cocoa-700 bg-white dark:bg-cocoa-900 shadow-xl overflow-hidden cursor-pointer">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 p-5 sm:p-7 items-center">
             <div class="md:col-span-5">
-              <div class="relative aspect-[16/10] md:aspect-[4/3] rounded-2xl overflow-hidden border border-linen dark:border-espresso-700 bg-espresso dark:bg-espresso-950 flex flex-col justify-between p-5 text-paper">
+              <div class="grad-cocoa relative aspect-[16/10] md:aspect-[4/3] rounded-2xl overflow-hidden border border-oat/60 dark:border-cocoa-700 flex flex-col justify-between p-5 text-porcelain">
                 <img data-pub-img="${idx}" src="${p.image}" alt="${p.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
                 <div data-pub-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-paper/15 text-linen">${p.badge}</span>
-                    <span class="font-mono-tabular text-xs font-bold text-sand">${p.num}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-aqua/20 border border-aqua/35 text-aqua">${p.badge}</span>
+                    <span class="font-mono-tabular text-xs font-bold text-oat">${p.num}</span>
                   </div>
                   <div class="space-y-1.5">
-                    <div class="text-[11px] font-semibold text-sand">Academic Publication</div>
+                    <div class="text-[11px] font-semibold text-aqua">Academic Publication</div>
                     <div class="font-display text-base sm:text-lg font-bold leading-snug line-clamp-3">${p.title}</div>
-                    <div class="text-[11px] text-linen/80 line-clamp-1">${p.org}</div>
+                    <div class="text-[11px] text-oat/90 line-clamp-1">${p.org}</div>
                   </div>
                 </div>
               </div>
@@ -1331,37 +1374,37 @@
 
             <div class="md:col-span-7 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                <span class="px-3 py-0.5 rounded-full bg-cream dark:bg-espresso-800 text-espresso dark:text-sand">
+                <span class="px-3 py-0.5 rounded-full bg-aqua/35 dark:bg-aqua/15 text-cocoa dark:text-aqua">
                   ${p.status}
                 </span>
-                <span class="font-mono-tabular text-[11px] text-espresso/70 dark:text-sand/80">${idx + 1} / ${PUBLICATIONS.length}</span>
+                <span class="font-mono-tabular text-[11px] text-cocoa/70 dark:text-oat/80">${idx + 1} / ${PUBLICATIONS.length}</span>
               </div>
 
-              <h3 class="font-display text-lg sm:text-2xl font-bold text-espresso-900 dark:text-paper leading-snug line-clamp-2">
+              <h3 class="font-display text-lg sm:text-2xl font-bold text-cocoa-900 dark:text-porcelain leading-snug line-clamp-2">
                 ${p.title}
               </h3>
 
-              <p class="text-xs font-semibold text-caramel dark:text-sand line-clamp-1">
+              <p class="text-xs font-semibold text-clay dark:text-aqua line-clamp-1">
                 ${p.org}
               </p>
 
-              <p class="text-xs sm:text-sm text-espresso-800/80 dark:text-linen/80 leading-relaxed line-clamp-3">
+              <p class="text-xs sm:text-sm text-cocoa-800/80 dark:text-oat/85 leading-relaxed line-clamp-3">
                 ${p.desc}
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-0.5">
-                ${p.tags.map((t) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cream dark:bg-espresso-800 text-espresso dark:text-linen">${t}</span>`).join('')}
+                ${p.tags.map((t) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-porcelain dark:bg-cocoa-800 border border-oat/70 dark:border-cocoa-700 text-cocoa dark:text-oat">${t}</span>`).join('')}
               </div>
 
-              <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-linen dark:border-espresso-800">
-                <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="pub-external-link inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-espresso hover:bg-espresso-700 dark:bg-sand dark:hover:bg-linen text-paper dark:text-espresso-950 transition">
+              <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-oat/60 dark:border-cocoa-800">
+                <a href="${p.pdf}" target="_blank" rel="noopener noreferrer" class="grad-btn pub-external-link inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-porcelain dark:text-cocoa-950 transition">
                   <span>${p.linkLabel || 'Read Publication'}</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
-                <button type="button" data-open-pub-modal="${idx}" class="open-pub-modal-btn px-3.5 py-2 rounded-full text-xs font-semibold border border-sand dark:border-espresso-700 hover:border-espresso dark:hover:border-sand text-espresso-900 dark:text-paper transition">
+                <button type="button" data-open-pub-modal="${idx}" class="open-pub-modal-btn px-3.5 py-2 rounded-full text-xs font-semibold border border-oat dark:border-cocoa-700 hover:border-clay dark:hover:border-aqua text-cocoa-900 dark:text-porcelain transition">
                   Preview
                 </button>
-                <button type="button" data-copy-citation="${idx}" class="copy-citation-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-cream dark:bg-espresso-800 hover:bg-linen dark:hover:bg-espresso-700 text-espresso dark:text-sand transition">
+                <button type="button" data-copy-citation="${idx}" class="copy-citation-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-aqua/30 dark:bg-aqua/15 hover:bg-aqua/50 text-cocoa dark:text-aqua transition">
                   Copy APA
                 </button>
               </div>
@@ -1430,7 +1473,7 @@
       const dots = document.getElementById('pub-dots');
       if (dots) {
         dots.innerHTML = PUBLICATIONS.map((_, idx) => `
-          <button data-pub-dot-idx="${idx}" aria-label="Go to publication ${idx + 1}" class="pub-dot h-2.5 rounded-full transition-all ${idx === pubIndex ? 'w-8 bg-espresso dark:bg-sand' : 'w-2.5 bg-sand/75 dark:bg-espresso-700'}"></button>
+          <button data-pub-dot-idx="${idx}" aria-label="Go to publication ${idx + 1}" class="pub-dot h-2.5 rounded-full transition-all ${idx === pubIndex ? 'w-8 bg-cocoa dark:bg-aqua' : 'w-2.5 bg-clay/45 dark:bg-cocoa-700'}"></button>
         `).join('');
       }
     }
@@ -1438,30 +1481,30 @@
     function buildCoverflow() {
       const stage = document.getElementById('cert-stage');
       stage.innerHTML = CERTIFICATES.map((c, idx) => `
-        <div data-cert-idx="${idx}" class="cert-item rounded-3xl border border-linen dark:border-espresso-700 bg-paper dark:bg-espresso-900 p-4 shadow-lg space-y-3 cursor-pointer">
-          <div class="relative aspect-[16/10] rounded-2xl overflow-hidden border border-linen dark:border-espresso-700 bg-espresso dark:bg-espresso-950 flex flex-col justify-between p-4 text-paper">
+        <div data-cert-idx="${idx}" class="cert-item rounded-3xl border border-oat/85 dark:border-cocoa-700 bg-white dark:bg-cocoa-900 p-4 shadow-lg space-y-3 cursor-pointer">
+          <div class="grad-cocoa relative aspect-[16/10] rounded-2xl overflow-hidden border border-oat/70 dark:border-cocoa-700 flex flex-col justify-between p-4 text-porcelain">
             <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
             <div data-cert-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-paper/15 text-linen">${c.badge}</span>
-                <span class="font-mono-tabular text-[11px] font-semibold text-sand">0${idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-aqua/20 border border-aqua/35 text-aqua">${c.badge}</span>
+                <span class="font-mono-tabular text-[11px] font-semibold text-oat">0${idx + 1}</span>
               </div>
               <div class="space-y-1">
-                <div class="text-[10px] font-semibold text-sand">Verified Credential</div>
+                <div class="text-[10px] font-semibold text-aqua">Verified Credential</div>
                 <div class="font-display text-base font-bold leading-snug line-clamp-2">${c.title}</div>
-                <div class="text-[11px] text-linen/80 line-clamp-1">${c.org}</div>
+                <div class="text-[11px] text-oat/90 line-clamp-1">${c.org}</div>
               </div>
             </div>
           </div>
           <div class="space-y-0.5 px-1">
-            <h3 class="font-display text-sm font-bold text-espresso-900 dark:text-paper line-clamp-1">${c.title}</h3>
-            <p class="text-[11px] font-medium text-espresso/75 dark:text-sand/85 line-clamp-1">${c.org}</p>
+            <h3 class="font-display text-sm font-bold text-cocoa-900 dark:text-porcelain line-clamp-1">${c.title}</h3>
+            <p class="text-[11px] font-medium text-cocoa/75 dark:text-oat/80 line-clamp-1">${c.org}</p>
           </div>
-          <div class="flex items-center justify-between pt-2 px-1 border-t border-linen dark:border-espresso-800">
-            <button type="button" data-open-modal="${idx}" class="open-cert-modal-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-cream dark:bg-espresso-800 hover:bg-espresso hover:text-paper dark:hover:bg-sand dark:hover:text-espresso-950 text-espresso dark:text-sand transition">
+          <div class="flex items-center justify-between pt-2 px-1 border-t border-oat/60 dark:border-cocoa-800">
+            <button type="button" data-open-modal="${idx}" class="open-cert-modal-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-aqua/35 dark:bg-aqua/15 hover:bg-cocoa hover:text-porcelain dark:hover:bg-aqua dark:hover:text-cocoa-950 text-cocoa dark:text-aqua transition">
               Preview Details
             </button>
-            <span class="font-mono-tabular text-[11px] font-semibold text-espresso/70 dark:text-sand/80">${idx + 1} / ${CERTIFICATES.length}</span>
+            <span class="font-mono-tabular text-[11px] font-semibold text-cocoa/70 dark:text-oat/80">${idx + 1} / ${CERTIFICATES.length}</span>
           </div>
         </div>
       `).join('');
@@ -1525,7 +1568,7 @@
       document.getElementById('cert-counter').textContent = (certIndex + 1) + ' / ' + total;
       const dots = document.getElementById('cert-dots');
       dots.innerHTML = CERTIFICATES.map((_, idx) => `
-        <button data-dot-idx="${idx}" aria-label="Go to certificate ${idx + 1}" class="cert-dot h-2 rounded-full transition-all ${idx === certIndex ? 'w-6 bg-espresso dark:bg-sand' : 'w-2 bg-sand/75 dark:bg-espresso-700'}"></button>
+        <button data-dot-idx="${idx}" aria-label="Go to certificate ${idx + 1}" class="cert-dot h-2 rounded-full transition-all ${idx === certIndex ? 'w-6 bg-cocoa dark:bg-aqua' : 'w-2 bg-clay/45 dark:bg-cocoa-700'}"></button>
       `).join('');
     }
 
@@ -1600,32 +1643,32 @@
         statusEl.textContent = 'Live GitHub API';
 
         if (!Array.isArray(repos) || repos.length === 0) {
-          grid.innerHTML = '<div class="col-span-full text-sm text-espresso/75 dark:text-sand py-6 text-center rounded-3xl border border-dashed border-sand dark:border-espresso-700">No public repositories found yet.</div>';
+          grid.innerHTML = '<div class="col-span-full text-sm text-cocoa/75 dark:text-oat py-6 text-center rounded-3xl border border-dashed border-clay/50 dark:border-cocoa-700">No public repositories found yet.</div>';
           return;
         }
 
         grid.innerHTML = repos.slice(0, 6).map((r) => `
-          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="interactive-target tilt-card rounded-3xl border border-linen dark:border-espresso-800 bg-paper dark:bg-espresso-900 p-5 flex flex-col justify-between gap-4 hover:border-espresso dark:hover:border-sand">
+          <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="interactive-target tilt-card rounded-3xl border border-oat/85 dark:border-cocoa-800 bg-white/92 dark:bg-cocoa-900 p-5 flex flex-col justify-between gap-4 hover:border-clay dark:hover:border-aqua">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-display font-bold text-sm text-espresso-900 dark:text-paper truncate">${r.name}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cream dark:bg-espresso-800 text-espresso dark:text-sand shrink-0">${r.language || 'Repo'}</span>
+                <span class="font-display font-bold text-sm text-cocoa-900 dark:text-porcelain truncate">${r.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-aqua/35 dark:bg-aqua/15 text-cocoa dark:text-aqua shrink-0">${r.language || 'Repo'}</span>
               </div>
-              <p class="text-xs text-espresso-800/75 dark:text-linen/75 line-clamp-2 leading-relaxed">
+              <p class="text-xs text-cocoa-800/75 dark:text-oat/80 line-clamp-2 leading-relaxed">
                 ${r.description || 'Public repository on GitHub.'}
               </p>
             </div>
-            <div class="flex items-center justify-between font-mono-tabular text-[11px] font-semibold text-espresso/75 dark:text-sand pt-3 border-t border-linen dark:border-espresso-800">
+            <div class="flex items-center justify-between font-mono-tabular text-[11px] font-semibold text-cocoa/75 dark:text-oat pt-3 border-t border-oat/60 dark:border-cocoa-800">
               <span>★ ${r.stargazers_count || 0} · ⑂ ${r.forks_count || 0}</span>
-              <span class="text-espresso dark:text-paper">Open →</span>
+              <span class="text-clay dark:text-aqua">Open →</span>
             </div>
           </a>
         `).join('');
       } catch (err) {
         statusEl.textContent = 'Offline Preview';
         grid.innerHTML = `
-          <div class="col-span-full text-xs text-espresso/75 dark:text-sand py-6 px-4 text-center rounded-3xl border border-dashed border-sand dark:border-espresso-700 bg-paper/60 dark:bg-espresso-900/50">
-            Live repository feed will automatically populate on GitHub Pages (<a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-espresso dark:text-sand">View GitHub Profile</a>).
+          <div class="col-span-full text-xs text-cocoa/75 dark:text-oat py-6 px-4 text-center rounded-3xl border border-dashed border-clay/50 dark:border-cocoa-700 bg-white/60 dark:bg-cocoa-900/50">
+            Live repository feed will automatically populate on GitHub Pages (<a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-clay dark:text-aqua">View GitHub Profile</a>).
           </div>
         `;
       }
@@ -1681,7 +1724,6 @@
         btn.addEventListener('click', () => filterOrgs(btn.dataset.orgFilter));
       });
 
-      // Publications Large Coverflow
       buildPubCoverflow();
 
       document.getElementById('prev-pub').addEventListener('click', () => {
@@ -1742,7 +1784,6 @@
         pubDragStartX = null;
       });
 
-      // Certificates Coverflow
       buildCoverflow();
 
       document.getElementById('prev-cert').addEventListener('click', () => {
