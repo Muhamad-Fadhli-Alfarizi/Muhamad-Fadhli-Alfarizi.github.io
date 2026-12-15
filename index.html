@@ -1061,7 +1061,7 @@
       stage.innerHTML = CERTIFICATES.map((c, idx) => `
         <div data-cert-idx="${idx}" class="cert-item rounded-2xl border border-skyfresh dark:border-skyfresh/20 bg-white dark:bg-canopy-900 p-4 shadow-xl space-y-3 cursor-pointer">
           <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-skyfresh/80 dark:border-skyfresh/15 bg-gradient-to-br from-canopy via-canopy-700 to-black flex flex-col justify-between p-4 text-mist">
-            <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-cover" />
+            <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
             <div data-cert-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/45 text-sunlime border border-sunlime/40">${c.badge}</span>
@@ -1091,14 +1091,20 @@
         const img = stage.querySelector(`[data-cert-img="${idx}"]`);
         const fb = stage.querySelector(`[data-cert-fb="${idx}"]`);
         if (img && fb) {
-          img.addEventListener('load', () => {
+          const showImg = () => {
             img.classList.remove('hidden');
             fb.classList.add('hidden');
-          });
-          img.addEventListener('error', () => {
+          };
+          const showFb = () => {
             img.classList.add('hidden');
             fb.classList.remove('hidden');
-          });
+          };
+          img.addEventListener('load', showImg);
+          img.addEventListener('error', showFb);
+          if (img.complete) {
+            if (img.naturalWidth > 0) showImg();
+            else showFb();
+          }
         }
       });
 
@@ -1162,6 +1168,7 @@
         mImg.onload = () => wrap.classList.remove('hidden');
         mImg.onerror = () => wrap.classList.add('hidden');
         mImg.src = c.image;
+        if (mImg.complete && mImg.naturalWidth > 0) wrap.classList.remove('hidden');
       }
 
       const pdfBtn = document.getElementById('modal-cert-pdf');
