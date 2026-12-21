@@ -272,7 +272,7 @@
       top: 0;
       left: 50%;
       width: 100%;
-      max-width: 395px;
+      max-width: 440px;
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, filter 0.38s ease;
       will-change: transform, opacity;
     }
@@ -1226,9 +1226,9 @@
       </div>
     </section>
 
-    <!-- ==================== 10. CERTIFICATES (COURSES & TRAINING ONLY) ==================== -->
+    <!-- ==================== 10. CERTIFICATES (COURSES & TRAINING SLIDE SHOWCASE) ==================== -->
     <section id="certificates" class="section-divider py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div class="space-y-2">
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
@@ -1241,20 +1241,16 @@
           <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris shrink-0">1 of 1</span>
         </div>
 
-        <!-- Single-Certificate Spotlight View (Auto-used when 1 certificate exists) -->
-        <div id="cert-single-view" class="space-y-6"></div>
-
-        <!-- Multi-Certificate 3D Carousel View (Auto-activates when 2+ certificates exist) -->
-        <div id="cert-carousel-wrap" class="hidden space-y-4">
-          <div class="relative" role="region" aria-label="Certificates carousel">
-            <button id="prev-cert" type="button" data-magnetic aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-1 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre dark:hover:border-ochre-300 text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="relative" role="region" aria-label="Certificates slide showcase">
+            <button id="prev-cert" type="button" data-magnetic aria-label="Previous certificate" class="interactive-target absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre dark:hover:border-ochre-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-pine/20 text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
             </button>
-            <button id="next-cert" type="button" data-magnetic aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-1 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre dark:hover:border-ochre-300 text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
+            <button id="next-cert" type="button" data-magnetic aria-label="Next certificate" class="interactive-target absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre dark:hover:border-ochre-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-pine/20 text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
 
-            <div id="cert-stage" class="cert-stage relative h-[370px] sm:h-[390px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
+            <div id="cert-stage" class="cert-stage relative h-[395px] sm:h-[420px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
           </div>
 
           <div id="cert-dots" class="flex items-center justify-center gap-2"></div>
@@ -1583,7 +1579,7 @@
         title: 'Data Analysis — Skill Specialization',
         org: 'MySkill · 16 Courses · 16 Hours',
         credentialId: 'MS-20261005-lAR7C2DUSwnUJ91ewKfo',
-        desc: 'Completed the Data Analysis Skill Specialization (16 courses, 16 hours) under the Data Science & Data Analysis learning path.',
+        desc: 'Completed the full Data Analysis Skill Specialization (16 courses, 16 hours) covering Statistics, Business/Product/Marketing Metrics, Cohort & Retention, Correlation, Regression & Inferential Analysis, Hypothesis Testing & A/B Test, Clustering, Text Analysis, Data Visualization & Communication, plus Clustering and Prediction Model projects.',
         image: 'certificates/myskill-data-analysis.jpg',
         pdf: 'certificates/myskill-data-analysis.pdf',
         linkLabel: 'Preview PDF'
@@ -1898,67 +1894,11 @@
     }
 
     function buildCertificatesSection() {
-      const singleWrap = document.getElementById('cert-single-view');
-      const carouselWrap = document.getElementById('cert-carousel-wrap');
-      const counter = document.getElementById('cert-counter');
-      if (!singleWrap || !carouselWrap) return;
-
-      if (CERTIFICATES.length <= 1) {
-        carouselWrap.classList.add('hidden');
-        singleWrap.classList.remove('hidden');
-        if (counter) counter.textContent = CERTIFICATES.length + ' certificate';
-
-        const c = CERTIFICATES[0];
-        if (!c) {
-          singleWrap.innerHTML = '';
-          return;
-        }
-
-        singleWrap.innerHTML = `
-          <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-6">
-                <button type="button" data-open-modal="0" class="open-cert-modal-btn group relative block w-full aspect-[16/10] rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white hover:border-ochre dark:hover:border-ochre-300 transition">
-                  <img src="${c.image}" alt="${c.title}" class="w-full h-full object-contain p-1 transition duration-300 group-hover:scale-[1.015]" />
-                  <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-pine-950/85 text-[10px] font-semibold text-alabaster">Enlarge</span>
-                </button>
-              </div>
-              <div class="lg:col-span-6 space-y-4">
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                  <span class="font-mono-tabular px-2.5 py-0.5 rounded-md bg-verdigris/25 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-bold">${c.badge}</span>
-                </div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">${c.title}</h3>
-                <p class="text-xs font-semibold text-ochre-600 dark:text-ochre-300">${c.org}</p>
-                <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">${c.desc}</p>
-                ${c.credentialId ? `<div class="font-mono-tabular text-[11px] text-pine-900/70 dark:text-mist/75 bg-alabaster dark:bg-pine-950 border border-pine/10 dark:border-verdigris/15 rounded-lg px-3 py-2 break-all">ID: ${c.credentialId}</div>` : ''}
-                <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                  ${c.pdf ? `<a href="${c.pdf}" target="_blank" rel="noopener noreferrer" data-magnetic class="interactive-target inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition"><span>Preview PDF</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>` : ''}
-                  ${c.credentialId ? `<button type="button" data-copy-cred="${c.credentialId}" class="copy-cred-inline-btn interactive-target px-3.5 py-2 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">Copy ID</button>` : ''}
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/55 dark:bg-pine-900/40 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-0.5">
-              <div class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">Additional course &amp; training certificates</div>
-              <p class="text-xs text-pine-900/70 dark:text-mist/70">Reserved for future technical workshops, bootcamps, and course specializations.</p>
-            </div>
-            <span class="font-mono-tabular text-[11px] text-ochre-600 dark:text-ochre-300 shrink-0">Slot open</span>
-          </div>
-        `;
-        if (window.lucide) lucide.createIcons();
-        return;
-      }
-
-      // 2+ certificates: activate interactive 3D carousel automatically
-      singleWrap.classList.add('hidden');
-      carouselWrap.classList.remove('hidden');
-
       const stage = document.getElementById('cert-stage');
       if (!stage) return;
+
       stage.innerHTML = CERTIFICATES.map((c, idx) => `
-        <div data-cert-idx="${idx}" class="cert-item rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 p-4 shadow-md space-y-3 cursor-pointer">
+        <div data-cert-idx="${idx}" class="cert-item rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 p-4 sm:p-5 shadow-md space-y-3.5 cursor-pointer">
           <div class="relative aspect-[16/10] rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-pine-900 flex flex-col justify-between p-4 text-alabaster">
             <img data-cert-img="${idx}" src="${c.image}" alt="${c.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
             <div data-cert-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
@@ -1974,14 +1914,17 @@
           </div>
 
           <div class="space-y-0.5 px-0.5">
-            <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster line-clamp-1">${c.title}</h4>
-            <p class="text-[11px] text-pine-900/75 dark:text-mist/75 line-clamp-1">${c.org}</p>
+            <h3 class="font-display text-sm sm:text-base font-bold text-pine-950 dark:text-alabaster line-clamp-1">${c.title}</h3>
+            <p class="text-xs text-pine-900/75 dark:text-mist/75 line-clamp-1">${c.org}</p>
           </div>
 
-          <div class="flex items-center justify-between pt-2.5 border-t border-pine/10 dark:border-verdigris/15">
-            <button type="button" data-open-modal="${idx}" class="open-cert-modal-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 text-pine-950 dark:text-alabaster transition">
-              ${c.pdf ? 'Preview PDF' : 'View details'}
-            </button>
+          <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-pine/10 dark:border-verdigris/15">
+            <div class="flex items-center gap-2">
+              <button type="button" data-open-modal="${idx}" class="open-cert-modal-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
+                ${c.pdf ? 'Preview PDF' : 'View details'}
+              </button>
+              ${c.credentialId ? `<button type="button" data-copy-cred="${c.credentialId}" class="copy-cred-inline-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 text-pine-950 dark:text-alabaster transition">Copy ID</button>` : ''}
+            </div>
             <span class="font-mono-tabular text-[11px] text-pine-900/65 dark:text-mist/65">${idx + 1} of ${CERTIFICATES.length}</span>
           </div>
         </div>
@@ -2001,6 +1944,12 @@
           }
         }
       });
+
+      const prevBtn = document.getElementById('prev-cert');
+      const nextBtn = document.getElementById('next-cert');
+      const single = CERTIFICATES.length <= 1;
+      if (prevBtn) prevBtn.disabled = single;
+      if (nextBtn) nextBtn.disabled = single;
 
       updateCertCarousel();
     }
@@ -2299,23 +2248,13 @@
         if (btn) openProofModal(ACHIEVEMENTS[Number(btn.dataset.openAch)]);
       });
 
-      document.getElementById('cert-single-view').addEventListener('click', (e) => {
-        const copyBtn = e.target.closest('.copy-cred-inline-btn');
-        if (copyBtn) {
-          copyText(copyBtn.dataset.copyCred, 'Credential ID copied');
-          return;
-        }
-        const modalBtn = e.target.closest('.open-cert-modal-btn');
-        if (modalBtn) {
-          openProofModal(CERTIFICATES[Number(modalBtn.dataset.openModal)]);
-        }
-      });
-
       document.getElementById('prev-cert').addEventListener('click', () => {
+        if (CERTIFICATES.length <= 1) return;
         certIndex = (certIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
         updateCertCarousel();
       });
       document.getElementById('next-cert').addEventListener('click', () => {
+        if (CERTIFICATES.length <= 1) return;
         certIndex = (certIndex + 1) % CERTIFICATES.length;
         updateCertCarousel();
       });
@@ -2329,6 +2268,12 @@
 
       const certStage = document.getElementById('cert-stage');
       certStage.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('.copy-cred-inline-btn');
+        if (copyBtn) {
+          e.stopPropagation();
+          copyText(copyBtn.dataset.copyCred, 'Credential ID copied');
+          return;
+        }
         const modalBtn = e.target.closest('.open-cert-modal-btn');
         if (modalBtn) {
           e.stopPropagation();
@@ -2352,7 +2297,7 @@
       certStage.addEventListener('pointerup', (e) => {
         if (dragStartX === null) return;
         const dx = e.clientX - dragStartX;
-        if (Math.abs(dx) > 40) {
+        if (CERTIFICATES.length > 1 && Math.abs(dx) > 40) {
           certIndex = dx < 0
             ? (certIndex + 1) % CERTIFICATES.length
             : (certIndex - 1 + CERTIFICATES.length) % CERTIFICATES.length;
