@@ -1062,6 +1062,7 @@
                     <button type="button" data-skill="r" class="skill-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-alabaster dark:bg-pine-950 transition">RStudio</button>
                     <button type="button" data-skill="python" class="skill-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-alabaster dark:bg-pine-950 transition">Python</button>
                     <button type="button" data-skill="sql" class="skill-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-alabaster dark:bg-pine-950 transition">SQL</button>
+                    <button type="button" data-skill="powerbi" class="skill-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-alabaster dark:bg-pine-950 transition">Power BI</button>
                     <button type="button" data-skill="excel" class="skill-pill px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-alabaster dark:bg-pine-950 transition">Microsoft Office / Excel</button>
                   </div>
                 </div>
@@ -2158,12 +2159,13 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter certificates by category">
-                <button type="button" data-cert-filter="all" class="cert-filter-pill filter-pill active px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">All (9)</button>
-                <button type="button" data-cert-filter="training" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Training &amp; Seminars (3)</button>
+                <button type="button" data-cert-filter="all" class="cert-filter-pill filter-pill active px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">All (13)</button>
+                <button type="button" data-cert-filter="training" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Training &amp; Courses (5)</button>
+                <button type="button" data-cert-filter="seminars" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Seminars (2)</button>
                 <button type="button" data-cert-filter="academic" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Academic (1)</button>
                 <button type="button" data-cert-filter="organizations" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Organizations (5)</button>
               </div>
-              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris ml-1">1 of 9</span>
+              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris ml-1">1 of 13</span>
             </div>
           </div>
 
@@ -2307,7 +2309,8 @@
     const SKILL_PROOFS = {
       r: { name: 'R & RStudio:', desc: ' Used to standardize 155 currency series and run X̄ Control Chart modeling for our BIAStatistics (2026) paper, plus weekly undergraduate EDA labs at Unpad.', href: '#publications' },
       python: { name: 'Python:', desc: ' Used across exploratory analysis, clustering, and prediction exercises in the 16-course MySkill Data Analysis specialization.', href: '#certificates' },
-      sql: { name: 'SQL:', desc: ' Used for querying and preparing structured tables across coursework and analytics exercises.', href: '#certificates' },
+      sql: { name: 'SQL:', desc: ' Completed SQL for Data Analysis training (Fokasi Himasta × Pojok Statistik BPS, 2026) and applied SQL across coursework and data preparation.', href: '#certificates' },
+      powerbi: { name: 'Power BI:', desc: ' Completed external training on survey design, testing, and interactive visualization with Power BI (Fokasi Himasta × Pojok Statistik BPS, 2025).', href: '#certificates' },
       excel: { name: 'Microsoft Office / Excel:', desc: ' Main tool for teaching Parametric Statistical Method and EDA practicums at Unpad, and double-checking control chart tables.', href: '#experience' },
       sqc: { name: 'Statistical Quality Control:', desc: ' Core method in the BIAStatistics (2026) Rupiah paper and covered across six chapters of our co-authored Statistical Quality Control book.', href: '#projects' },
       eda: { name: 'Exploratory Data Analysis:', desc: ' Guided undergraduate EDA lab cohorts (Feb–Jul 2026) and completed the MySkill Data Analysis track.', href: '#experience' },
@@ -2463,6 +2466,42 @@
         linkLabel: 'Preview PDF'
       },
       {
+        key: 'fokasi-sql-2026',
+        category: 'training',
+        badge: 'Training · Sep 2026',
+        title: 'SQL for Data Analysis — External Software Training 2.0',
+        org: 'Fokasi Himasta FMIPA Unpad × Pojok Statistik BPS',
+        credentialId: '340/PSU/IX/2026',
+        desc: 'Completed Pelatihan Software Eksternal 2.0 "SQL for Data Analysis" hosted by Fokasi Himasta FMIPA Unpad in collaboration with Pojok Statistik BPS.',
+        image: 'certificates/training/fokasi-sql-data-analysis-2026.jpg',
+        pdf: '',
+        linkLabel: ''
+      },
+      {
+        key: 'fokasi-powerbi-2025',
+        category: 'training',
+        badge: 'Training · Sep 2025',
+        title: 'Design, Test, and Visualize: Surveys with Power BI',
+        org: 'Fokasi Himasta FMIPA Unpad × Pojok Statistik BPS',
+        credentialId: '062/376/SF/14/FOKASI/HIMASTA/IX/2025',
+        desc: 'Completed external training "Design, Test, And Visualize: A Modern Approach to Surveys with Power BI" organized by Fokasi Himasta FMIPA Unpad and Pojok Statistik.',
+        image: 'certificates/training/fokasi-surveys-power-bi-2025.jpg',
+        pdf: 'certificates/training/fokasi-surveys-power-bi-2025.pdf',
+        linkLabel: 'Preview PDF'
+      },
+      {
+        key: 'safex-iso-2025',
+        category: 'training',
+        badge: 'Certification · May 2025',
+        title: 'Integrated Management System Awareness (ISO 9001, 14001 & 45001)',
+        org: 'SAFEX · CQI | IRCA Approved Training Partner',
+        credentialId: 'SFX/2025/439',
+        desc: 'Completed training and examination on Integrated Management System Awareness covering ISO 9001:2015 (Quality), ISO 14001:2015 (Environment), and ISO 45001:2018 (OH&S) on 17 May 2025.',
+        image: 'certificates/training/safex-iso-ims-2025.jpg',
+        pdf: 'certificates/training/safex-iso-ims-2025.pdf',
+        linkLabel: 'Preview PDF'
+      },
+      {
         key: 'aws-cloud',
         category: 'training',
         badge: 'Cloud Badge · Sep 2024',
@@ -2476,14 +2515,26 @@
       },
       {
         key: 'munas-seminar-2026',
-        category: 'training',
+        category: 'seminars',
         badge: 'Seminar · Nov 2026',
         title: 'National Seminar — Statistics & Social Media for Public Policy',
         org: 'Munas XVIII IHMSI 2026 · FMIPA Universitas Padjadjaran',
         credentialId: '11/760/SF/11/MUNAS/BEHIMASTA/XI/2026',
         desc: 'Participated in the Munas XVIII IHMSI 2026 national seminar themed "Analisis Statistika dan Media Sosial: Mendukung Kebijakan Publik Berbasis Data di Indonesia" (29 Oct – 2 Nov 2026).',
-        image: 'certificates/training/munas-ihmsi-xviii-seminar-2026.jpg',
-        pdf: 'certificates/training/munas-ihmsi-xviii-seminar-2026.pdf',
+        image: 'certificates/seminars/munas-ihmsi-xviii-seminar-2026.jpg',
+        pdf: 'certificates/seminars/munas-ihmsi-xviii-seminar-2026.pdf',
+        linkLabel: 'Preview PDF'
+      },
+      {
+        key: 'fokasi-webinar-2026',
+        category: 'seminars',
+        badge: 'Webinar · Oct 2026',
+        title: 'Webinar Nasional Fokasi — Hidden Bias in Automated Decision-Making',
+        org: 'Fokasi Himasta FMIPA Unpad × Pojok Statistik BPS',
+        credentialId: '1158/PSU/X/2026',
+        desc: 'Participated in Webinar Nasional Fokasi 2026 themed "The Illusion of Objectivity: Confronting Hidden Bias in Automated Decision-Making".',
+        image: 'certificates/seminars/fokasi-webinar-hidden-bias-2026.jpg',
+        pdf: 'certificates/seminars/fokasi-webinar-hidden-bias-2026.pdf',
         linkLabel: 'Preview PDF'
       },
       {
@@ -2844,10 +2895,10 @@
       drawer: {
         barNum: '2.5',
         barTitle: 'ACHIEVEMENTS, DELEGATIONS & CERTIFICATES',
-        barSub: 'Verified university awards and official delegations alongside 9 categorized certificates',
+        barSub: 'Verified university awards and official delegations alongside 13 categorized certificates',
         eyebrow: '✦ ACHIEVEMENTS & CERTIFICATES.',
-        peekTitle: '11 credentials',
-        peekSub: '2 awards & delegations · 9 certificates',
+        peekTitle: '15 credentials',
+        peekSub: '2 awards & delegations · 13 certificates',
         monitorHint: 'Station 5 · Desk Drawer — Achievements, Delegations & Certificates',
         navHref: '#achievements',
         anchor: { left: '74%', top: '76%' },
