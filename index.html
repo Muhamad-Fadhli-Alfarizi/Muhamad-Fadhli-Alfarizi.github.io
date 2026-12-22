@@ -1514,8 +1514,8 @@
             <div class="flex items-baseline gap-4 min-w-0">
               <span id="desk-bar-num" class="font-display text-3xl sm:text-4xl font-extrabold text-ochre-600 dark:text-ochre-300 shrink-0">2.1</span>
               <div class="space-y-0.5 min-w-0">
-                <div id="desk-bar-title" class="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.26em] text-pine-950 dark:text-alabaster">SELECTED PROJECTS</div>
-                <p id="desk-bar-sub" class="text-xs text-pine-900/65 dark:text-mist/65">Applied statistical studies and collaborative analytical work</p>
+                <div id="desk-bar-title" class="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.26em] text-pine-950 dark:text-alabaster">SELECTED PROJECTS · TOP 5</div>
+                <p id="desk-bar-sub" class="text-xs text-pine-900/65 dark:text-mist/65">Top 5 interactive data analysis projects with live standalone dashboards</p>
               </div>
             </div>
             <button id="desk-close-section-btn" type="button" data-cursor="close" class="inline-flex items-center gap-2.5 pl-4 pr-2 py-1.5 rounded-full border border-pine/15 dark:border-verdigris/25 bg-white dark:bg-pine-900 shadow-sm hover:border-ochre dark:hover:border-ochre-300 text-xs font-semibold text-pine-950 dark:text-alabaster transition shrink-0">
@@ -1531,306 +1531,132 @@
 
     <!-- ==================== DESK-CONTROLLED CONTENT PANELS (HIDDEN UNTIL SELECTED OR VIEW-ALL) ==================== -->
     <div id="desk-panels-container">
-    <!-- ==================== 2.1 SELECTED PROJECTS + INTERACTIVE DOT CHART WALKTHROUGH ==================== -->
+    <!-- ==================== 2.1 SELECTED PROJECTS (TOP 5 INTERACTIVE FLAGSHIPS & STANDALONE DASHBOARDS) ==================== -->
     <section id="projects" data-desk-panel="projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <!-- Case Study 01 Card (Clean Editorial Overview + 4-Stage Methodology Walkthrough, Zero Fake Project Plots) -->
-        <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm space-y-8">
-          <div class="space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3 text-xs">
-                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">01</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-verdigris/20 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-semibold">Published Research Project</span>
-                <span class="text-pine-900/70 dark:text-mist/70">Statistical Quality Control · 2026</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" data-method-note="proj-rupiah" data-cursor="open notes" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
-                  Method notes
-                </button>
-                <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
-                  <span>Read article</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="space-y-2.5 max-w-3xl">
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">
-                Rupiah Performance Against 155 Global Currencies Using an X̄ Control Chart
-              </h3>
-              <p class="text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                With four co-authors at Unpad, I analyzed five years of monthly exchange rates across 155 currencies (April 2021 – April 2026). We standardized each series using Z-scores so currencies with different nominal units could be compared fairly, then checked the Rupiah's stability against global peers using X̄ Control Chart limits.
-              </p>
-            </div>
-
-            <!-- Study Metadata Strip -->
-            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Dataset</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">155 currencies · 61 months</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Method</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">Z-Score + X̄ Control Chart</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Tools Used</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">R, Microsoft Excel</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Published In</dt>
-                <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">BIAStatistics &amp; SNSA V</dd>
-              </div>
-            </dl>
-          </div>
-
-          <!-- Interactive 4-Stage Methodology Walkthrough -->
-          <div class="pt-6 border-t border-pine/15 dark:border-verdigris/15 space-y-4">
-            <div class="flex flex-wrap items-baseline gap-2">
-              <h4 class="font-display text-sm sm:text-base font-extrabold text-ochre-700 dark:text-ochre-300">Walk through the workflow</h4>
-              <span class="text-xs text-pine-900/60 dark:text-mist/60">· click a numbered node to inspect each step</span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <!-- Left Floating Rounded Card: Conceptual 4-Step Process Diagram -->
-              <div class="lg:col-span-5 relative rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 p-5 shadow-md flex flex-col justify-between min-h-[270px]">
-                <div class="flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/55 dark:text-mist/60">
-                  <span>METHODOLOGY DIAGRAM</span>
-                  <span>4 STAGES</span>
-                </div>
-
-                <!-- Interactive Diagram Canvas With Positioned Clickable Dots -->
-                <div class="relative w-full aspect-[4/3] my-2">
-                  <svg viewBox="0 0 320 220" class="w-full h-full" fill="none" aria-hidden="true">
-                    <line x1="48" y1="22" x2="48" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
-                    <line x1="124" y1="22" x2="124" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
-                    <line x1="200" y1="22" x2="200" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
-                    <line x1="276" y1="22" x2="276" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
-                    <line x1="18" y1="46" x2="304" y2="46" stroke="#C2742A" stroke-width="1.4" stroke-dasharray="5 5"/>
-                    <line x1="18" y1="112" x2="304" y2="112" stroke="#55BAA9" stroke-width="1.8"/>
-                    <line x1="18" y1="176" x2="304" y2="176" stroke="#C2742A" stroke-width="1.4" stroke-dasharray="5 5"/>
-                    <text x="278" y="39" class="fill-ochre-600 dark:fill-ochre-300" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
-                    <text x="284" y="105" class="fill-pine dark:fill-verdigris" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
-                    <text x="278" y="191" class="fill-ochre-600 dark:fill-ochre-300" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
-                    <path d="M24 176 C 85 176, 118 52, 162 52 C 206 52, 239 176, 300 176" fill="rgba(85,186,169,0.08)" stroke="rgba(20,83,75,0.2)" stroke-width="1.3"/>
-                    <polyline class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2" points="48,142 124,96 200,72 276,104"/>
-                  </svg>
-
-                  <!-- Floating Active Step Label Pill Directly Over Selected Dot -->
-                  <div id="pipe-dot-label" style="left: 22%; top: 52%;" class="pointer-events-none absolute -translate-x-1/2 -translate-y-full px-3 py-1 rounded-full bg-white dark:bg-pine-900 border border-pine/20 dark:border-verdigris/30 shadow-md text-[11px] font-display font-bold text-pine-950 dark:text-alabaster whitespace-nowrap transition-all duration-300 z-10">
-                    Data Scope
-                  </div>
-
-                  <!-- 4 Interactive Circular Dots -->
-                  <button type="button" data-pipe="0" data-dot-x="15%" data-dot-y="64.5%" data-dot-name="Data Scope" data-cursor="step 1" aria-label="Step 1: Data Scope" style="left: 15%; top: 64.5%;" class="pipe-node chart-dot-btn active absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">1</button>
-                  <button type="button" data-pipe="1" data-dot-x="38.8%" data-dot-y="43.6%" data-dot-name="Z-Score Scaling" data-cursor="step 2" aria-label="Step 2: Z-Score Scaling" style="left: 38.8%; top: 43.6%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">2</button>
-                  <button type="button" data-pipe="2" data-dot-x="62.5%" data-dot-y="32.7%" data-dot-name="Control Limits" data-cursor="step 3" aria-label="Step 3: Control Limits" style="left: 62.5%; top: 32.7%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">3</button>
-                  <button type="button" data-pipe="3" data-dot-x="86.2%" data-dot-y="47.3%" data-dot-name="Publication" data-cursor="step 4" aria-label="Step 4: Publication" style="left: 86.2%; top: 47.3%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">4</button>
-                </div>
-
-                <div class="flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/55 dark:text-mist/55 pt-1 border-t border-pine/10 dark:border-verdigris/15">
-                  <span>01 Scope</span><span>02 Scale</span><span>03 Chart</span><span>04 Output</span>
-                </div>
-              </div>
-
-              <!-- Right Synchronized Stage Card -->
-              <div class="lg:col-span-7 flex flex-col justify-between gap-5 rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/70 p-6 sm:p-7">
-                <div class="space-y-3">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span id="pipe-tag" class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">step 01 · dataset scope</span>
-                    <span id="pipe-tool" class="font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">R · Excel</span>
-                  </div>
-                  <h4 id="pipe-title" class="font-display text-xl sm:text-2xl font-extrabold text-pine-950 dark:text-alabaster leading-snug">
-                    155 Global Currencies (Apr 2021 – Apr 2026)
-                  </h4>
-                  <p id="pipe-desc" class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                    Gathered 61 monthly exchange-rate observations across 155 currencies so the Rupiah could be evaluated against a broad global baseline rather than a handful of selected peers.
-                  </p>
-                  <div class="pt-2">
-                    <span id="pipe-formula" class="inline-block font-mono-tabular text-xs px-3 py-1.5 rounded-lg bg-white dark:bg-pine-900 border border-pine/15 dark:border-verdigris/20 text-pine dark:text-verdigris">
-                      N = 155 currencies × 61 months
-                    </span>
-                  </div>
-                </div>
-
-                <div class="pt-2">
-                  <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-pine-950 hover:bg-ochre-600 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
-                    <span>open the full article →</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case Study 02 Card (Real Book Visual: Statistical Quality Control Applied Cases) -->
-        <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-4 flex justify-center">
-              <button type="button" data-open-pub-cover="1" data-cursor="enlarge" aria-label="Enlarge cover of Statistical Quality Control book" class="group relative w-full max-w-[230px] aspect-[3/4] rounded-xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#2B1B11] shadow-md hover:border-ochre transition">
-                <img src="certificates/publications/sqc-book-cover.jpg" alt="Cover of Statistical Quality Control collaborative book" class="w-full h-full object-contain p-2 transition duration-300 group-hover:scale-[1.03]" />
-                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-pine-950/85 text-[10px] font-semibold text-alabaster">Enlarge</span>
-              </button>
-            </div>
-            <div class="lg:col-span-8 space-y-4">
-              <div class="flex flex-wrap items-center gap-3 text-xs">
-                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">02</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-mist dark:bg-pine-800 text-pine-950 dark:text-mist font-semibold">Collaborative Book Project</span>
-                <span class="text-pine-900/70 dark:text-mist/70">Statistical Quality Control · 2025</span>
-              </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">
-                Statistical Quality Control — 5 Applied Non-Manufacturing Cases &amp; 6 Chapters
-              </h3>
-              <p class="text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Co-authored a 107-page applied textbook with Prof. Yuyun Hidayat and 15 fellow Statistics students at Unpad. The book applies control charts beyond factory floors—covering five real-world case studies alongside chapters on X̄/R, attribute charts, process capability (Cp, Cpk, Gage R&amp;R), and multivariate control charts (Hotelling T², MEWMA, MCUSUM).
-              </p>
-              <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs">
-                <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Format</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">107 pages · 6 chapters</dd>
-                </div>
-                <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Team</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">17 authors · Unpad</dd>
-                </div>
-                <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Scope</dt>
-                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">Univariate &amp; Multivariate SPC</dd>
-                </div>
-              </dl>
-              <div class="flex flex-wrap items-center gap-2.5 pt-2">
-                <button type="button" data-method-note="pub-sqc-book" data-cursor="open notes" class="method-note-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
-                  Chapter overview
-                </button>
-                <a href="certificates/publications/statistical-quality-control.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
-                  <span>Read book (PDF)</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case Study 03 Card (ARIMA–Control Chart Out-of-Control Signal Detection, Real R Plots) -->
-        <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm space-y-6">
-          <div class="space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3 text-xs">
-                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">03</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-verdigris/20 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-semibold">Time Series &amp; SPC</span>
-                <span class="text-pine-900/70 dark:text-mist/70">Seminar Nasional Statistika XIV · 2026</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" data-method-note="proj-arima-spc" data-cursor="open notes" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
-                  Method notes
-                </button>
-                <a href="certificates/publications/arima-control-chart-idr-usd-sns-xiv-2026.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
-                  <span>Read paper (PDF)</span>
-                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                </a>
-                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
-                  <span>GitHub repo</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="space-y-2.5 max-w-3xl">
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">
-                Out-of-Control Signal Detection in IDR/USD Forecasting via ARIMA–Control Chart
-              </h3>
-              <p class="text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Co-authored for Seminar Nasional Statistika XIV (2026), this project integrates Box–Jenkins forecasting (<code class="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-mist/70 dark:bg-pine-800">ARIMA(0,1,3) with Drift</code>) with an Individual Control Chart (I-Chart) on white-noise residuals across 148 daily IDR/USD observations (Jan–May 2026). Mapping all 9 ±2σ early-warning signals to calendar dates uncovered a sharp regime asymmetry—5 appreciation shocks in Jan–Mar versus 4 depreciation shocks in Apr–May—while strict out-of-sample 1-step rolling validation outperformed Random Walk benchmarks (0.20% MAPE, −6.0% RMSE vs. RW with Drift).
-              </p>
-            </div>
-
-            <!-- Study Metadata Strip -->
-            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Dataset</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">148 daily IDR/USD obs</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Model &amp; Diagnostics</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">ARIMA(0,1,3)+Drift · 12/12 pass</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">SPC Detection</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">9 ±2σ signals · 0 at ±3σ</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">OOS 1-Step MAPE</dt>
-                <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">0.20% (beats RW+Drift)</dd>
-              </div>
-            </dl>
-          </div>
-
-          <!-- Real R-Generated Publication Figures (Click to Enlarge in Native Proof Modal) -->
-          <div class="pt-5 border-t border-pine/15 dark:border-verdigris/15 space-y-3">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <div class="flex flex-wrap items-baseline gap-2">
-                <h4 class="font-display text-sm sm:text-base font-extrabold text-ochre-700 dark:text-ochre-300">Reproducible R visual outputs</h4>
-                <span class="text-xs text-pine-900/60 dark:text-mist/60">· click any chart to inspect full resolution</span>
-              </div>
-              <span class="font-mono-tabular text-[11px] text-pine-900/55 dark:text-mist/55">R · forecast · qcc · ggplot2</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <button type="button" data-open-arima-fig="ichart" data-cursor="enlarge" aria-label="Enlarge ARIMA Residual I-Chart" class="group text-left rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 shadow-sm hover:border-ochre transition flex flex-col">
-                <div class="aspect-[16/10] bg-white overflow-hidden border-b border-pine/10 dark:border-verdigris/15">
-                  <img src="assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png" alt="ARIMA(0,1,3) Residual Individual Control Chart with dual ±2σ and ±3σ limits" class="w-full h-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
-                </div>
-                <div class="p-3 space-y-0.5">
-                  <div class="font-mono-tabular text-[10px] font-bold uppercase text-ochre-600 dark:text-ochre-300">Fig 01 · Residual I-Chart</div>
-                  <div class="text-xs font-semibold text-pine-950 dark:text-alabaster">Dual ±2σ / ±3σ Limits &amp; 9 OOC Dates</div>
-                </div>
-              </button>
-
-              <button type="button" data-open-arima-fig="forecast" data-cursor="enlarge" aria-label="Enlarge 30-Day IDR/USD Forecast" class="group text-left rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 shadow-sm hover:border-ochre transition flex flex-col">
-                <div class="aspect-[16/10] bg-white overflow-hidden border-b border-pine/10 dark:border-verdigris/15">
-                  <img src="assets/projects/arima-control-chart/04_forecast_30day.png" alt="30-Day IDR/USD Exchange Rate Forecast with 80% and 95% prediction intervals" class="w-full h-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
-                </div>
-                <div class="p-3 space-y-0.5">
-                  <div class="font-mono-tabular text-[10px] font-bold uppercase text-ochre-600 dark:text-ochre-300">Fig 02 · 30-Day Forecast</div>
-                  <div class="text-xs font-semibold text-pine-950 dark:text-alabaster">Drift Path Across Rp 18,000 Threshold</div>
-                </div>
-              </button>
-
-              <button type="button" data-open-arima-fig="backtest" data-cursor="enlarge" aria-label="Enlarge Out-of-Sample 30-Day Backtest" class="group text-left rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 shadow-sm hover:border-ochre transition flex flex-col">
-                <div class="aspect-[16/10] bg-white overflow-hidden border-b border-pine/10 dark:border-verdigris/15">
-                  <img src="assets/projects/arima-control-chart/05_oos_backtest.png" alt="Out-of-Sample 30-Day Holdout Backtest comparing ARIMA and Random Walk benchmarks" class="w-full h-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
-                </div>
-                <div class="p-3 space-y-0.5">
-                  <div class="font-mono-tabular text-[10px] font-bold uppercase text-ochre-600 dark:text-ochre-300">Fig 03 · OOS Validation</div>
-                  <div class="text-xs font-semibold text-pine-950 dark:text-alabaster">1-Step Rolling vs. Random Walk Benchmarks</div>
-                </div>
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Clean Empty Slot for Upcoming Selected Projects -->
-        <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/60 dark:bg-pine-900/40 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="font-mono-tabular text-xs font-semibold text-ochre-600 dark:text-ochre-300">04 · Upcoming</div>
-            <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Next data analysis case studies</h3>
-            <p class="text-xs sm:text-sm text-pine-900/70 dark:text-mist/70 max-w-xl">
-              Space reserved for upcoming modeling, dashboard, and exploratory analysis write-ups as documentation and real project screenshots are added.
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.1 · top 5 interactive showcase</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
+              Top 5 Interactive Projects &amp; Dashboards
+            </h2>
+            <p class="text-xs sm:text-sm text-pine-900/75 dark:text-mist/75 leading-relaxed">
+              Dedicated to five flagship data analysis projects you can try directly inside this portfolio, each paired with its own standalone interactive dashboard. Research papers and non-dashboard projects live under <a href="#more-projects" class="font-semibold text-pine dark:text-verdigris underline decoration-ochre/60 underline-offset-4 hover:text-ochre-600 dark:hover:text-ochre-300">More Projects</a>.
             </p>
           </div>
-          <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold text-pine dark:text-verdigris hover:underline underline-offset-4">View GitHub ↗</a>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="#more-projects" data-cursor="more projects" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
+              <span>Other projects &amp; papers</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="#publications" data-cursor="publications" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
+              <span>Publications</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5 Reserved Interactive Flagship Slots (01 – 05) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 01</span>
+              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 1/5</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #1</h3>
+              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+              <span>Interactive embed + live app</span>
+              <span>In preparation</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 02</span>
+              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 2/5</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #2</h3>
+              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+              <span>Interactive embed + live app</span>
+              <span>In preparation</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 03</span>
+              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 3/5</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #3</h3>
+              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+              <span>Interactive embed + live app</span>
+              <span>In preparation</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 04</span>
+              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 4/5</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #4</h3>
+              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+              <span>Interactive embed + live app</span>
+              <span>In preparation</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 05</span>
+              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 5/5</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #5</h3>
+              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+              <span>Interactive embed + live app</span>
+              <span>In preparation</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2.2 MORE PROJECTS & OPEN SOURCE ==================== -->
+    <!-- ==================== 2.2 MORE PROJECTS & OPEN SOURCE (CONCISE RESEARCH PROJECTS + WEB + LIVE GITHUB) ==================== -->
     <section id="more-projects" data-desk-panel="more-projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
         <div class="space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-1">
-              <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.2 · more projects</p>
+              <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.2 · other projects &amp; papers</p>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">More Projects</h2>
+              <p class="text-xs sm:text-sm text-pine-900/70 dark:text-mist/70 max-w-2xl">
+                Applied statistical papers, collaborative books, web builds, and public GitHub repositories outside the Top 5 interactive dashboards.
+              </p>
             </div>
             <div class="flex items-center gap-2">
               <span id="gh-api-status" class="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 text-pine dark:text-verdigris">Syncing...</span>
@@ -1841,8 +1667,88 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Concise Project Card 1: ARIMA–Control Chart (SNS XIV 2026) -->
             <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2026</span>
+                  <span class="text-pine-900/60 dark:text-mist/60">Time Series &amp; SPC · SNS XIV</span>
+                </div>
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
+                  IDR/USD Out-of-Control Signal Detection (ARIMA–Control Chart)
+                </h3>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                  First-author study pairing <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ARIMA(0,1,3) with Drift</code> and a residual I-Chart (±2σ) across 148 daily IDR/USD observations—flagging 9 shock dates and beating Random Walk benchmarks out-of-sample (0.20% MAPE).
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">R</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">ARIMA</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">I-Chart</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs font-semibold">
+                <div class="flex items-center gap-3">
+                  <button type="button" data-method-note="proj-arima-spc" class="method-note-btn text-pine-900/75 dark:text-mist/80 hover:text-ochre-600 dark:hover:text-ochre-300 transition">Notes</button>
+                  <button type="button" data-open-arima-fig="ichart" data-cursor="enlarge" class="text-pine-900/75 dark:text-mist/80 hover:text-ochre-600 dark:hover:text-ochre-300 transition">Chart</button>
+                  <a href="certificates/publications/arima-control-chart-idr-usd-sns-xiv-2026.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="text-pine dark:text-verdigris hover:underline underline-offset-4">PDF</a>
+                </div>
+                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="text-pine dark:text-verdigris hover:underline underline-offset-4">GitHub →</a>
+              </div>
+            </article>
+
+            <!-- Concise Project Card 2: Rupiah 155 Currencies X-bar Chart -->
+            <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2026</span>
+                  <span class="text-pine-900/60 dark:text-mist/60">SQC · BIAStatistics</span>
+                </div>
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
+                  Rupiah Performance Against 155 Global Currencies (X̄ Chart)
+                </h3>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                  Standardized five years of monthly exchange rates across 155 currencies (Apr 2021 – Apr 2026) via Z-scores and monitored the Rupiah's relative stability under X̄ Control Chart limits.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">R</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">Excel</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">X̄ Control Chart</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs font-semibold">
+                <button type="button" data-method-note="proj-rupiah" class="method-note-btn text-pine-900/75 dark:text-mist/80 hover:text-ochre-600 dark:hover:text-ochre-300 transition">Method notes</button>
+                <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read" class="text-pine dark:text-verdigris hover:underline underline-offset-4">Read article →</a>
+              </div>
+            </article>
+
+            <!-- Concise Project Card 3: Statistical Quality Control Book -->
+            <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2025</span>
+                  <span class="text-pine-900/60 dark:text-mist/60">Collaborative Book · 107p</span>
+                </div>
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
+                  Statistical Quality Control — 5 Applied Non-Manufacturing Cases
+                </h3>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                  Co-authored a 107-page applied textbook with 17 Unpad authors covering five non-manufacturing SPC case studies plus chapters on univariate, attribute, capability (Cp/Cpk), and multivariate charts.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">SPC</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">6 Chapters</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">Unpad</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs font-semibold">
+                <button type="button" data-method-note="pub-sqc-book" class="method-note-btn text-pine-900/75 dark:text-mist/80 hover:text-ochre-600 dark:hover:text-ochre-300 transition">Overview</button>
+                <a href="certificates/publications/statistical-quality-control.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="text-pine dark:text-verdigris hover:underline underline-offset-4">Read PDF →</a>
+              </div>
+            </article>
+
+            <!-- Concise Project Card 4: Personal Portfolio Website -->
+            <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2026</span>
                   <span class="text-pine-900/60 dark:text-mist/60">Web Portfolio</span>
@@ -1851,7 +1757,7 @@
                 <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
                   Built and maintain this static GitHub Pages site from scratch—including the custom interactive desk, 3D lanyard card, and live repository sync.
                 </p>
-                <div class="flex flex-wrap gap-1.5 pt-1">
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">HTML</span>
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">CSS</span>
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">JavaScript</span>
@@ -1862,17 +1768,6 @@
                 <a href="https://muhamad-fadhli-alfarizi.github.io" target="_blank" rel="noopener noreferrer" class="text-pine-900/70 dark:text-mist/70">Live site →</a>
               </div>
             </article>
-
-            <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/50 dark:bg-pine-900/35 p-5 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">To be added</div>
-                <h3 class="font-display text-sm font-bold text-pine-950/80 dark:text-alabaster/80">Course &amp; Lab Projects</h3>
-                <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
-                  Clustering, prediction, and statistical computing notebooks will be added here as repositories are uploaded.
-                </p>
-              </div>
-              <span class="text-[11px] font-mono-tabular text-ochre-600 dark:text-ochre-300">Slot open</span>
-            </div>
 
             <div id="live-repo-grid" class="contents">
               <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/50 dark:bg-pine-900/35 p-5 flex items-center justify-center text-xs text-pine-900/65 dark:text-mist/65 text-center">
@@ -2483,47 +2378,16 @@
       sql: { name: 'SQL:', desc: ' Completed SQL for Data Analysis training (Fokasi Himasta × Pojok Statistik BPS, 2026) and applied SQL across coursework and data preparation.', href: '#certificates' },
       powerbi: { name: 'Power BI:', desc: ' Completed external training on survey design, testing, and interactive visualization with Power BI (Fokasi Himasta × Pojok Statistik BPS, 2025).', href: '#certificates' },
       excel: { name: 'Microsoft Office / Excel:', desc: ' Main tool for teaching Parametric Statistical Method and EDA practicums at Unpad, and double-checking control chart tables.', href: '#experience' },
-      sqc: { name: 'Statistical Quality Control:', desc: ' Core method in the BIAStatistics (2026) Rupiah paper and covered across six chapters of our co-authored Statistical Quality Control book.', href: '#projects' },
+      sqc: { name: 'Statistical Quality Control:', desc: ' Core method across the BIAStatistics (2026) Rupiah paper, the SNS XIV ARIMA–I-Chart study, and six chapters of our co-authored Statistical Quality Control book.', href: '#more-projects' },
       eda: { name: 'Exploratory Data Analysis:', desc: ' Guided undergraduate EDA lab cohorts (Feb–Jul 2026) and completed the MySkill Data Analysis track.', href: '#experience' },
       parametric: { name: 'Parametric Methods:', desc: ' Currently Lab Teaching Assistant at Unpad (Aug 2026 – Present), walking students through hypothesis testing and inference in Excel.', href: '#experience' },
       multivariate: { name: 'Multivariate Analysis:', desc: ' Covered Hotelling T², PCA-based T², MEWMA, and MCUSUM in Chapter 6 of Statistical Quality Control alongside coursework.', href: '#publications' },
-      timeseries: { name: 'Time Series:', desc: ' Tracked 61 monthly exchange-rate periods (April 2021 – April 2026) across 155 currencies.', href: '#projects' },
+      timeseries: { name: 'Time Series:', desc: ' Modeled 148 daily IDR/USD observations via ARIMA(0,1,3) with Drift and residual I-Chart (SNS XIV, 2026) and tracked 155 currencies over 61 months (BIAStatistics, 2026).', href: '#more-projects' },
       survey: { name: 'Field Surveys:', desc: ' Collected and verified on-site patient and visitor satisfaction surveys across 400 respondents at RS Hasan Sadikin (RSHS) Bandung in June 2026.', href: '#experience' },
       latex: { name: 'LaTeX:', desc: ' Used for typesetting statistical reports, mathematical equations, and structured academic manuscripts.', href: '#publications' },
       aws: { name: 'AWS Cloud:', desc: ' Completed AWS Knowledge: Cloud Essentials (Credly verified, Sep 2024) covering cloud compute, storage, databases, and security basics.', href: '#certificates' },
       web: { name: 'HTML · CSS · JS & Git:', desc: ' Built and maintain this static GitHub Pages site, including the interactive desk, 3D lanyard card, and live repository sync.', href: '#more-projects' }
     };
-
-    const PIPELINE_STEPS = [
-      {
-        tag: 'STEP 01 · DATASET SCOPE',
-        title: '155 Global Currencies (Apr 2021 – Apr 2026)',
-        desc: 'Gathered 61 monthly exchange-rate observations across 155 currencies so the Rupiah could be evaluated against a broad global baseline rather than a handful of selected peers.',
-        formula: 'N = 155 currencies × 61 months',
-        tool: 'R · Excel'
-      },
-      {
-        tag: 'STEP 02 · STANDARDIZATION',
-        title: 'Cross-Currency Z-Score Transformation',
-        desc: 'Nominal exchange rates sit on very different scales—from a few units per USD to tens of thousands. Converting each currency into Z-scores puts every series on one comparable scale.',
-        formula: 'Z_it = (X_it − X̄_i) / s_i',
-        tool: 'R (scale)'
-      },
-      {
-        tag: 'STEP 03 · CONTROL LIMITS',
-        title: 'X̄ Control Chart Limits (UCL · CL · LCL)',
-        desc: 'Computed upper and lower X̄ Control Chart limits to separate ordinary month-to-month market movement from shifts large enough to stand out statistically.',
-        formula: 'CL = X̿  |  UCL/LCL = X̿ ± A₂ R̄',
-        tool: 'R · Excel'
-      },
-      {
-        tag: 'STEP 04 · RESEARCH OUTPUT',
-        title: 'Journal Article & Conference Talk',
-        desc: 'Compiled the full five-year findings into a co-authored article published in BIAStatistics Special Issue Vol. 6 No. 2 (pp. 63–70) and presented the study at SNSA V 2026.',
-        formula: 'BIAStatistics 6(2), 63–70 · SNSA V',
-        tool: 'Published Aug 2026'
-      }
-    ];
 
     const CITATIONS = [
       'Hidayat, Y., Fadani, R. I., Pradana, G. A., Immanuel, F. C., & Alfarizi, M. F. (2026). Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart. BIAStatistics Special Issue, 6(2), 63–70.',
@@ -3038,34 +2902,34 @@
     const DESK_STATIONS = {
       projects: {
         barNum: '2.1',
-        barTitle: 'SELECTED PROJECTS',
-        barSub: 'Applied statistical studies and collaborative analytical work',
-        eyebrow: '✦ SELECTED PROJECTS.',
-        peekTitle: '3 featured works',
-        peekSub: 'Rupiah X̄ (2026) · SQC book · ARIMA–SPC FX',
-        monitorHint: 'Station 1 · Selected Projects',
+        barTitle: 'SELECTED PROJECTS · TOP 5',
+        barSub: 'Top 5 interactive data analysis projects with live standalone dashboards',
+        eyebrow: '✦ TOP 5 INTERACTIVE.',
+        peekTitle: 'Top 5 Dashboards',
+        peekSub: 'Interactive demos & standalone apps · 5 slots',
+        monitorHint: 'Station 1 · Top 5 Interactive Projects',
         navHref: '#workspace',
         anchor: { left: '54%', top: '34%' },
         fanCards: [
-          { tag: 'STUDY 01', label: 'Rupiah 155 FX', accent: 'pine' },
-          { tag: 'BOOK 02', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', imgBg: 'bg-[#2B1B11]', fit: 'object-contain p-0.5', accent: 'ochre' },
-          { tag: 'STUDY 03', label: 'ARIMA–SPC FX', img: 'assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png', imgBg: 'bg-white', fit: 'object-cover', accent: 'mist' }
+          { tag: 'TOP 5', label: 'Interactive Demos', accent: 'pine' },
+          { tag: 'DASHBOARDS', label: 'Standalone Apps', accent: 'ochre' },
+          { tag: '01 – 05', label: 'Slots Ready', accent: 'mist' }
         ]
       },
       'more-projects': {
         barNum: '2.2',
         barTitle: 'MORE PROJECTS & GITHUB',
-        barSub: 'Portfolio build, coursework archive, and live GitHub repositories',
+        barSub: 'Applied research projects, portfolio build, and live GitHub repositories',
         eyebrow: '✦ MORE PROJECTS & GITHUB.',
-        peekTitle: 'Portfolio & GitHub',
-        peekSub: 'Web portfolio · live public repos',
-        monitorHint: 'Station 2 · More Projects & GitHub',
+        peekTitle: '4 projects + GitHub',
+        peekSub: 'ARIMA–SPC · Rupiah 155 FX · SQC Book · Web',
+        monitorHint: 'Station 2 · Other Projects & GitHub',
         navHref: '#workspace',
         anchor: { left: '72%', top: '52%' },
         fanCards: [
-          { tag: 'WEB', label: 'Portfolio Site', accent: 'pine' },
-          { tag: 'ARCHIVE', label: 'Coursework Slots', accent: 'ochre' },
-          { tag: 'LIVE API', label: 'Public Repos', accent: 'mist' }
+          { tag: 'ARIMA–SPC', label: 'I-Chart Study', img: 'assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png', imgBg: 'bg-white', fit: 'object-cover', accent: 'pine' },
+          { tag: 'SQC BOOK', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', imgBg: 'bg-[#2B1B11]', fit: 'object-contain p-0.5', accent: 'ochre' },
+          { tag: 'LIVE API', label: 'GitHub Repos', accent: 'mist' }
         ]
       },
       publications: {
@@ -3599,30 +3463,6 @@
       }
     }
 
-    function selectPipelineStep(idx) {
-      const s = PIPELINE_STEPS[idx];
-      if (!s) return;
-      let activeBtn = null;
-      document.querySelectorAll('.pipe-node').forEach((btn) => {
-        const isMatch = Number(btn.dataset.pipe) === idx;
-        btn.classList.toggle('active', isMatch);
-        if (isMatch) activeBtn = btn;
-      });
-      const labelEl = document.getElementById('pipe-dot-label');
-      if (labelEl && activeBtn && activeBtn.dataset.dotX && activeBtn.dataset.dotY) {
-        const rawX = parseFloat(activeBtn.dataset.dotX);
-        const clampedX = Number.isFinite(rawX) ? Math.max(22, Math.min(78, rawX)) + '%' : activeBtn.dataset.dotX;
-        labelEl.textContent = activeBtn.dataset.dotName || s.title;
-        labelEl.style.left = clampedX;
-        labelEl.style.top = `calc(${activeBtn.dataset.dotY} - 18px)`;
-      }
-      document.getElementById('pipe-tag').textContent = s.tag;
-      document.getElementById('pipe-title').textContent = s.title;
-      document.getElementById('pipe-desc').textContent = s.desc;
-      document.getElementById('pipe-formula').textContent = s.formula;
-      document.getElementById('pipe-tool').textContent = s.tool;
-    }
-
     function selectSkill(key, clickedBtn) {
       const info = SKILL_PROOFS[key];
       if (!info) return;
@@ -4004,11 +3844,6 @@
       // Interactive Desk (Floating Fanned Peek Popovers + Expandable Station Gallery)
       initInteractiveDesk();
 
-      // Interactive Pipeline Steps
-      document.querySelectorAll('.pipe-node').forEach((btn) => {
-        btn.addEventListener('click', () => selectPipelineStep(Number(btn.dataset.pipe)));
-      });
-
       document.querySelectorAll('.skill-pill').forEach((btn) => {
         btn.addEventListener('click', () => selectSkill(btn.dataset.skill, btn));
       });
@@ -4249,7 +4084,6 @@
       initLiveDeskClockAndCalendar();
       initLanyardCard();
       initScrollRevealAndSpy();
-      selectPipelineStep(0);
       loadGitHubRepos();
     }
 
