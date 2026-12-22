@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhamad Fadhli Alfarizi — Statistics &amp; Data Analysis Portfolio</title>
-  <meta name="description" content="Statistics undergraduate at Universitas Padjadjaran focusing on statistical modeling, exploratory data analysis, and statistical quality control." />
+  <meta name="description" content="Statistics undergraduate at Universitas Padjadjaran focusing on data analysis, statistical modeling, and empirical research." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,22 +21,22 @@
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           },
           colors: {
-            alabaster: '#F4F7F5',
-            mist: '#E2ECE8',
-            verdigris: '#5EC4B4',
+            alabaster: '#F5F6F2',
+            mist: '#E6ECE8',
+            verdigris: '#55BAA9',
             ochre: {
-              DEFAULT: '#C87D2F',
-              600: '#A5611B',
-              700: '#8A4F14',
-              300: '#E5A95C'
+              DEFAULT: '#C2742A',
+              600: '#A85C19',
+              700: '#8A4A12',
+              300: '#E6AA5F'
             },
             pine: {
               DEFAULT: '#14534B',
               600: '#1D6B60',
-              700: '#11443D',
+              700: '#10423B',
               800: '#16302B',
               900: '#0F221F',
-              950: '#091513'
+              950: '#0A1614'
             }
           }
         }
@@ -58,25 +58,25 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Architectural Drafting Graph-Paper Canvas (Kenza-inspired, Pine & Verdigris Palette) */
+    /* Architectural Drafting Graph-Paper Canvas (Pine, Warm Alabaster & Verdigris Palette) */
     .drafting-bg {
       position: fixed;
       inset: 0;
       z-index: -3;
       pointer-events: none;
-      background-color: #F4F7F5;
+      background-color: #F5F6F2;
       background-image:
-        radial-gradient(circle at 0 0, rgba(20, 83, 75, 0.16) 1.2px, transparent 1.2px),
-        linear-gradient(to right, rgba(20, 83, 75, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 83, 75, 0.055) 1px, transparent 1px);
+        radial-gradient(circle at 0 0, rgba(20, 83, 75, 0.14) 1.15px, transparent 1.15px),
+        linear-gradient(to right, rgba(20, 83, 75, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 83, 75, 0.05) 1px, transparent 1px);
       background-size: 40px 40px;
     }
     html.dark .drafting-bg {
-      background-color: #091513;
+      background-color: #0A1614;
       background-image:
-        radial-gradient(circle at 0 0, rgba(94, 196, 180, 0.14) 1.2px, transparent 1.2px),
-        linear-gradient(to right, rgba(94, 196, 180, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(94, 196, 180, 0.055) 1px, transparent 1px);
+        radial-gradient(circle at 0 0, rgba(85, 186, 169, 0.14) 1.15px, transparent 1.15px),
+        linear-gradient(to right, rgba(85, 186, 169, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(85, 186, 169, 0.05) 1px, transparent 1px);
       background-size: 40px 40px;
     }
 
@@ -379,21 +379,28 @@
       animation: deskPanelIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Interactive Chart Walkthrough Dots (Kenza "Walk through" Style) */
+    /* Interactive Chart Walkthrough Dots (Fixed Specificity Above Generic .pipe-node) */
     .chart-dot-btn {
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
     }
     .chart-dot-btn:hover,
     .chart-dot-btn.active {
-      transform: translate(-50%, -50%) scale(1.22);
-      box-shadow: 0 0 0 6px rgba(94, 196, 180, 0.28);
+      transform: translate(-50%, -50%) scale(1.24);
+      box-shadow: 0 0 0 6px rgba(194, 116, 42, 0.26);
     }
     .chart-dot-btn.active {
-      background-color: #B86B21;
-      border-color: #FFFFFF;
+      background-color: #A85C19 !important;
+      border-color: #FFFFFF !important;
+      color: #FFFFFF !important;
+    }
+    html.dark .chart-dot-btn.active {
+      background-color: #E6AA5F !important;
+      border-color: #0A1614 !important;
+      color: #0A1614 !important;
+      box-shadow: 0 0 0 6px rgba(230, 170, 95, 0.28);
     }
 
-    /* Floating Kenza-Style Fanned Peek Popover (Fanned Cards Strictly Behind Foreground Card!) */
+    /* Floating Fanned Peek Popover (Fanned Cards Strictly Behind Foreground Card) */
     #desk-peek-popover {
       opacity: 0;
       pointer-events: none;
@@ -413,11 +420,6 @@
     #desk-peek-popover.peek-visible .peek-fan-2 { transform: translate(0px, -8px) rotate(0deg); }
     #desk-peek-popover.peek-visible .peek-fan-3 { transform: translate(26px, 3px) rotate(10deg); }
 
-    /* Expandable Desk Station Tray */
-    #desk-station-panel {
-      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     /* Calm Surface Card Hover */
     .surface-card {
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
@@ -426,16 +428,16 @@
       transform: translateY(-2px);
     }
 
-    /* Interactive Pipeline Nodes */
-    .pipe-node.active {
+    /* Interactive Pipeline Nodes (Non-Chart Fallback) */
+    .pipe-node:not(.chart-dot-btn).active {
       border-color: #14534B;
       background-color: #14534B;
-      color: #F4F7F5;
+      color: #F5F6F2;
     }
-    html.dark .pipe-node.active {
-      border-color: #5EC4B4;
-      background-color: #5EC4B4;
-      color: #091513;
+    html.dark .pipe-node:not(.chart-dot-btn).active {
+      border-color: #55BAA9;
+      background-color: #55BAA9;
+      color: #0A1614;
     }
 
     /* Active Pills */
@@ -626,11 +628,11 @@
             </a>
           </div>
 
-          <!-- Wide-Tracked Middle Corridor: quality · control (Generous Margins Between Block 2 & Block 3) -->
+          <!-- Wide-Tracked Middle Corridor: data · research (Generous Margins Between Block 2 & Block 3) -->
           <div class="pointer-events-none absolute left-[30%] top-[53%] w-[26%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.26em] text-pine/55 dark:text-verdigris/65 lowercase">
-            <span>quality</span>
+            <span>data</span>
             <span>·</span>
-            <span>control</span>
+            <span>research</span>
           </div>
 
           <!-- BLOCK 3: Middle-Right Ochre Square (Aligned Symmetrically at 59%) → Selected Projects -->
@@ -673,15 +675,13 @@
             </h1>
           </div>
 
-          <!-- Wide-Tracked Lower Toolkit Strip Cleanly Spaced Below "portfo / lio." -->
-          <div class="pointer-events-none absolute left-[43%] right-[7%] top-[83.5%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.28em] text-pine/55 dark:text-verdigris/65 lowercase">
-            <span>r</span>
+          <!-- Wide-Tracked Lower Discipline Strip Cleanly Spaced Below "portfo / lio." -->
+          <div class="pointer-events-none absolute left-[43%] right-[7%] top-[83.5%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.24em] text-pine/55 dark:text-verdigris/65 lowercase">
+            <span>modeling</span>
             <span>·</span>
-            <span>python</span>
+            <span>inference</span>
             <span>·</span>
-            <span>sql</span>
-            <span>·</span>
-            <span>excel</span>
+            <span>insights</span>
           </div>
 
           <!-- BLOCK 5: Right Square Dark Pine (Vertically Aligned at 72% Directly Under Monogram!) → Experience -->
@@ -746,7 +746,7 @@
         <!-- Mobile / Tablet Clean Architectural Hero -->
         <div class="md:hidden space-y-6 text-center">
           <p class="micro-track text-[11px] font-medium text-ochre-700/85 dark:text-ochre-300/85">
-            statistics · data analysis · quality control
+            statistics · data analysis · research
           </p>
           <div class="inline-block text-left">
             <div class="inline-block bg-[#9E5419] text-alabaster font-mono-tabular text-xs font-semibold tracking-[0.25em] px-3 py-1 mb-2">
@@ -867,7 +867,7 @@
                           MUHAMAD FADHLI ALFARIZI
                         </div>
                         <div class="text-[11px] text-pine-900/70 dark:text-mist/75 leading-snug">
-                          statistics undergraduate (s-1)<br/>data analyst · quality control
+                          statistics undergraduate · unpad<br/>data analysis &amp; research
                         </div>
                       </div>
 
@@ -964,10 +964,10 @@
             <div class="space-y-3.5">
               <h3 class="micro-track text-xs font-semibold text-pine dark:text-verdigris">my profile</h3>
               <p class="text-sm sm:text-base text-pine-900/85 dark:text-mist/85 leading-relaxed">
-                Third-year Statistics student at Universitas Padjadjaran (Class of 2024) with experience in statistical modeling, exploratory data analysis, statistical quality control, and student organization management.
+                I'm a third-year Statistics student at Universitas Padjadjaran (Class of 2024). Most of my work revolves around turning raw datasets into clear, grounded answers—whether through coursework, academic research, or field surveys.
               </p>
               <p class="text-sm sm:text-base text-pine-900/85 dark:text-mist/85 leading-relaxed">
-                My primary toolkit includes R, Python, SQL, and Microsoft Excel. Alongside coursework, I assist undergraduate statistics labs at Unpad, conducted primary satisfaction surveys at RS Hasan Sadikin Bandung, co-authored a BIAStatistics journal article and the book <em>Statistical Quality Control</em>, and chair BE Himasta FMIPA Unpad.
+                Outside class, I assist undergraduate statistics labs at Unpad, ran primary community satisfaction surveys at RS Hasan Sadikin Bandung, and currently chair BE Himasta FMIPA Unpad. I also co-authored a peer-reviewed journal article in BIAStatistics and a collaborative applied statistics book with lecturers and peers.
               </p>
             </div>
 
@@ -983,7 +983,7 @@
                       <div class="font-display font-bold text-sm text-pine-950 dark:text-alabaster">Universitas Padjadjaran</div>
                       <div class="text-pine-900/80 dark:text-mist/80">Bachelor of Statistics (S-1 Statistika) · Sumedang</div>
                       <p class="text-[11px] text-pine-900/70 dark:text-mist/70 pt-1 leading-relaxed">
-                        Statistical modeling, multivariate analysis, time series, experimental design, and SQC using R.
+                        Coursework in statistical modeling, multivariate analysis, time series, experimental design, and applied inference.
                       </p>
                     </div>
                     <div class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-white/90 dark:bg-pine-900 p-4 space-y-1">
@@ -1102,7 +1102,7 @@
               <div id="skill-proof-bar" class="rounded-xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <p class="text-pine-900/90 dark:text-mist/90 leading-relaxed">
                   <strong id="skill-ev-name" class="text-pine dark:text-verdigris">R &amp; RStudio:</strong>
-                  <span id="skill-ev-desc"> Used for data standardization and X̄ Control Chart modeling across 155 currencies (BIAStatistics, 2026) and undergraduate EDA lab sessions at Unpad.</span>
+                  <span id="skill-ev-desc"> Used to standardize 155 currency series and run X̄ Control Chart modeling for our BIAStatistics (2026) paper, plus weekly undergraduate EDA labs at Unpad.</span>
                 </p>
                 <a id="skill-ev-link" href="#publications" class="shrink-0 inline-flex items-center gap-1 font-semibold text-ochre-600 dark:text-ochre-300 hover:underline underline-offset-4">
                   <span>Inspect</span>
@@ -1147,9 +1147,9 @@
             <g id="desk-lamp-btn" class="desk-lamp-toggle" data-cursor="toggle lamp" role="button" tabindex="0" aria-label="Toggle desk lamp light">
               <rect x="640" y="0" width="104" height="154" fill="transparent"/>
               <polygon id="desk-lamp-cone" points="648,144 736,144 850,404 536,404" fill="url(#lampCone)" style="pointer-events:none"/>
-              <line x1="692" y1="0" x2="692" y2="110" stroke="#14534B" stroke-width="2.5"/>
-              <path d="M666 110 L718 110 L732 144 L652 144 Z" fill="#0F221F"/>
-              <ellipse id="desk-lamp-bulb" cx="692" cy="144" rx="34" ry="5.5" fill="#E5A95C" fill-opacity="0.88"/>
+              <line x1="692" y1="0" x2="692" y2="110" class="stroke-pine dark:stroke-verdigris/75" stroke-width="2.5"/>
+              <path d="M666 110 L718 110 L732 144 L652 144 Z" class="fill-pine-900 dark:fill-pine-800"/>
+              <ellipse id="desk-lamp-bulb" cx="692" cy="144" rx="34" ry="5.5" fill="#E6AA5F" fill-opacity="0.88"/>
             </g>
 
             <!-- LIVE WALL CALENDAR (Left Wall — Column-Aligned by JS) -->
@@ -1169,14 +1169,14 @@
               <g id="desk-cal-days"></g>
             </g>
 
-            <!-- Sticky Note Next to Monitor (Statistics Notes) -->
+            <!-- Sticky Note Next to Monitor (General Statistics Notes) -->
             <g transform="translate(224, 118) rotate(-4)" filter="url(#deskCardShadow)">
-              <rect x="0" y="0" width="68" height="68" rx="3" fill="#F6E5BE" stroke="#C87D2F" stroke-width="1" stroke-opacity="0.45"/>
-              <circle cx="34" cy="6" r="2.6" fill="#B86B21"/>
-              <text x="8" y="21" fill="#0F221F" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">to do:</text>
-              <text x="8" y="35" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• α = 0.05</text>
-              <text x="8" y="48" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• Z-score</text>
-              <text x="8" y="61" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• X̄ chart</text>
+              <rect x="0" y="0" width="68" height="68" rx="3" fill="#F6E5BE" stroke="#C2742A" stroke-width="1" stroke-opacity="0.45"/>
+              <circle cx="34" cy="6" r="2.6" fill="#A85C19"/>
+              <text x="8" y="21" fill="#0F221F" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">notes:</text>
+              <text x="8" y="35" fill="#14534B" font-size="7.8" font-family="JetBrains Mono, monospace">• clean data</text>
+              <text x="8" y="48" fill="#14534B" font-size="7.8" font-family="JetBrains Mono, monospace">• fit model</text>
+              <text x="8" y="61" fill="#14534B" font-size="7.8" font-family="JetBrains Mono, monospace">• verify p</text>
             </g>
 
             <!-- LIVE WALL CLOCK (Right-Center Wall — Ticks Live Every Second) -->
@@ -1255,42 +1255,42 @@
               </g>
             </g>
 
-            <!-- STATION 1: MAIN ANALYST MONITOR (Clean Embossed Lift On Hover — Zero Neon Outline!) -->
-            <g class="desk-hotspot" data-desk-station="projects" data-cursor="selected projects" role="button" tabindex="0" aria-label="Station 1: Selected Projects — X-bar Control Chart" transform="translate(304, 146)">
+            <!-- STATION 1: MAIN ANALYST MONITOR (Clean Embossed Lift On Hover — General Statistics Workspace) -->
+            <g class="desk-hotspot" data-desk-station="projects" data-cursor="selected projects" role="button" tabindex="0" aria-label="Station 1: Selected Projects" transform="translate(304, 146)">
               <rect x="-12" y="-20" width="348" height="270" fill="transparent"/>
               <g class="desk-item-inner">
                 <g transform="translate(274, -14) rotate(7)">
                   <polygon points="0,10 26,0 52,10 26,20" fill="#0F221F"/>
                   <path d="M12,15 L12,24 Q26,30 40,24 L40,15" fill="#14534B"/>
-                  <line x1="46" y1="12" x2="48" y2="27" stroke="#E5A95C" stroke-width="1.6"/>
-                  <circle cx="48" cy="28" r="2.2" fill="#E5A95C"/>
+                  <line x1="46" y1="12" x2="48" y2="27" stroke="#E6AA5F" stroke-width="1.6"/>
+                  <circle cx="48" cy="28" r="2.2" fill="#E6AA5F"/>
                 </g>
                 <rect x="134" y="206" width="54" height="32" fill="#16302B"/>
                 <rect x="102" y="236" width="118" height="8" rx="4" fill="#0F221F"/>
                 <rect x="0" y="0" width="322" height="210" rx="14" fill="#0F221F" filter="url(#deskCardShadow)"/>
-                <rect x="12" y="12" width="298" height="186" rx="8" fill="#F4F7F5"/>
-                <text x="26" y="34" fill="#14534B" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">X̄ CONTROL CHART · 155 CURRENCIES</text>
+                <rect x="12" y="12" width="298" height="186" rx="8" fill="#F5F6F2"/>
+                <text x="26" y="34" fill="#14534B" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">STATISTICAL WORKSPACE · OVERVIEW</text>
                 <g transform="translate(238, 20)">
-                  <rect x="0" y="0" width="58" height="22" rx="4" fill="#E2ECE8" fill-opacity="0.85"/>
-                  <path d="M6 18 C 16 18, 20 5, 29 5 C 38 5, 42 18, 52 18" fill="rgba(94,196,180,0.35)" stroke="#14534B" stroke-width="1.3"/>
-                  <line x1="29" y1="5" x2="29" y2="18" stroke="#C87D2F" stroke-width="1" stroke-dasharray="2 1.5"/>
+                  <rect x="0" y="0" width="58" height="22" rx="4" fill="#E6ECE8" fill-opacity="0.9"/>
+                  <path d="M6 18 C 16 18, 20 5, 29 5 C 38 5, 42 18, 52 18" fill="rgba(85,186,169,0.35)" stroke="#14534B" stroke-width="1.3"/>
+                  <line x1="29" y1="5" x2="29" y2="18" stroke="#C2742A" stroke-width="1" stroke-dasharray="2 1.5"/>
                 </g>
-                <line x1="26" y1="62" x2="294" y2="62" stroke="#C87D2F" stroke-width="1.4" stroke-dasharray="5 5"/>
-                <line x1="26" y1="108" x2="294" y2="108" stroke="#5EC4B4" stroke-width="1.8"/>
-                <line x1="26" y1="154" x2="294" y2="154" stroke="#C87D2F" stroke-width="1.4" stroke-dasharray="5 5"/>
-                <text x="270" y="56" fill="#A5611B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
-                <text x="276" y="102" fill="#14534B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
-                <text x="270" y="168" fill="#A5611B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
+                <line x1="26" y1="62" x2="294" y2="62" stroke="#C2742A" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <line x1="26" y1="108" x2="294" y2="108" stroke="#55BAA9" stroke-width="1.8"/>
+                <line x1="26" y1="154" x2="294" y2="154" stroke="#C2742A" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <text x="272" y="56" fill="#A85C19" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">+2σ</text>
+                <text x="279" y="102" fill="#14534B" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">μ</text>
+                <text x="272" y="168" fill="#A85C19" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">-2σ</text>
                 <polyline fill="none" stroke="#14534B" stroke-width="2.4" points="34,118 65,95 96,112 127,86 158,98 189,124 220,88 248,101"/>
-                <g fill="#5EC4B4" stroke="#0F221F" stroke-width="1.4">
+                <g fill="#55BAA9" stroke="#0F221F" stroke-width="1.4">
                   <circle cx="34" cy="118" r="3.6"/><circle cx="96" cy="112" r="3.6"/>
                   <circle cx="158" cy="98" r="3.6"/><circle cx="220" cy="88" r="3.6"/><circle cx="248" cy="101" r="3.6"/>
                 </g>
-                <text id="desk-monitor-status" x="26" y="184" fill="#6B7F7B" font-size="8.2" font-family="JetBrains Mono, monospace">Point at any station to peek · click to open</text>
+                <text id="desk-monitor-status" x="26" y="184" fill="#5D736E" font-size="8.2" font-family="JetBrains Mono, monospace">Point at any station to peek · click to open</text>
                 <g transform="translate(4, 2)">
                   <g class="hotspot-badge-inner">
-                    <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
-                    <circle cx="0" cy="0" r="11" fill="#B86B21"/>
+                    <circle cx="0" cy="0" r="16" fill="#C2742A" fill-opacity="0.18"/>
+                    <circle cx="0" cy="0" r="11" fill="#A85C19"/>
                     <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">1</text>
                   </g>
                 </g>
@@ -1321,15 +1321,15 @@
               <g class="desk-item-inner">
                 <rect x="10" y="0" width="166" height="106" rx="9" fill="#0F221F" filter="url(#deskCardShadow)"/>
                 <rect x="18" y="8" width="150" height="90" rx="5" fill="#16302B"/>
-                <text x="27" y="25" fill="#5EC4B4" font-size="8.2" font-weight="600" font-family="JetBrains Mono, monospace">&gt; library(qcc)</text>
-                <text x="27" y="40" fill="#E5A95C" font-size="8.2" font-family="JetBrains Mono, monospace">z &lt;- scale(fx_155)</text>
-                <text x="27" y="55" fill="#F4F7F5" font-size="8.2" font-family="JetBrains Mono, monospace">qcc(z, type="xbar")</text>
+                <text x="27" y="25" fill="#55BAA9" font-size="8.2" font-weight="600" font-family="JetBrains Mono, monospace">&gt; summary(dataset)</text>
+                <text x="27" y="40" fill="#E6AA5F" font-size="8.2" font-family="JetBrains Mono, monospace">model &lt;- fit(y ~ x)</text>
+                <text x="27" y="55" fill="#F5F6F2" font-size="8.2" font-family="JetBrains Mono, monospace">check_residuals()</text>
                 <g transform="translate(27, 66)">
-                  <rect x="0" y="14" width="12" height="10" rx="1.5" fill="#5EC4B4" fill-opacity="0.55"/>
-                  <rect x="16" y="8" width="12" height="16" rx="1.5" fill="#5EC4B4" fill-opacity="0.78"/>
-                  <rect x="32" y="2" width="12" height="22" rx="1.5" fill="#E5A95C"/>
-                  <rect x="48" y="7" width="12" height="17" rx="1.5" fill="#5EC4B4" fill-opacity="0.78"/>
-                  <rect x="64" y="13" width="12" height="11" rx="1.5" fill="#5EC4B4" fill-opacity="0.55"/>
+                  <rect x="0" y="14" width="12" height="10" rx="1.5" fill="#55BAA9" fill-opacity="0.55"/>
+                  <rect x="16" y="8" width="12" height="16" rx="1.5" fill="#55BAA9" fill-opacity="0.78"/>
+                  <rect x="32" y="2" width="12" height="22" rx="1.5" fill="#E6AA5F"/>
+                  <rect x="48" y="7" width="12" height="17" rx="1.5" fill="#55BAA9" fill-opacity="0.78"/>
+                  <rect x="64" y="13" width="12" height="11" rx="1.5" fill="#55BAA9" fill-opacity="0.55"/>
                   <text x="86" y="20" fill="#9FD7CE" font-size="7.5" font-family="JetBrains Mono, monospace">p &lt; .05</text>
                 </g>
                 <path d="M0 106 L186 106 L196 118 L-10 118 Z" fill="#2A4641"/>
@@ -1372,21 +1372,21 @@
               </g>
             </g>
 
-            <!-- Quiet Under-Desk Left Grounding Prop: Statistics Archive Box (DATA · R · SQC) -->
+            <!-- Quiet Under-Desk Left Grounding Prop: Statistics Archive Box -->
             <g transform="translate(216, 480)">
-              <rect x="0" y="10" width="136" height="58" rx="4" fill="#E2ECE8" stroke="#14534B" stroke-width="1.8"/>
+              <rect x="0" y="10" width="136" height="58" rx="4" fill="#E6ECE8" stroke="#14534B" stroke-width="1.8"/>
               <rect x="-4" y="4" width="144" height="12" rx="3" fill="#14534B"/>
-              <rect x="46" y="24" width="44" height="14" rx="3" fill="#FFFFFF" stroke="#14534B" stroke-width="1"/>
-              <text x="68" y="34" text-anchor="middle" fill="#0F221F" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">DATA · R</text>
-              <line x1="18" y1="52" x2="118" y2="52" stroke="#C87D2F" stroke-width="2" stroke-opacity="0.7"/>
+              <rect x="42" y="24" width="52" height="14" rx="3" fill="#FFFFFF" stroke="#14534B" stroke-width="1"/>
+              <text x="68" y="34" text-anchor="middle" fill="#0F221F" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">ARCHIVE</text>
+              <line x1="18" y1="52" x2="118" y2="52" stroke="#C2742A" stroke-width="2" stroke-opacity="0.7"/>
             </g>
 
-            <!-- DESK TABLETOP & LEGS -->
-            <rect x="40" y="390" width="1040" height="16" rx="5" fill="#D5B289" stroke="#A5611B" stroke-width="1.2" stroke-opacity="0.45"/>
-            <line x1="94" y1="406" x2="72" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="138" y1="406" x2="156" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="1020" y1="406" x2="1042" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="978" y1="406" x2="960" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- DESK TABLETOP & LEGS (Dark-Mode Visible Strokes) -->
+            <rect x="40" y="390" width="1040" height="16" rx="5" fill="#D5B289" stroke="#A85C19" stroke-width="1.2" stroke-opacity="0.45"/>
+            <line x1="94" y1="406" x2="72" y2="544" class="stroke-pine-900 dark:stroke-mist/45" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="138" y1="406" x2="156" y2="544" class="stroke-pine-900 dark:stroke-mist/45" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="1020" y1="406" x2="1042" y2="544" class="stroke-pine-900 dark:stroke-mist/45" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="978" y1="406" x2="960" y2="544" class="stroke-pine-900 dark:stroke-mist/45" stroke-width="3.5" stroke-linecap="round"/>
 
             <!-- STATION 5: INTERACTIVE DESK DRAWER WITH HANGING GOLD ACHIEVEMENT MEDAL (Embossed Lift!) -->
             <g id="desk-drawer-btn" class="desk-hotspot" data-desk-station="drawer" data-cursor="open awards" role="button" tabindex="0" aria-label="Station 5: Awards Medal and Certificates Drawer" transform="translate(744, 406)">
@@ -1420,7 +1420,7 @@
             </g>
 
             <!-- Soft Ground Shadow -->
-            <ellipse cx="560" cy="552" rx="460" ry="7" fill="#14534B" fill-opacity="0.09"/>
+            <ellipse cx="560" cy="552" rx="460" ry="7" class="fill-pine/10 dark:fill-verdigris/10"/>
           </svg>
 
           <!-- FLOATING KENZA-STYLE FANNED PEEK POPOVER (Fanned Cards Strictly BEHIND Foreground Card!) -->
@@ -1483,7 +1483,7 @@
               <span id="desk-bar-num" class="font-display text-3xl sm:text-4xl font-extrabold text-ochre-600 dark:text-ochre-300 shrink-0">2.1</span>
               <div class="space-y-0.5 min-w-0">
                 <div id="desk-bar-title" class="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.26em] text-pine-950 dark:text-alabaster">SELECTED PROJECTS</div>
-                <p id="desk-bar-sub" class="text-xs text-pine-900/65 dark:text-mist/65">Applied case studies in statistical quality control and data analysis</p>
+                <p id="desk-bar-sub" class="text-xs text-pine-900/65 dark:text-mist/65">Applied statistical studies and collaborative analytical work</p>
               </div>
             </div>
             <button id="desk-close-section-btn" type="button" data-cursor="close" class="inline-flex items-center gap-2.5 pl-4 pr-2 py-1.5 rounded-full border border-pine/15 dark:border-verdigris/25 bg-white dark:bg-pine-900 shadow-sm hover:border-ochre dark:hover:border-ochre-300 text-xs font-semibold text-pine-950 dark:text-alabaster transition shrink-0">
@@ -1502,136 +1502,106 @@
     <!-- ==================== 2.1 SELECTED PROJECTS + INTERACTIVE DOT CHART WALKTHROUGH ==================== -->
     <section id="projects" data-desk-panel="projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <!-- Case Study 01 Card -->
+        <!-- Case Study 01 Card (Clean Editorial Overview + 4-Stage Methodology Walkthrough, Zero Fake Project Plots) -->
         <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm space-y-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5 space-y-3">
-              <div class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster dark:bg-pine-950 p-4 space-y-3">
-                <div class="flex items-center justify-between text-[11px] font-mono-tabular text-pine-900/70 dark:text-mist/75">
-                  <span id="chart-readout">X̄ CONTROL CHART · Z-SCORE</span>
-                  <button type="button" data-open-visual="project-01" data-cursor="enlarge" class="inline-flex items-center gap-1 font-semibold text-ochre-600 dark:text-ochre-300 hover:underline">
-                    <i data-lucide="maximize-2" class="w-3 h-3"></i> Enlarge
-                  </button>
-                </div>
-                <svg id="rupiah-svg" viewBox="0 0 480 210" class="w-full h-auto rounded-lg bg-white dark:bg-pine-900 border border-pine/10 dark:border-verdigris/15 p-2" role="img" aria-label="Schematic of X-bar Control Chart limits and standardized series">
-                  <line x1="36" y1="44" x2="446" y2="44" class="stroke-ochre dark:stroke-ochre-300" stroke-width="1.5" stroke-dasharray="5 5"/>
-                  <line x1="36" y1="106" x2="446" y2="106" class="stroke-verdigris" stroke-width="2"/>
-                  <line x1="36" y1="168" x2="446" y2="168" class="stroke-ochre dark:stroke-ochre-300" stroke-width="1.5" stroke-dasharray="5 5"/>
-                  <text x="412" y="36" class="fill-ochre-600 dark:fill-ochre-300" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
-                  <text x="419" y="99" class="fill-pine dark:fill-verdigris" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
-                  <text x="412" y="185" class="fill-ochre-600 dark:fill-ochre-300" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
-                  <polyline class="stroke-pine dark:stroke-alabaster" fill="none" stroke-width="2.4" points="50,118 88,98 126,112 164,86 202,94 240,124 278,80 316,108 354,90 392,102 434,88"/>
-                  <g class="fill-verdigris stroke-pine dark:stroke-pine-950" stroke-width="1.6">
-                    <circle class="chart-pt cursor-pointer" data-period="2021 · Baseline window" cx="50" cy="118" r="4.5"/>
-                    <circle class="chart-pt cursor-pointer" data-period="2022 · Standardized shift" cx="126" cy="112" r="4.5"/>
-                    <circle class="chart-pt cursor-pointer" data-period="2023 · Within UCL/LCL" cx="202" cy="94" r="4.5"/>
-                    <circle class="chart-pt cursor-pointer" data-period="2024 · Relative stability" cx="278" cy="80" r="4.5"/>
-                    <circle class="chart-pt cursor-pointer" data-period="2025 · Peer benchmark" cx="354" cy="90" r="4.5"/>
-                    <circle class="chart-pt cursor-pointer" data-period="Apr 2026 · 61st period" cx="434" cy="88" r="4.5"/>
-                  </g>
-                  <text x="36" y="198" class="fill-pine-600 dark:fill-mist" font-size="10" font-family="JetBrains Mono, monospace">Hover points · Apr 2021 — Apr 2026 (155 Currencies)</text>
-                </svg>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 space-y-4">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3 text-xs">
                 <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">01</span>
-                <span class="text-pine-900/70 dark:text-mist/70">Statistical quality control · 2026</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-verdigris/20 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-semibold">Published Research Project</span>
+                <span class="text-pine-900/70 dark:text-mist/70">Statistical Quality Control · 2026</span>
               </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">
-                Rupiah Performance Against 155 Global Currencies Using an X̄ Control Chart
-              </h3>
-              <p class="text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Standardized five years of monthly exchange rates across 155 currencies (April 2021 – April 2026) with Z-scores and monitored relative stability under X̄ Control Chart limits.
-              </p>
-
-              <!-- Kenza-inspired Spec Table -->
-              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs">
-                <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/60 dark:text-mist/60">Scope</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">155 currencies · 61 mos</dd>
-                </div>
-                <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/60 dark:text-mist/60">Method</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">Z-Score + X̄ Chart</dd>
-                </div>
-                <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/60 dark:text-mist/60">Tools</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">R, Microsoft Excel</dd>
-                </div>
-                <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/60 dark:text-mist/60">Output</dt>
-                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">BIAStatistics &amp; SNSA V</dd>
-                </div>
-              </dl>
-
-              <div class="flex flex-wrap items-center gap-2.5 pt-2">
-                <button type="button" data-method-note="proj-rupiah" data-cursor="open notes" class="method-note-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-method-note="proj-rupiah" data-cursor="open notes" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
                   Method notes
                 </button>
-                <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
+                <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
                   <span>Read article</span>
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
               </div>
             </div>
+
+            <div class="space-y-2.5 max-w-3xl">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">
+                Rupiah Performance Against 155 Global Currencies Using an X̄ Control Chart
+              </h3>
+              <p class="text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                With four co-authors at Unpad, I analyzed five years of monthly exchange rates across 155 currencies (April 2021 – April 2026). We standardized each series using Z-scores so currencies with different nominal units could be compared fairly, then checked the Rupiah's stability against global peers using X̄ Control Chart limits.
+              </p>
+            </div>
+
+            <!-- Study Metadata Strip -->
+            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Dataset</dt>
+                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">155 currencies · 61 months</dd>
+              </div>
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Method</dt>
+                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">Z-Score + X̄ Control Chart</dd>
+              </div>
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Tools Used</dt>
+                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">R, Microsoft Excel</dd>
+              </div>
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Published In</dt>
+                <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">BIAStatistics &amp; SNSA V</dd>
+              </div>
+            </dl>
           </div>
 
-          <!-- Interactive Dot-on-Chart Statistical Walkthrough (Exact Reference "Walk through" Split Card!) -->
+          <!-- Interactive 4-Stage Methodology Walkthrough -->
           <div class="pt-6 border-t border-pine/15 dark:border-verdigris/15 space-y-4">
             <div class="flex flex-wrap items-baseline gap-2">
-              <h4 class="font-display text-sm sm:text-base font-extrabold text-ochre-700 dark:text-ochre-300">Walk through the X̄ Control Chart</h4>
-              <span class="text-xs text-pine-900/60 dark:text-mist/60">· tap a dot to inspect each stage</span>
+              <h4 class="font-display text-sm sm:text-base font-extrabold text-ochre-700 dark:text-ochre-300">Walk through the workflow</h4>
+              <span class="text-xs text-pine-900/60 dark:text-mist/60">· click a numbered node to inspect each step</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <!-- Left Floating Rounded Card: Interactive Statistical Pipeline Diagram With Clickable Dots -->
+              <!-- Left Floating Rounded Card: Conceptual 4-Step Process Diagram -->
               <div class="lg:col-span-5 relative rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 p-5 shadow-md flex flex-col justify-between min-h-[270px]">
                 <div class="flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/55 dark:text-mist/60">
-                  <span>Z-STANDARDIZED SERIES</span>
+                  <span>METHODOLOGY DIAGRAM</span>
                   <span>4 STAGES</span>
                 </div>
 
                 <!-- Interactive Diagram Canvas With Positioned Clickable Dots -->
                 <div class="relative w-full aspect-[4/3] my-2">
                   <svg viewBox="0 0 320 220" class="w-full h-full" fill="none" aria-hidden="true">
-                    <!-- Soft Vertical Stage Columns -->
                     <line x1="48" y1="22" x2="48" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
                     <line x1="124" y1="22" x2="124" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
                     <line x1="200" y1="22" x2="200" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
                     <line x1="276" y1="22" x2="276" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
-                    <!-- Control Limit Horizontal Guides -->
-                    <line x1="18" y1="46" x2="304" y2="46" stroke="#C87D2F" stroke-width="1.5" stroke-dasharray="5 5"/>
-                    <line x1="18" y1="112" x2="304" y2="112" stroke="#5EC4B4" stroke-width="2"/>
-                    <line x1="18" y1="176" x2="304" y2="176" stroke="#C87D2F" stroke-width="1.5" stroke-dasharray="5 5"/>
-                    <text x="278" y="39" fill="#B86B21" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
-                    <text x="284" y="105" fill="#14534B" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
-                    <text x="278" y="191" fill="#B86B21" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
-                    <!-- Soft Bell Curve Distribution Backdrop -->
-                    <path d="M24 176 C 85 176, 118 52, 162 52 C 206 52, 239 176, 300 176" fill="rgba(94,196,180,0.08)" stroke="rgba(20,83,75,0.22)" stroke-width="1.4"/>
-                    <!-- Control Series Path -->
-                    <polyline class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.4" points="48,142 124,96 200,72 276,104"/>
+                    <line x1="18" y1="46" x2="304" y2="46" stroke="#C2742A" stroke-width="1.4" stroke-dasharray="5 5"/>
+                    <line x1="18" y1="112" x2="304" y2="112" stroke="#55BAA9" stroke-width="1.8"/>
+                    <line x1="18" y1="176" x2="304" y2="176" stroke="#C2742A" stroke-width="1.4" stroke-dasharray="5 5"/>
+                    <text x="278" y="39" class="fill-ochre-600 dark:fill-ochre-300" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
+                    <text x="284" y="105" class="fill-pine dark:fill-verdigris" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
+                    <text x="278" y="191" class="fill-ochre-600 dark:fill-ochre-300" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
+                    <path d="M24 176 C 85 176, 118 52, 162 52 C 206 52, 239 176, 300 176" fill="rgba(85,186,169,0.08)" stroke="rgba(20,83,75,0.2)" stroke-width="1.3"/>
+                    <polyline class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2" points="48,142 124,96 200,72 276,104"/>
                   </svg>
 
                   <!-- Floating Active Step Label Pill Directly Over Selected Dot -->
-                  <div id="pipe-dot-label" style="left: 15%; top: 52%;" class="pointer-events-none absolute -translate-x-1/2 -translate-y-full px-3 py-1 rounded-full bg-white dark:bg-pine-900 border border-pine/20 dark:border-verdigris/30 shadow-md text-[11px] font-display font-bold text-pine-950 dark:text-alabaster whitespace-nowrap transition-all duration-300 z-10">
-                    Data Ingestion
+                  <div id="pipe-dot-label" style="left: 22%; top: 52%;" class="pointer-events-none absolute -translate-x-1/2 -translate-y-full px-3 py-1 rounded-full bg-white dark:bg-pine-900 border border-pine/20 dark:border-verdigris/30 shadow-md text-[11px] font-display font-bold text-pine-950 dark:text-alabaster whitespace-nowrap transition-all duration-300 z-10">
+                    Data Scope
                   </div>
 
-                  <!-- 4 Interactive Circular Dots Placed Directly On Chart Nodes -->
-                  <button type="button" data-pipe="0" data-dot-x="15%" data-dot-y="64.5%" data-dot-name="Data Ingestion" data-cursor="step in" aria-label="Step 1: Data Ingestion" style="left: 15%; top: 64.5%;" class="pipe-node chart-dot-btn active absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">1</button>
-                  <button type="button" data-pipe="1" data-dot-x="38.8%" data-dot-y="43.6%" data-dot-name="Z-Score Scaling" data-cursor="step in" aria-label="Step 2: Z-Score Scaling" style="left: 38.8%; top: 43.6%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">2</button>
-                  <button type="button" data-pipe="2" data-dot-x="62.5%" data-dot-y="32.7%" data-dot-name="X̄ Control Limits" data-cursor="step in" aria-label="Step 3: X-bar Control Limits" style="left: 62.5%; top: 32.7%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">3</button>
-                  <button type="button" data-pipe="3" data-dot-x="86.2%" data-dot-y="47.3%" data-dot-name="Published Benchmark" data-cursor="step in" aria-label="Step 4: Published Benchmark" style="left: 86.2%; top: 47.3%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">4</button>
+                  <!-- 4 Interactive Circular Dots -->
+                  <button type="button" data-pipe="0" data-dot-x="15%" data-dot-y="64.5%" data-dot-name="Data Scope" data-cursor="step 1" aria-label="Step 1: Data Scope" style="left: 15%; top: 64.5%;" class="pipe-node chart-dot-btn active absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">1</button>
+                  <button type="button" data-pipe="1" data-dot-x="38.8%" data-dot-y="43.6%" data-dot-name="Z-Score Scaling" data-cursor="step 2" aria-label="Step 2: Z-Score Scaling" style="left: 38.8%; top: 43.6%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">2</button>
+                  <button type="button" data-pipe="2" data-dot-x="62.5%" data-dot-y="32.7%" data-dot-name="Control Limits" data-cursor="step 3" aria-label="Step 3: Control Limits" style="left: 62.5%; top: 32.7%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">3</button>
+                  <button type="button" data-pipe="3" data-dot-x="86.2%" data-dot-y="47.3%" data-dot-name="Publication" data-cursor="step 4" aria-label="Step 4: Publication" style="left: 86.2%; top: 47.3%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 dark:bg-pine-800 border-2 border-white dark:border-verdigris/50 shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">4</button>
                 </div>
 
                 <div class="flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/55 dark:text-mist/55 pt-1 border-t border-pine/10 dark:border-verdigris/15">
-                  <span>01 Scope</span><span>02 Scale</span><span>03 SQC</span><span>04 Output</span>
+                  <span>01 Scope</span><span>02 Scale</span><span>03 Chart</span><span>04 Output</span>
                 </div>
               </div>
 
-              <!-- Right Synchronized Stage Card (Exact Reference Split-View Proportion + Dark Pill CTA!) -->
+              <!-- Right Synchronized Stage Card -->
               <div class="lg:col-span-7 flex flex-col justify-between gap-5 rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/70 p-6 sm:p-7">
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1642,7 +1612,7 @@
                     155 Global Currencies (Apr 2021 – Apr 2026)
                   </h4>
                   <p id="pipe-desc" class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                    Collected and aligned 61 monthly exchange-rate observations across 155 global currencies to establish an apples-to-apples longitudinal sample without selective peer filtering.
+                    Gathered 61 monthly exchange-rate observations across 155 currencies so the Rupiah could be evaluated against a broad global baseline rather than a handful of selected peers.
                   </p>
                   <div class="pt-2">
                     <span id="pipe-formula" class="inline-block font-mono-tabular text-xs px-3 py-1.5 rounded-lg bg-white dark:bg-pine-900 border border-pine/15 dark:border-verdigris/20 text-pine dark:text-verdigris">
@@ -1661,13 +1631,61 @@
           </div>
         </article>
 
+        <!-- Case Study 02 Card (Real Book Visual: Statistical Quality Control Applied Cases) -->
+        <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4 flex justify-center">
+              <button type="button" data-open-pub-cover="1" data-cursor="enlarge" aria-label="Enlarge cover of Statistical Quality Control book" class="group relative w-full max-w-[230px] aspect-[3/4] rounded-xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#2B1B11] shadow-md hover:border-ochre transition">
+                <img src="certificates/sqc-book-cover.jpg" alt="Cover of Statistical Quality Control collaborative book" class="w-full h-full object-contain p-2 transition duration-300 group-hover:scale-[1.03]" />
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded bg-pine-950/85 text-[10px] font-semibold text-alabaster">Enlarge</span>
+              </button>
+            </div>
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">02</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-mist dark:bg-pine-800 text-pine-950 dark:text-mist font-semibold">Collaborative Book Project</span>
+                <span class="text-pine-900/70 dark:text-mist/70">Statistical Quality Control · 2025</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">
+                Statistical Quality Control — 5 Applied Non-Manufacturing Cases &amp; 6 Chapters
+              </h3>
+              <p class="text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                Co-authored a 107-page applied textbook with Prof. Yuyun Hidayat and 15 fellow Statistics students at Unpad. The book applies control charts beyond factory floors—covering five real-world case studies alongside chapters on X̄/R, attribute charts, process capability (Cp, Cpk, Gage R&amp;R), and multivariate control charts (Hotelling T², MEWMA, MCUSUM).
+              </p>
+              <dl class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs">
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Format</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">107 pages · 6 chapters</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Team</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">17 authors · Unpad</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Scope</dt>
+                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">Univariate &amp; Multivariate SPC</dd>
+                </div>
+              </dl>
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <button type="button" data-method-note="pub-sqc-book" data-cursor="open notes" class="method-note-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                  Chapter overview
+                </button>
+                <a href="certificates/statistical-quality-control.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
+                  <span>Read book (PDF)</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Clean Empty Slot for Upcoming Selected Projects -->
         <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/60 dark:bg-pine-900/40 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="font-mono-tabular text-xs font-semibold text-ochre-600 dark:text-ochre-300">02 · Upcoming</div>
-            <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Additional data analysis case studies</h3>
+            <div class="font-mono-tabular text-xs font-semibold text-ochre-600 dark:text-ochre-300">03 · Upcoming</div>
+            <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Next data analysis case studies</h3>
             <p class="text-xs sm:text-sm text-pine-900/70 dark:text-mist/70 max-w-xl">
-              Reserved for upcoming R, Python, SQL, and dashboard case studies once documentation and visuals are ready.
+              Space reserved for upcoming modeling, dashboard, and exploratory analysis write-ups as documentation and real project screenshots are added.
             </p>
           </div>
           <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold text-pine dark:text-verdigris hover:underline underline-offset-4">View GitHub ↗</a>
@@ -1701,7 +1719,7 @@
                 </div>
                 <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Personal Portfolio Website</h3>
                 <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                  Static GitHub Pages studio portfolio built with HTML, CSS, SVG, and JavaScript featuring interactive desk navigation, flippable ID card, and live GitHub sync.
+                  Built and maintain this static GitHub Pages site from scratch—including the custom interactive desk, 3D lanyard card, and live repository sync.
                 </p>
                 <div class="flex flex-wrap gap-1.5 pt-1">
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">HTML</span>
@@ -1785,7 +1803,7 @@
               </p>
               <p class="text-xs italic text-pine dark:text-verdigris/90">BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70 · Universitas Padjadjaran</p>
               <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed max-w-2xl">
-                Analyzed monthly exchange rates across 155 currencies (April 2021 – April 2026) using Z-score standardization and X̄ Control Charts to evaluate the Rupiah's position and stability.
+                Analyzed five years of monthly exchange rates across 155 global currencies (April 2021 – April 2026), applying Z-score standardization and X̄ Control Charts to evaluate the Rupiah's relative position and stability.
               </p>
               <div class="flex flex-wrap items-center gap-2 pt-2">
                 <button type="button" data-method-note="pub-biastat" class="method-note-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Method notes</button>
@@ -1796,14 +1814,19 @@
               </div>
             </div>
             <div class="md:col-span-3 flex md:justify-end">
-              <div class="surface-card w-full max-w-[180px] aspect-[3/4] rounded-xl border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 p-4 flex flex-col justify-between">
-                <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ochre-600 dark:text-ochre-300">BIAStatistics · 2026</div>
-                <div class="space-y-1">
-                  <div class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">Vol. 6 No. 2</div>
-                  <div class="text-[11px] text-pine-900/75 dark:text-mist/75">pp. 63–70 · Special Issue</div>
+              <dl class="w-full max-w-[200px] rounded-xl border border-pine/15 dark:border-verdigris/20 bg-white/90 dark:bg-pine-900 p-4 space-y-2.5 text-xs">
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-ochre-600 dark:text-ochre-300">Journal</dt>
+                  <dd class="font-display font-bold text-pine-950 dark:text-alabaster">BIAStatistics</dd>
                 </div>
-                <div class="text-[10px] font-mono-tabular text-pine-900/60 dark:text-mist/60 border-t border-pine/10 dark:border-verdigris/15 pt-2">Unpad Statistics</div>
-              </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Issue &amp; Pages</dt>
+                  <dd class="font-medium text-pine-900/85 dark:text-mist/85">Vol. 6 No. 2 · pp. 63–70</dd>
+                </div>
+                <div class="pt-2 border-t border-pine/10 dark:border-verdigris/15 font-mono-tabular text-[10px] text-pine-900/60 dark:text-mist/60">
+                  Unpad Statistics · 2026
+                </div>
+              </dl>
             </div>
           </li>
 
@@ -1823,7 +1846,7 @@
               </p>
               <p class="text-xs italic text-pine dark:text-verdigris/90">Department of Statistics, Universitas Padjadjaran</p>
               <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed max-w-2xl">
-                Co-authored applied e-book covering five non-manufacturing control chart case studies and six chapters: SPC &amp; OCAP, X̄ &amp; R charts, attribute charts (NP/P/C/U/D), process &amp; measurement capability (Cp, Cpk, Gage R&amp;R), advanced SPC, and multivariate quality control (Hotelling T², MEWMA, MCUSUM).
+                Co-authored an applied statistics book featuring five non-manufacturing control chart cases and six textbook chapters—from SPC &amp; OCAP and univariate/attribute charts to process capability (Cp, Cpk, Gage R&amp;R) and multivariate control charts (Hotelling T², MEWMA, MCUSUM).
               </p>
               <div class="flex flex-wrap items-center gap-2 pt-2">
                 <button type="button" data-method-note="pub-sqc-book" class="method-note-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Method notes</button>
@@ -1857,7 +1880,7 @@
               </p>
               <p class="text-xs italic text-pine dark:text-verdigris/90">Department of Statistics, FMIPA Universitas Padjadjaran · 2026</p>
               <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed max-w-2xl">
-                Presented the Rupiah global currency X̄ Control Chart study at the fifth Seminar Nasional Statistika Aktuaria (SNSA V) hosted by Universitas Padjadjaran.
+                Presented our 155-currency Rupiah X̄ Control Chart study at the fifth Seminar Nasional Statistika Aktuaria (SNSA V) hosted by Universitas Padjadjaran.
               </p>
               <div class="flex flex-wrap items-center gap-2 pt-2">
                 <button type="button" data-method-note="pub-snsa" class="method-note-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Method notes</button>
@@ -1868,14 +1891,19 @@
               </div>
             </div>
             <div class="md:col-span-3 flex md:justify-end">
-              <div class="surface-card w-full max-w-[180px] aspect-[3/4] rounded-xl border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 p-4 flex flex-col justify-between">
-                <div class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ochre-600 dark:text-ochre-300">Conference · 2026</div>
-                <div class="space-y-1">
-                  <div class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">SNSA V</div>
-                  <div class="text-[11px] text-pine-900/75 dark:text-mist/75">Seminar Nasional Statistika Aktuaria</div>
+              <dl class="w-full max-w-[200px] rounded-xl border border-pine/15 dark:border-verdigris/20 bg-white/90 dark:bg-pine-900 p-4 space-y-2.5 text-xs">
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-ochre-600 dark:text-ochre-300">Conference</dt>
+                  <dd class="font-display font-bold text-pine-950 dark:text-alabaster">SNSA V</dd>
                 </div>
-                <div class="text-[10px] font-mono-tabular text-pine-900/60 dark:text-mist/60 border-t border-pine/10 dark:border-verdigris/15 pt-2">FMIPA Unpad</div>
-              </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Host</dt>
+                  <dd class="font-medium text-pine-900/85 dark:text-mist/85">FMIPA Universitas Padjadjaran</dd>
+                </div>
+                <div class="pt-2 border-t border-pine/10 dark:border-verdigris/15 font-mono-tabular text-[10px] text-pine-900/60 dark:text-mist/60">
+                  Proceedings · 2026
+                </div>
+              </dl>
             </div>
           </li>
         </ol>
@@ -1930,7 +1958,7 @@
                 </span>
               </button>
               <div class="exp-body mt-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Guided undergraduate students in applying parametric methods, hypothesis testing, and data analysis using Excel—including troubleshooting spreadsheets, interpreting outputs, and helping prepare practicum materials and assessments.
+                Help undergraduate students work through parametric inference and hypothesis testing in Excel—debugging formulas during lab sessions, walking through output interpretation, and helping prepare weekly practicum exercises.
               </div>
             </article>
 
@@ -1948,7 +1976,7 @@
                 </span>
               </button>
               <div class="exp-body hidden mt-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Facilitated practicum sessions using Excel and R for data exploration, visualization, and interpretation—providing code troubleshooting and assisting with practical materials and assessments.
+                Ran weekly practicum sessions in Excel and R covering data cleaning, exploratory plots, and summary interpretation. Helped students fix script errors and supported grading and module prep.
               </div>
             </article>
 
@@ -1966,7 +1994,7 @@
                 </span>
               </button>
               <div class="exp-body hidden mt-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Conducted primary data collection through structured community satisfaction surveys at Rumah Sakit Hasan Sadikin—administering survey instruments, verifying response completeness and consistency, and documenting feedback for service evaluation.
+                Collected on-site patient and visitor feedback at RS Hasan Sadikin using structured questionnaires, checking every response for completeness and consistency before handing the dataset over for hospital service evaluation.
               </div>
             </article>
           </div>
@@ -2017,7 +2045,7 @@
               </div>
               <div class="space-y-1">
                 <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">MIPA Bersatu — FMIPA Unpad</h4>
-                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Formulated the concept and operational framework and coordinated technical preparations for faculty orientation.</p>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Planned the faculty orientation rundown and coordinated logistics across committees for incoming FMIPA students.</p>
               </div>
             </article>
 
@@ -2028,7 +2056,7 @@
               </div>
               <div class="space-y-1">
                 <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Studi Pengenalan Lingkungan</h4>
-                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Developed the orientation framework and supervised division coordination for incoming Statistics students.</p>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Shaped the orientation curriculum and supervised committee divisions welcoming new Statistics cohorts.</p>
               </div>
             </article>
 
@@ -2039,7 +2067,7 @@
               </div>
               <div class="space-y-1">
                 <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">BE Himasta FMIPA Unpad</h4>
-                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Facilitated onboarding for incoming Statistics students and leadership regeneration programs.</p>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Helped onboard first-year Statistics students and run internal leadership mentoring sessions.</p>
               </div>
             </article>
 
@@ -2050,7 +2078,7 @@
               </div>
               <div class="space-y-1">
                 <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">P2U | MATRIKS — Unpad</h4>
-                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Coordinated an 88-member committee executing the student association general election under governance rules.</p>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">Led an 88-member election committee overseeing the Himasta student association general election.</p>
               </div>
             </article>
 
@@ -2061,7 +2089,7 @@
                   <span class="font-mono-tabular text-pine-900/60 dark:text-mist/60">Nov 2025</span>
                 </div>
                 <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Webinar Nasional Statistika — Applied AI</h4>
-                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed max-w-xl">Organized event flow and managed real-time Zoom broadcasting for 700+ attendees.</p>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed max-w-xl">Managed the session rundown and live Zoom broadcast for over 700 participants nationwide.</p>
               </div>
               <div class="font-display text-2xl sm:text-3xl font-extrabold text-pine dark:text-verdigris shrink-0">700+</div>
             </article>
@@ -2134,7 +2162,7 @@
         </h2>
 
         <p class="text-sm sm:text-base text-pine-900/75 dark:text-mist/80 max-w-md mx-auto leading-relaxed">
-          Open to data analysis internships, statistical research collaborations, and applied quantitative projects.
+          Open to data analysis internships, research collaborations, or quantitative projects. Feel free to reach out.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -2185,7 +2213,7 @@
 
   <!-- Modal 1: Method Notes Dialog -->
   <div id="notes-modal" role="dialog" aria-modal="true" aria-labelledby="notes-modal-title" class="hidden fixed inset-0 z-50 bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 p-6 shadow-2xl space-y-4">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <span id="notes-modal-label" class="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-ochre-600 dark:text-ochre-300">Method Notes</span>
@@ -2206,7 +2234,7 @@
 
   <!-- Modal 2: Proof / Image Enlarge Dialog -->
   <div id="proof-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cert-title" class="hidden fixed inset-0 z-50 bg-pine-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xl rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 p-6 shadow-2xl space-y-4">
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 p-6 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <span id="modal-cert-badge" class="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-ochre-600 dark:text-ochre-300">PROOF</span>
@@ -2220,7 +2248,6 @@
       <div id="modal-cert-img-wrap" class="hidden rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white">
         <img id="modal-cert-img" src="" alt="Document preview" class="w-full h-auto max-h-[60vh] object-contain" />
       </div>
-      <div id="modal-svg-wrap" class="hidden rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-alabaster dark:bg-pine-950 p-4"></div>
       <p id="modal-cert-desc" class="text-xs sm:text-sm text-pine-900/85 dark:text-mist/85 leading-relaxed"></p>
       <div class="flex items-center justify-between gap-3 pt-3 border-t border-pine/10 dark:border-verdigris/15">
         <span id="modal-cert-file-hint" class="font-mono-tabular text-[11px] text-pine-900/70 dark:text-mist/70 truncate"></span>
@@ -2244,45 +2271,45 @@
     const GITHUB_USERNAME = 'Muhamad-Fadhli-Alfarizi';
 
     const SKILL_PROOFS = {
-      r: { name: 'R & RStudio:', desc: ' Used for data standardization and X̄ Control Chart modeling across 155 currencies (BIAStatistics, 2026) and undergraduate EDA lab sessions at Unpad.', href: '#publications' },
-      python: { name: 'Python:', desc: ' Applied across data exploration, prediction, and clustering exercises during the 16-course MySkill Data Analysis specialization.', href: '#certificates' },
-      sql: { name: 'SQL:', desc: ' Used for relational querying and structured dataset preparation in coursework and analytics exercises.', href: '#certificates' },
-      excel: { name: 'Microsoft Office / Excel:', desc: ' Core tool for assisting Parametric Statistical Method & EDA practicums at Unpad and verifying control chart tables.', href: '#experience' },
-      sqc: { name: 'Statistical Quality Control:', desc: ' Primary method in the BIAStatistics (2026) Rupiah paper and covered across 6 chapters of the co-authored Statistical Quality Control book.', href: '#publications' },
-      eda: { name: 'Exploratory Data Analysis:', desc: ' Assisted undergraduate EDA practicum cohorts (Feb–Jul 2026) and completed the MySkill Data Analysis specialization.', href: '#experience' },
-      parametric: { name: 'Parametric Methods:', desc: ' Lab Teaching Assistant at Unpad (Aug 2026 – Present) covering hypothesis testing and parametric inference in Excel.', href: '#experience' },
+      r: { name: 'R & RStudio:', desc: ' Used to standardize 155 currency series and run X̄ Control Chart modeling for our BIAStatistics (2026) paper, plus weekly undergraduate EDA labs at Unpad.', href: '#publications' },
+      python: { name: 'Python:', desc: ' Used across exploratory analysis, clustering, and prediction exercises in the 16-course MySkill Data Analysis specialization.', href: '#certificates' },
+      sql: { name: 'SQL:', desc: ' Used for querying and preparing structured tables across coursework and analytics exercises.', href: '#certificates' },
+      excel: { name: 'Microsoft Office / Excel:', desc: ' Main tool for teaching Parametric Statistical Method and EDA practicums at Unpad, and double-checking control chart tables.', href: '#experience' },
+      sqc: { name: 'Statistical Quality Control:', desc: ' Core method in the BIAStatistics (2026) Rupiah paper and covered across six chapters of our co-authored Statistical Quality Control book.', href: '#projects' },
+      eda: { name: 'Exploratory Data Analysis:', desc: ' Guided undergraduate EDA lab cohorts (Feb–Jul 2026) and completed the MySkill Data Analysis track.', href: '#experience' },
+      parametric: { name: 'Parametric Methods:', desc: ' Currently Lab Teaching Assistant at Unpad (Aug 2026 – Present), walking students through hypothesis testing and inference in Excel.', href: '#experience' },
       multivariate: { name: 'Multivariate Analysis:', desc: ' Covered Hotelling T², PCA-based T², MEWMA, and MCUSUM in Chapter 6 of Statistical Quality Control alongside coursework.', href: '#publications' },
-      timeseries: { name: 'Time Series:', desc: ' Analyzed 61 monthly exchange-rate periods (April 2021 – April 2026) across 155 currencies.', href: '#projects' },
-      survey: { name: 'Field Surveys:', desc: ' Administered structured primary community satisfaction surveys at RS Hasan Sadikin (RSHS) Bandung in June 2026.', href: '#experience' },
-      web: { name: 'HTML · CSS · JS & Git:', desc: ' Designed and maintain this static GitHub Pages portfolio with custom SVG workspace, 3D ID card, and live GitHub API sync.', href: '#more-projects' }
+      timeseries: { name: 'Time Series:', desc: ' Tracked 61 monthly exchange-rate periods (April 2021 – April 2026) across 155 currencies.', href: '#projects' },
+      survey: { name: 'Field Surveys:', desc: ' Collected and verified on-site patient and visitor satisfaction surveys at RS Hasan Sadikin (RSHS) Bandung in June 2026.', href: '#experience' },
+      web: { name: 'HTML · CSS · JS & Git:', desc: ' Built and maintain this static GitHub Pages site, including the interactive desk, 3D lanyard card, and live repository sync.', href: '#more-projects' }
     };
 
     const PIPELINE_STEPS = [
       {
         tag: 'STEP 01 · DATASET SCOPE',
         title: '155 Global Currencies (Apr 2021 – Apr 2026)',
-        desc: 'Collected and aligned 61 monthly exchange-rate observations across 155 global currencies to establish an apples-to-apples longitudinal sample without selective peer filtering.',
+        desc: 'Gathered 61 monthly exchange-rate observations across 155 currencies so the Rupiah could be evaluated against a broad global baseline rather than a handful of selected peers.',
         formula: 'N = 155 currencies × 61 months',
         tool: 'R · Excel'
       },
       {
         tag: 'STEP 02 · STANDARDIZATION',
         title: 'Cross-Currency Z-Score Transformation',
-        desc: 'Because nominal currency rates vary by orders of magnitude, each series was standardized via Z-scores so cross-currency relative position could be evaluated on one dimensionless scale.',
+        desc: 'Nominal exchange rates sit on very different scales—from a few units per USD to tens of thousands. Converting each currency into Z-scores puts every series on one comparable scale.',
         formula: 'Z_it = (X_it − X̄_i) / s_i',
         tool: 'R (scale)'
       },
       {
-        tag: 'STEP 03 · STATISTICAL QUALITY CONTROL',
+        tag: 'STEP 03 · CONTROL LIMITS',
         title: 'X̄ Control Chart Limits (UCL · CL · LCL)',
-        desc: 'Applied X̄ Control Chart principles to define upper and lower statistical control limits, distinguishing common-cause macroeconomic fluctuation from statistically unusual shifts.',
+        desc: 'Computed upper and lower X̄ Control Chart limits to separate ordinary month-to-month market movement from shifts large enough to stand out statistically.',
         formula: 'CL = X̿  |  UCL/LCL = X̿ ± A₂ R̄',
-        tool: 'SQC · R & Excel'
+        tool: 'R · Excel'
       },
       {
         tag: 'STEP 04 · RESEARCH OUTPUT',
-        title: 'Peer-Reviewed Journal & Conference Presentation',
-        desc: 'Compiled results into a reproducible five-year Rupiah stability benchmark, published in BIAStatistics Special Issue Vol. 6 No. 2 (pp. 63–70) and presented at SNSA V 2026.',
+        title: 'Journal Article & Conference Talk',
+        desc: 'Compiled the full five-year findings into a co-authored article published in BIAStatistics Special Issue Vol. 6 No. 2 (pp. 63–70) and presented the study at SNSA V 2026.',
         formula: 'BIAStatistics 6(2), 63–70 · SNSA V',
         tool: 'Published Aug 2026'
       }
@@ -2299,21 +2326,21 @@
         label: 'Project Method Notes · 01',
         title: 'Rupiah Exchange-Rate X̄ Control Chart Study',
         items: [
-          ['Data scope', 'Monthly exchange rates for 155 global currencies spanning April 2021 to April 2026 (61 monthly periods).'],
-          ['Preprocessing', 'Each currency series was standardized via Z-scores to place currencies with different nominal scales onto a comparable basis.'],
-          ['Statistical method', 'Constructed X̄ Control Charts (UCL, CL, LCL) to evaluate whether the Indonesian Rupiah remained within statistical control relative to global peers.'],
+          ['Data scope', 'Monthly exchange rates for 155 global currencies from April 2021 to April 2026 (61 monthly observations each).'],
+          ['Preprocessing', 'Standardized each currency series with Z-scores so nominal rates on different scales could be compared directly.'],
+          ['Method', 'Applied X̄ Control Chart limits (UCL, CL, LCL) to test whether the Rupiah stayed within statistical control relative to global currencies.'],
           ['Tools', 'R for data preparation and calculations; Microsoft Excel for verification tables.']
         ],
         link: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
         linkLabel: 'Read published article'
       },
       'pub-biastat': {
-        label: 'Publication Method Notes · 01',
+        label: 'Publication Notes · 01',
         title: 'BIAStatistics Special Issue, Vol. 6 No. 2 (2026)',
         items: [
           ['Venue', 'BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70, published 10 August 2026.'],
-          ['Role', 'Co-author alongside Prof. Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, and Febrianggi Caesar Immanuel.'],
-          ['Core approach', 'Standardized cross-currency comparison combined with X̄ Control Chart limits over five years of monthly data (155 currencies).']
+          ['Co-authors', 'Prof. Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, and Muhamad Fadhli Alfarizi.'],
+          ['Summary', 'Five-year cross-currency comparison combining Z-score standardization with X̄ Control Chart limits across 155 currencies.']
         ],
         link: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
         linkLabel: 'Open journal article'
@@ -2322,9 +2349,9 @@
         label: 'Book Overview · 02',
         title: 'Statistical Quality Control (2025)',
         items: [
-          ['Structure', '107 pages total: 5 applied non-manufacturing case studies and 6 structured textbook chapters with worked examples and exercises.'],
-          ['Chapters covered', 'Ch. 1 SPC & OCAP · Ch. 2 X̄ & R Charts · Ch. 3 Attribute Charts (NP, P, C, U, D) · Ch. 4 Process & Measurement Capability (Cp, Cpk, Gage R&R) · Ch. 5 Short Run, Autocorrelated & Cuscore SPC · Ch. 6 Multivariate QC (Hotelling T², MEWMA, MCUSUM).'],
-          ['Collaboration', 'Compiled with Prof. Yuyun Hidayat and 15 fellow Statistics students at Universitas Padjadjaran.']
+          ['Contents', '107 pages total: 5 applied non-manufacturing control chart cases followed by 6 chapters with worked examples and exercises.'],
+          ['Chapters', 'Ch. 1 SPC & OCAP · Ch. 2 X̄ & R Charts · Ch. 3 Attribute Charts (NP, P, C, U, D) · Ch. 4 Process & Measurement Capability (Cp, Cpk, Gage R&R) · Ch. 5 Short Run, Autocorrelated & Cuscore SPC · Ch. 6 Multivariate QC (Hotelling T², MEWMA, MCUSUM).'],
+          ['Authors', 'Written collaboratively with Prof. Yuyun Hidayat and 15 fellow Statistics students at Universitas Padjadjaran.']
         ],
         link: 'certificates/statistical-quality-control.pdf',
         linkLabel: 'Open book PDF'
@@ -2334,7 +2361,7 @@
         title: 'Seminar Nasional Statistika Aktuaria V (SNSA V 2026)',
         items: [
           ['Host', 'Department of Statistics, FMIPA Universitas Padjadjaran (2026).'],
-          ['Contribution', 'Co-authored and presented findings from the 155-currency Rupiah X̄ Control Chart research study.']
+          ['Presentation', 'Co-authored and presented results from the 155-currency Rupiah X̄ Control Chart study.']
         ],
         link: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
         linkLabel: 'View special issue'
@@ -2346,8 +2373,8 @@
         badge: 'Award · 2025',
         title: 'Putra Himpunan Mahasiswa Statistika Intelegensia',
         org: 'Himasta FMIPA Universitas Padjadjaran · 2025',
-        desc: 'Selected as Putra Himasta Intelegensia representing the Statistics student community at FMIPA Universitas Padjadjaran.',
-        image: 'certificates/putra-himasta-2025.jpg',
+        desc: 'Named Putra Himasta Intelegensia 2025, representing the Statistics student community at FMIPA Universitas Padjadjaran.',
+        image: '',
         pdf: '',
         hint: 'Awarding · FMIPA Unpad'
       },
@@ -2355,8 +2382,8 @@
         badge: 'Delegation · 2022 & 2023',
         title: 'Delegate, National Science Olympiad (OSN) — Economics',
         org: 'SMA PKP Jakarta Islamic School · 2022 & 2023',
-        desc: 'Represented SMA PKP Jakarta Islamic School as an official delegate in the National Science Olympiad (OSN) in Economics for two consecutive years.',
-        image: 'certificates/osn-economics.jpg',
+        desc: 'Selected for two consecutive years to represent SMA PKP Jakarta Islamic School in the National Science Olympiad (OSN) in Economics.',
+        image: '',
         pdf: '',
         hint: 'National Delegation · 2022 & 2023'
       }
@@ -2368,7 +2395,7 @@
         title: 'Data Analysis — Skill Specialization',
         org: 'MySkill · 16 Courses · 16 Hours',
         credentialId: 'MS-20261005-lAR7C2DUSwnUJ91ewKfo',
-        desc: 'Completed the full Data Analysis Skill Specialization (16 courses, 16 hours) covering Statistics, Business/Product/Marketing Metrics, Cohort & Retention, Correlation, Regression & Inferential Analysis, Hypothesis Testing & A/B Test, Clustering, Text Analysis, Data Visualization & Communication, plus Clustering and Prediction Model projects.',
+        desc: 'Completed the 16-course Data Analysis Skill Specialization (16 hours), covering statistics fundamentals, business/product/marketing metrics, cohort & retention analysis, correlation, regression, hypothesis & A/B testing, clustering, text analysis, data visualization, and two capstone model projects.',
         image: 'certificates/myskill-data-analysis.jpg',
         pdf: 'certificates/myskill-data-analysis.pdf',
         linkLabel: 'Preview PDF'
@@ -2478,12 +2505,14 @@
           lastCursorTarget = e.target;
           syncCursorForTarget(e.target);
         }
-        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-        parallaxEls.forEach((el) => {
-          const depth = Number(el.dataset.d) || 10;
-          el.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
-        });
+        if (window.scrollY < window.innerHeight * 1.2) {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          parallaxEls.forEach((el) => {
+            const depth = Number(el.dataset.d) || 10;
+            el.style.transform = `translate3d(${(nx * depth).toFixed(1)}px, ${(ny * depth).toFixed(1)}px, 0)`;
+          });
+        }
       });
 
       document.addEventListener('pointerleave', () => {
@@ -2502,12 +2531,20 @@
       });
 
       function tick() {
-        rx += (tx - rx) * 0.16;
-        ry += (ty - ry) * 0.16;
-        dx += (tx - dx) * 0.42;
-        dy += (ty - dy) * 0.42;
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-        dot.style.transform = `translate3d(${dx}px, ${dy}px, 0) translate(-50%, -50%)`;
+        if (active) {
+          const dRx = tx - rx;
+          const dRy = ty - ry;
+          const dDx = tx - dx;
+          const dDy = ty - dy;
+          if (Math.abs(dRx) > 0.04 || Math.abs(dRy) > 0.04 || Math.abs(dDx) > 0.04 || Math.abs(dDy) > 0.04) {
+            rx += dRx * 0.16;
+            ry += dRy * 0.16;
+            dx += dDx * 0.42;
+            dy += dDy * 0.42;
+            ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) translate(-50%, -50%)`;
+            dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%)`;
+          }
+        }
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
@@ -2577,56 +2614,60 @@
       projects: {
         barNum: '2.1',
         barTitle: 'SELECTED PROJECTS',
-        barSub: 'Applied case studies in statistical quality control and data analysis',
+        barSub: 'Applied statistical studies and collaborative analytical work',
         eyebrow: '✦ SELECTED PROJECTS.',
-        peekTitle: '1 flagship study',
-        peekSub: '155 currencies · Z-score & X̄ chart',
-        monitorHint: 'Station 1 · Selected Projects — 155-Currency X̄ Chart',
+        peekTitle: '2 featured works',
+        peekSub: 'Rupiah study (2026) · Applied SQC book',
+        monitorHint: 'Station 1 · Selected Projects & Applied Studies',
+        navHref: '#workspace',
         anchor: { left: '54%', top: '34%' },
         fanCards: [
-          { tag: 'Z-SCORE', label: '155 Currencies', accent: 'pine' },
-          { tag: 'X̄ CHART', label: 'UCL · CL · LCL', accent: 'ochre' },
+          { tag: 'STUDY 01', label: 'Rupiah 155 FX', accent: 'pine' },
+          { tag: 'BOOK 02', label: 'SQC · 107p', img: 'certificates/sqc-book-cover.jpg', accent: 'ochre' },
           { tag: '2021–2026', label: '61 Monthly Obs', accent: 'mist' }
         ]
       },
       'more-projects': {
         barNum: '2.2',
         barTitle: 'MORE PROJECTS & GITHUB',
-        barSub: 'Static studio engineering, coursework slots, and live GitHub repository sync',
+        barSub: 'Portfolio build, coursework archive, and live GitHub repositories',
         eyebrow: '✦ MORE PROJECTS & GITHUB.',
-        peekTitle: 'Portfolio + Live Repos',
-        peekSub: 'R · Python · SQL · HTML/CSS/JS',
+        peekTitle: 'Portfolio & GitHub',
+        peekSub: 'Web portfolio · live public repos',
         monitorHint: 'Station 2 · More Projects & Live GitHub Repositories',
+        navHref: '#workspace',
         anchor: { left: '72%', top: '52%' },
         fanCards: [
-          { tag: 'GITHUB PAGES', label: 'Portfolio Studio', accent: 'pine' },
-          { tag: 'R · PYTHON', label: 'qcc / scale()', accent: 'ochre' },
+          { tag: 'WEB', label: 'Portfolio Site', accent: 'pine' },
+          { tag: 'ARCHIVE', label: 'Coursework Slots', accent: 'ochre' },
           { tag: 'LIVE API', label: 'Public Repos', accent: 'mist' }
         ]
       },
       publications: {
         barNum: '2.3',
         barTitle: 'PUBLICATIONS & RESEARCH',
-        barSub: 'Journal articles, co-authored Statistical Quality Control book, and conference proceedings',
+        barSub: 'Journal articles, collaborative statistics book, and conference proceedings',
         eyebrow: '✦ PUBLICATIONS & BOOK.',
         peekTitle: '3 outputs',
         peekSub: 'BIAStatistics 6(2) · SQC Book · SNSA V',
-        monitorHint: 'Station 3 · Publications — Journal, 107p SQC Book & SNSA V',
+        monitorHint: 'Station 3 · Publications — Journal, Book & SNSA V',
+        navHref: '#publications',
         anchor: { left: '22%', top: '48%' },
         fanCards: [
           { tag: 'JOURNAL', label: 'BIAStatistics 6(2)', accent: 'pine' },
-          { tag: 'E-BOOK', label: 'SQC · 107p', img: 'certificates/sqc-book-cover.jpg', accent: 'ochre' },
+          { tag: 'BOOK', label: 'SQC · 107p', img: 'certificates/sqc-book-cover.jpg', accent: 'ochre' },
           { tag: 'CONF.', label: 'SNSA V 2026', accent: 'mist' }
         ]
       },
       experience: {
         barNum: '2.4',
         barTitle: 'EXPERIENCE & ORGANIZATIONS',
-        barSub: 'Academic lab teaching assistantships, primary survey fieldwork, and leadership roles',
+        barSub: 'Teaching assistantships, field survey work, and student leadership roles',
         eyebrow: '✦ EXPERIENCE & ORGS.',
         peekTitle: '3 roles · 7 orgs',
         peekSub: '2× Lab TA · RSHS Survey · BE Himasta Chair',
-        monitorHint: 'Station 4 · Lab TA (Unpad), RSHS Survey & BE Himasta Chair',
+        monitorHint: 'Station 4 · Lab TA (Unpad), RSHS Survey & BE Himasta',
+        navHref: '#experience',
         anchor: { left: '80%', top: '54%' },
         fanCards: [
           { tag: 'LAB TA ×2', label: 'Parametric & EDA', accent: 'pine' },
@@ -2637,11 +2678,12 @@
       drawer: {
         barNum: '2.5',
         barTitle: 'AWARDS & CERTIFICATES',
-        barSub: 'Honors and competition delegations separated cleanly from training certificates',
+        barSub: 'Awards and competition delegations alongside training certificates',
         eyebrow: '✦ AWARDS & CERTIFICATES.',
         peekTitle: '3 credentials',
         peekSub: '2 awards & delegations · 1 specialization',
-        monitorHint: 'Station 5 · Desk Drawer — 2 Achievements + MySkill Specialization',
+        monitorHint: 'Station 5 · Desk Drawer — Achievements & Certificates',
+        navHref: '#achievements',
         anchor: { left: '74%', top: '76%' },
         fanCards: [
           { tag: 'AWARD 2025', label: 'Putra Himasta', accent: 'pine' },
@@ -2795,6 +2837,9 @@
             el.classList.toggle('is-selected', el.dataset.deskStation === key);
           });
           if (monitorStatus) monitorStatus.textContent = st.monitorHint;
+          if (typeof window.__setNavActive === 'function') {
+            window.__setNavActive(opts.navHref || st.navHref || '#workspace');
+          }
         }
 
         if (opts.scrollTarget) {
@@ -2815,11 +2860,21 @@
         document.querySelectorAll('.station-pill[data-desk-station]').forEach((p) => p.classList.remove('active'));
         deskSvg.querySelectorAll('.desk-hotspot[data-desk-station]').forEach((el) => el.classList.remove('is-selected'));
         if (monitorStatus) monitorStatus.textContent = defaultMonitorText;
+        if (typeof window.__setNavActive === 'function') window.__setNavActive('#workspace');
         if (scrollBackToDesk) {
           const ws = document.getElementById('workspace');
           if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
+
+      // Auto-hide floating peek popover on page scroll so it never lingers off-desk
+      window.addEventListener('scroll', () => {
+        if (popover.classList.contains('peek-visible')) {
+          popover.classList.remove('peek-visible');
+          hoveredStationKey = null;
+          highlightDeskItem(null);
+        }
+      }, { passive: true });
 
       // Bind Hover + Click + Keyboard on SVG Hotspots & Mirror Pills
       document.querySelectorAll('[data-desk-station]').forEach((el) => {
@@ -2863,6 +2918,7 @@
         e.preventDefault();
         openDeskPanel(mappedStation, {
           toggleIfSame: false,
+          navHref: hash === '#certificates' ? '#certificates' : hash === '#achievements' ? '#achievements' : undefined,
           scrollTarget: hash === '#achievements' || hash === '#certificates' || hash === '#contributions' || hash === '#more-research' ? hash : '#desk-active-bar'
         });
         if (window.history && window.history.replaceState) {
@@ -3028,47 +3084,27 @@
       grid.innerHTML = ACHIEVEMENTS.map((a, idx) => `
         <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-sm">
           <div class="space-y-4">
-            <button type="button" data-open-ach="${idx}" data-cursor="see proof" class="open-ach-btn group relative block w-full text-left aspect-[16/10] rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-pine-900 p-5 text-alabaster hover:border-ochre transition">
-              <img data-ach-img="${idx}" src="${a.image}" alt="${a.title}" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
-              <div data-ach-fb="${idx}" class="relative z-10 flex flex-col justify-between h-full">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono-tabular px-2.5 py-0.5 rounded text-[10px] font-semibold bg-verdigris/20 border border-verdigris/35 text-verdigris">${a.badge}</span>
-                  <span class="font-mono-tabular text-xs font-bold text-ochre-300">0${idx + 1}</span>
-                </div>
-                <div class="space-y-1">
-                  <div class="font-display text-lg font-bold leading-snug">${a.title}</div>
-                  <div class="text-xs text-mist/80">${a.org}</div>
-                </div>
-              </div>
+            ${a.image ? `
+            <button type="button" data-open-ach="${idx}" data-cursor="enlarge" class="open-ach-btn group relative block w-full aspect-[16/10] rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white hover:border-ochre transition">
+              <img src="${a.image}" alt="${a.title}" class="w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]" />
             </button>
-            <div class="space-y-1">
-              <div class="font-mono-tabular text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">${a.badge}</div>
-              <h3 class="font-display text-lg font-bold text-pine-950 dark:text-alabaster leading-snug">${a.title}</h3>
-              <p class="text-xs font-medium text-pine-900/70 dark:text-mist/70">${a.org}</p>
+            ` : ''}
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-tabular px-2.5 py-0.5 rounded-md bg-mist/80 dark:bg-pine-800 text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">${a.badge}</span>
+                <span class="font-mono-tabular text-xs font-bold text-pine-900/45 dark:text-mist/45">0${idx + 1}</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-pine-950 dark:text-alabaster leading-snug pt-1">${a.title}</h3>
+              <p class="text-xs font-medium text-pine dark:text-verdigris">${a.org}</p>
               <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed pt-1">${a.desc}</p>
             </div>
           </div>
           <div class="flex items-center justify-between pt-3 border-t border-pine/10 dark:border-verdigris/15">
-            <button type="button" data-open-ach="${idx}" class="open-ach-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre transition">See proof</button>
-            <span class="font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">${a.hint || ''}</span>
+            <button type="button" data-open-ach="${idx}" data-cursor="details" class="open-ach-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre transition">Details</button>
+            <span class="font-mono-tabular text-[11px] text-pine-900/55 dark:text-mist/55">${a.image ? (a.hint || '') : 'Photo documentation pending'}</span>
           </div>
         </article>
       `).join('');
-
-      ACHIEVEMENTS.forEach((_, idx) => {
-        const img = grid.querySelector(`[data-ach-img="${idx}"]`);
-        const fb = grid.querySelector(`[data-ach-fb="${idx}"]`);
-        if (img && fb) {
-          const showImg = () => { img.classList.remove('hidden'); fb.classList.add('hidden'); };
-          const showFb = () => { img.classList.add('hidden'); fb.classList.remove('hidden'); };
-          img.addEventListener('load', showImg);
-          img.addEventListener('error', showFb);
-          if (img.complete) {
-            if (img.naturalWidth > 0) showImg();
-            else showFb();
-          }
-        }
-      });
     }
 
     function buildCertificatesSection() {
@@ -3124,8 +3160,14 @@
       });
 
       const single = CERTIFICATES.length <= 1;
-      document.getElementById('prev-cert').disabled = single;
-      document.getElementById('next-cert').disabled = single;
+      const prevBtn = document.getElementById('prev-cert');
+      const nextBtn = document.getElementById('next-cert');
+      const dotsEl = document.getElementById('cert-dots');
+      prevBtn.disabled = single;
+      nextBtn.disabled = single;
+      prevBtn.classList.toggle('hidden', single);
+      nextBtn.classList.toggle('hidden', single);
+      if (dotsEl) dotsEl.classList.toggle('hidden', single);
       updateCertCarousel();
     }
 
@@ -3188,6 +3230,7 @@
         linkEl.classList.add('hidden');
       }
       document.getElementById('notes-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
     function openProofModal(item) {
@@ -3209,19 +3252,15 @@
 
       const imgWrap = document.getElementById('modal-cert-img-wrap');
       const mImg = document.getElementById('modal-cert-img');
-      const svgWrap = document.getElementById('modal-svg-wrap');
       imgWrap.className = 'hidden rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 ' + (item.imgBg || 'bg-white');
-      svgWrap.classList.add('hidden');
-      svgWrap.innerHTML = '';
 
-      if (item.svgHtml) {
-        svgWrap.innerHTML = item.svgHtml;
-        svgWrap.classList.remove('hidden');
-      } else if (item.image) {
+      if (item.image) {
         mImg.onload = () => imgWrap.classList.remove('hidden');
         mImg.onerror = () => imgWrap.classList.add('hidden');
         mImg.src = item.image;
         if (mImg.complete && mImg.naturalWidth > 0) imgWrap.classList.remove('hidden');
+      } else {
+        mImg.removeAttribute('src');
       }
 
       const pdfBtn = document.getElementById('modal-cert-pdf');
@@ -3233,11 +3272,19 @@
         pdfBtn.classList.add('hidden');
       }
       document.getElementById('proof-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function isAnyModalOpen() {
+      const n = document.getElementById('notes-modal');
+      const p = document.getElementById('proof-modal');
+      return (n && !n.classList.contains('hidden')) || (p && !p.classList.contains('hidden'));
     }
 
     function closeAllModals() {
       document.getElementById('notes-modal').classList.add('hidden');
       document.getElementById('proof-modal').classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     async function loadGitHubRepos() {
@@ -3312,15 +3359,17 @@
         els.forEach((el) => io.observe(el));
 
         const links = Array.from(document.querySelectorAll('#site-nav .nav-link'));
+        window.__setNavActive = (href) => {
+          links.forEach((link) => {
+            if (link.getAttribute('href') === href) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        };
         const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
         const spy = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              const id = '#' + entry.target.id;
-              links.forEach((link) => {
-                if (link.getAttribute('href') === id) link.setAttribute('aria-current', 'location');
-                else link.removeAttribute('aria-current');
-              });
+              window.__setNavActive('#' + entry.target.id);
             }
           });
         }, { rootMargin: '-28% 0px -60% 0px', threshold: 0 });
@@ -3370,13 +3419,6 @@
         btn.addEventListener('click', () => selectPipelineStep(Number(btn.dataset.pipe)));
       });
 
-      // Chart Point Hover Readout
-      const readout = document.getElementById('chart-readout');
-      document.querySelectorAll('#rupiah-svg .chart-pt').forEach((pt) => {
-        pt.addEventListener('mouseenter', () => { if (readout) readout.textContent = pt.dataset.period || 'X̄ CONTROL CHART · Z-SCORE'; });
-        pt.addEventListener('mouseleave', () => { if (readout) readout.textContent = 'X̄ CONTROL CHART · Z-SCORE'; });
-      });
-
       document.querySelectorAll('.skill-pill').forEach((btn) => {
         btn.addEventListener('click', () => selectSkill(btn.dataset.skill, btn));
       });
@@ -3413,30 +3455,12 @@
             badge: 'Book Cover · 2025',
             title: 'Statistical Quality Control',
             org: 'Prof. Yuyun Hidayat, M. Fadhli A., et al. · Department of Statistics, Unpad',
-            desc: 'Co-authored 107-page applied e-book covering SPC & OCAP, X̄/R and attribute control charts, process capability (Cp, Cpk, Gage R&R), advanced SPC, and multivariate quality control.',
+            desc: 'Co-authored 107-page applied textbook covering 5 non-manufacturing cases and 6 chapters—from SPC & OCAP and univariate/attribute charts to process capability (Cp, Cpk, Gage R&R) and multivariate quality control.',
             image: 'certificates/sqc-book-cover.jpg',
             imgBg: 'bg-[#2B1B11]',
             pdf: 'certificates/statistical-quality-control.pdf',
             linkLabel: 'Read book (PDF)',
             hint: '107 pages · 6 chapters'
-          });
-        });
-      });
-
-      document.querySelectorAll('[data-open-visual="project-01"]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const svg = document.getElementById('rupiah-svg');
-          const cloned = svg ? svg.cloneNode(true) : null;
-          if (cloned) cloned.removeAttribute('id');
-          openProofModal({
-            badge: 'Project Visual · 2026',
-            title: 'X̄ Control Chart Schematic — 155 Currencies (2021–2026)',
-            org: 'BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70',
-            desc: 'Conceptual schematic showing standardized monthly exchange-rate tracking against upper control limit (UCL), center line (CL), and lower control limit (LCL).',
-            svgHtml: cloned ? cloned.outerHTML : '',
-            pdf: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
-            linkLabel: 'Read article',
-            hint: 'April 2021 – April 2026'
           });
         });
       });
@@ -3527,8 +3551,11 @@
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          closeAllModals();
-          if (typeof window.__closeDeskTray === 'function') window.__closeDeskTray();
+          if (isAnyModalOpen()) {
+            closeAllModals();
+          } else if (typeof window.__closeDeskTray === 'function') {
+            window.__closeDeskTray();
+          }
         }
       });
 
