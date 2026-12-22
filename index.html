@@ -327,7 +327,7 @@
       pointer-events: auto;
     }
 
-    /* Interactive Desk SVG Hotspots — Firmly Grounded Scale + Luminous Screen/Item Glow (Zero Bouncing!) */
+    /* Interactive Desk SVG Hotspots — Pure Tactile Embossed Lift ("Efek Timbul", Zero Neon Highlight, Zero Bouncing!) */
     .desk-hotspot {
       cursor: pointer;
     }
@@ -339,8 +339,8 @@
     .desk-hotspot:hover .desk-item-inner,
     .desk-hotspot.is-hovered .desk-item-inner,
     .desk-hotspot.is-selected .desk-item-inner {
-      transform: scale(1.035);
-      filter: brightness(1.06) drop-shadow(0 0 14px rgba(94, 196, 180, 0.5));
+      transform: scale(1.038);
+      filter: drop-shadow(0 12px 18px rgba(15, 34, 31, 0.22));
     }
     #desk-drawer-btn .desk-item-inner {
       transform-origin: center top;
@@ -348,18 +348,8 @@
     #desk-drawer-btn:hover .desk-item-inner,
     #desk-drawer-btn.is-hovered .desk-item-inner,
     #desk-drawer-btn.is-selected .desk-item-inner {
-      transform: scale(1.03);
-      filter: brightness(1.08) drop-shadow(0 0 16px rgba(229, 169, 92, 0.55));
-    }
-    .desk-glow-layer {
-      opacity: 0;
-      transition: opacity 0.26s ease;
-      pointer-events: none;
-    }
-    .desk-hotspot:hover .desk-glow-layer,
-    .desk-hotspot.is-hovered .desk-glow-layer,
-    .desk-hotspot.is-selected .desk-glow-layer {
-      opacity: 1;
+      transform: scale(1.032);
+      filter: drop-shadow(0 12px 18px rgba(15, 34, 31, 0.24));
     }
     .hotspot-badge-inner {
       transform-box: fill-box;
@@ -369,7 +359,7 @@
     .desk-hotspot:hover .hotspot-badge-inner,
     .desk-hotspot.is-hovered .hotspot-badge-inner,
     .desk-hotspot.is-selected .hotspot-badge-inner {
-      transform: scale(1.18);
+      transform: scale(1.16);
     }
     .desk-lamp-toggle {
       cursor: pointer;
@@ -379,6 +369,29 @@
     }
     .lamp-off #desk-lamp-cone { opacity: 0.04; }
     .lamp-off #desk-lamp-bulb { opacity: 0.18; }
+
+    /* Smooth Reveal for Desk-Selected Sections */
+    @keyframes deskPanelIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .desk-panel-animate {
+      animation: deskPanelIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Interactive Chart Walkthrough Dots (Kenza "Walk through" Style) */
+    .chart-dot-btn {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .chart-dot-btn:hover,
+    .chart-dot-btn.active {
+      transform: translate(-50%, -50%) scale(1.22);
+      box-shadow: 0 0 0 6px rgba(94, 196, 180, 0.28);
+    }
+    .chart-dot-btn.active {
+      background-color: #B86B21;
+      border-color: #FFFFFF;
+    }
 
     /* Floating Kenza-Style Fanned Peek Popover (Fanned Cards Strictly Behind Foreground Card!) */
     #desk-peek-popover {
@@ -541,39 +554,37 @@
     <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between py-8 sm:py-12 px-5 sm:px-8">
       <!-- Artistic Interlocking Desktop Stage + Clean Mobile Layout -->
       <div id="hero-constellation" class="max-w-5xl mx-auto w-full my-auto py-4">
-        <!-- Desktop Asymmetric Architectural Collage (Proportionally Locked 900×520 Stage) -->
-        <div class="hidden md:block relative w-full max-w-[900px] mx-auto aspect-[900/520] select-none">
+        <!-- Desktop Symmetrical Architectural Collage (Clean Aligned Grid 960×540 — Zero Overlaps!) -->
+        <div class="hidden md:block relative w-full max-w-[960px] mx-auto aspect-[960/540] select-none">
           <!-- Atmospheric Blurred Depth Blocks & Soft Luminous Verdigris Orbs -->
-          <div data-d="-9" class="hero-parallax pointer-events-none absolute left-[6.5%] top-[2%] w-[10.8%] h-[17.5%] bg-pine-950/90 dark:bg-pine-800/80 blur-[2.5px]"></div>
-          <div data-d="-14" class="hero-parallax hero-orb pointer-events-none absolute left-[28.5%] top-[1%] w-[12%] h-[20.5%] rounded-full"></div>
-          <div data-d="10" class="hero-parallax pointer-events-none absolute left-[38.5%] top-[81.5%] w-[10.2%] h-[16.5%] bg-pine-950/90 dark:bg-pine-800/80 blur-[2.5px]"></div>
-          <div data-d="-12" class="hero-parallax hero-orb pointer-events-none absolute right-[4.5%] bottom-[4%] w-[13.5%] h-[23%] rounded-full"></div>
+          <div data-d="-8" class="hero-parallax pointer-events-none absolute left-[7%] top-[2%] w-[10%] h-[15.5%] bg-pine-950/90 dark:bg-pine-800/80 blur-[2.5px]"></div>
+          <div data-d="-13" class="hero-parallax hero-orb pointer-events-none absolute left-[29.5%] top-[1%] w-[11.5%] h-[19%] rounded-full"></div>
+          <div data-d="9" class="hero-parallax pointer-events-none absolute left-[39.5%] top-[87.5%] w-[9%] h-[11.5%] bg-pine-950/90 dark:bg-pine-800/80 blur-[2.5px]"></div>
+          <div data-d="-11" class="hero-parallax hero-orb pointer-events-none absolute right-[4%] bottom-[8%] w-[12.5%] h-[21%] rounded-full"></div>
 
           <!-- Top-Right Quiet Handle -->
-          <div class="absolute right-[7%] top-[4.5%] font-mono-tabular text-[11px] tracking-[0.26em] text-pine-900/50 dark:text-mist/55">
+          <div class="absolute right-[7%] top-[6.5%] font-mono-tabular text-[11px] tracking-[0.26em] text-pine-900/50 dark:text-mist/55">
             @fadhlialfarizi
           </div>
 
-          <!-- Wide-Tracked Upper Editorial Discipline Row -->
-          <div class="pointer-events-none absolute left-[6.5%] right-[6.5%] top-[22%] flex items-center justify-between text-[12px] lg:text-[13px] font-medium tracking-[0.42em] text-ochre-700/85 dark:text-ochre-300/85 lowercase">
+          <!-- Upper Wide-Tracked Editorial Discipline Strip (Full Symmetrical Span 7%–93%) -->
+          <div class="pointer-events-none absolute left-[7%] right-[7%] top-[21%] flex items-center justify-between text-[12px] lg:text-[13px] font-medium tracking-[0.42em] text-ochre-700/85 dark:text-ochre-300/85 lowercase">
             <span>statistics</span>
             <span>data analysis</span>
           </div>
 
           <!-- BLOCK 1: Wide Horizontal Ochre Date Bar (2024–2026) → About & Resume -->
-          <div data-d="10" class="hero-parallax k-block-wrap absolute left-[16%] top-[28%] w-[35.6%] h-[16.8%] z-10">
-            <a href="#about" data-cursor="about me" class="k-block bg-[#9E5419] dark:bg-ochre-700 px-4 py-2.5 flex items-center justify-between overflow-hidden shadow-md">
-              <div class="font-display text-2xl lg:text-[32px] font-semibold leading-[1.06] tracking-[0.26em] text-alabaster">
+          <div data-d="9" class="hero-parallax k-block-wrap absolute left-[17%] top-[27.5%] w-[34%] h-[15.5%] z-10">
+            <a href="#about" data-cursor="about me" class="k-block bg-[#9E5419] dark:bg-ochre-700 px-4 py-2 flex items-center justify-between overflow-hidden shadow-md">
+              <div class="font-display text-2xl lg:text-[30px] font-semibold leading-[1.06] tracking-[0.26em] text-alabaster">
                 <div class="block">2024-</div>
                 <div class="block">2026</div>
               </div>
               <!-- Two Minimalist Analyst Scale Figures Discussing Data -->
-              <svg viewBox="0 0 74 58" class="h-[88%] w-auto shrink-0" fill="#F4F7F5" aria-hidden="true">
-                <!-- Left Figure -->
+              <svg viewBox="0 0 74 58" class="h-[86%] w-auto shrink-0" fill="#F4F7F5" aria-hidden="true">
                 <circle cx="22" cy="13" r="4"/>
                 <path d="M17 19 L27 19 L29 38 L25 38 L24 55 L21 55 L21 39 L19 55 L16 55 L18 38 L15 38 Z"/>
                 <path d="M27 22 L36 18" stroke="#F4F7F5" stroke-width="2" stroke-linecap="round"/>
-                <!-- Right Figure with Clipboard -->
                 <circle cx="51" cy="14" r="4"/>
                 <path d="M46 20 L56 20 L57 38 L54 38 L55 55 L52 55 L50 39 L48 55 L45 55 L47 38 L45 38 Z"/>
                 <path d="M46 23 L38 25" stroke="#F4F7F5" stroke-width="2" stroke-linecap="round"/>
@@ -583,27 +594,24 @@
             </a>
           </div>
 
-          <!-- Analyst Scale Silhouette Standing on Top of Block 3 (Presenting X-Bar Chart on Easel!) -->
-          <div data-d="-8" class="hero-parallax pointer-events-none absolute left-[55%] top-[29.5%] w-[10.5%] h-[15.5%] z-10">
+          <!-- Analyst Scale Silhouette Centered Cleanly Above Block 3 -->
+          <div data-d="-8" class="hero-parallax pointer-events-none absolute left-[59%] top-[29.5%] w-[10%] h-[15%] z-10">
             <svg viewBox="0 0 92 78" class="w-full h-full" fill="none" aria-hidden="true">
-              <!-- Easel + Control Chart Board -->
               <line x1="22" y1="36" x2="14" y2="76" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
               <line x1="36" y1="36" x2="42" y2="76" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
               <line x1="29" y1="36" x2="28" y2="74" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="1.8"/>
               <rect x="12" y="10" width="34" height="26" rx="1.5" class="fill-white dark:fill-pine-900 stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
               <line x1="16" y1="17" x2="42" y2="17" stroke="#C87D2F" stroke-width="1.2" stroke-dasharray="2 2"/>
               <polyline points="16,28 22,22 28,26 35,19 41,23" stroke="#14534B" stroke-width="1.8"/>
-              <!-- Presenter Figure -->
               <circle cx="67" cy="14" r="4.5" class="fill-pine-950 dark:fill-alabaster"/>
               <path d="M62 21 L72 21 L73 46 L70 46 L70 76 L66.5 76 L66 49 L64 76 L60.5 76 L62 46 L60 46 Z" class="fill-pine-950 dark:fill-alabaster"/>
               <path d="M62 24 L46 21" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
           </div>
 
-          <!-- BLOCK 2: Flush Middle-Left Dark Pine Square → Interactive Desk -->
-          <div data-d="12" class="hero-parallax k-block-wrap absolute left-[16%] top-[44.8%] w-[9.8%] h-[16.8%] z-10">
+          <!-- BLOCK 2: Middle-Left Dark Pine Square (Clean 3.5% Gutter Below Block 1) → Interactive Desk -->
+          <div data-d="11" class="hero-parallax k-block-wrap absolute left-[17%] top-[46.5%] w-[10%] h-[15.5%] z-10">
             <a href="#workspace" data-cursor="analyst desk" class="k-block bg-pine-950 dark:bg-pine-800 flex items-end justify-center pb-1.5 overflow-hidden shadow-md">
-              <!-- White Scale Figure Checking Control Monitor on Stand -->
               <svg viewBox="0 0 76 68" class="w-[82%] h-[82%]" fill="none" aria-hidden="true">
                 <rect x="10" y="16" width="22" height="16" rx="1.5" stroke="#F4F7F5" stroke-width="2"/>
                 <polyline points="13,26 18,21 23,25 29,20" stroke="#5EC4B4" stroke-width="1.8"/>
@@ -618,24 +626,23 @@
             </a>
           </div>
 
-          <!-- Wide-Tracked Middle Row: quality · control -->
-          <div class="pointer-events-none absolute left-[27.4%] top-[55.5%] w-[26.8%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.26em] text-pine/55 dark:text-verdigris/65 lowercase">
+          <!-- Wide-Tracked Middle Corridor: quality · control (Generous Margins Between Block 2 & Block 3) -->
+          <div class="pointer-events-none absolute left-[30%] top-[53%] w-[26%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.26em] text-pine/55 dark:text-verdigris/65 lowercase">
             <span>quality</span>
             <span>·</span>
             <span>control</span>
           </div>
 
-          <!-- BLOCK 3: Middle-Right Ochre Square → Selected Projects -->
-          <div data-d="-10" class="hero-parallax k-block-wrap absolute left-[55.5%] top-[44.8%] w-[9.8%] h-[16.8%] z-10">
+          <!-- BLOCK 3: Middle-Right Ochre Square (Aligned Symmetrically at 59%) → Selected Projects -->
+          <div data-d="-9" class="hero-parallax k-block-wrap absolute left-[59%] top-[46.5%] w-[10%] h-[15.5%] z-10">
             <a href="#projects" data-cursor="selected projects" class="k-block bg-[#9E5419] dark:bg-ochre-700 overflow-hidden shadow-md">
               <span class="k-label">projects</span>
             </a>
           </div>
 
-          <!-- Bespoke Geometric Architectural Monogram Emblem (Pine + Verdigris + Bell Curve) -->
-          <div data-d="-12" class="hero-parallax pointer-events-none absolute left-[66.8%] top-[44.8%] w-[8.4%] h-[16.8%] z-10">
+          <!-- Bespoke Geometric Architectural Monogram Emblem (Aligned Vertically Above Block 5 at 72%) -->
+          <div data-d="-11" class="hero-parallax pointer-events-none absolute left-[72%] top-[46.5%] w-[8.6%] h-[15.5%] z-10">
             <svg viewBox="0 0 76 86" class="w-full h-full" fill="none" aria-hidden="true">
-              <!-- Sculptural Architectural Leaf/Curve Form Echoing Kenza's Emblem -->
               <path d="M4 42 C4 16, 18 4, 34 4 L34 26 C24 26, 18 32, 18 42 Z" class="fill-verdigris/45 dark:fill-verdigris/30"/>
               <path d="M34 42 C34 18, 52 10, 72 16 C70 36, 56 46, 34 46 Z" class="fill-pine-950 dark:fill-alabaster"/>
               <path d="M4 82 L4 52 C14 44, 26 42, 34 46 L34 62 C34 74, 22 82, 4 82 Z" class="fill-pine dark:fill-verdigris"/>
@@ -644,9 +651,8 @@
           </div>
 
           <!-- BLOCK 4: Tall Vertical Dark Pine Pillar Beside "portfo / lio" → Publications -->
-          <div data-d="13" class="hero-parallax k-block-wrap absolute left-[29.4%] top-[61.6%] w-[9.8%] h-[29.8%] z-10">
+          <div data-d="12" class="hero-parallax k-block-wrap absolute left-[30%] top-[65%] w-[10%] h-[25.5%] z-10">
             <a href="#publications" data-cursor="publications" class="k-block bg-pine-950 dark:bg-pine-800 flex items-end justify-center pb-2 overflow-hidden shadow-md">
-              <!-- White Researcher Inspecting Statistical Manuscript -->
               <svg viewBox="0 0 68 82" class="w-[74%] h-auto" fill="none" aria-hidden="true">
                 <circle cx="35" cy="18" r="4.5" fill="#F4F7F5"/>
                 <path d="M30 25 L40 25 L42 50 L38.5 50 L40 78 L36.5 78 L34.5 53 L32 78 L28.5 78 L30.5 50 L28 50 Z" fill="#F4F7F5"/>
@@ -659,16 +665,16 @@
             </a>
           </div>
 
-          <!-- ASYMMETRIC STACKED EDITORIAL TITLE ("portfo / lio") Right Beside Block 4 -->
-          <div class="pointer-events-none absolute left-[40.4%] top-[61.2%] z-20 text-left">
-            <h1 class="font-display text-[58px] lg:text-[74px] font-extrabold tracking-[-0.04em] leading-[0.86] text-[#9E5419] dark:text-ochre-300">
+          <!-- ASYMMETRIC STACKED EDITORIAL TITLE ("portfo / lio.") With Generous Clearance -->
+          <div class="pointer-events-none absolute left-[43%] top-[63.5%] z-20 text-left">
+            <h1 class="font-display text-[54px] lg:text-[68px] font-extrabold tracking-[-0.04em] leading-[0.87] text-[#9E5419] dark:text-ochre-300">
               <span class="block">portfo</span>
               <span class="block text-pine-950 dark:text-alabaster">lio<span class="text-ochre-600 dark:text-verdigris">.</span></span>
             </h1>
           </div>
 
-          <!-- Wide-Tracked Lower Toolkit Strip Directly Under "portfo / lio" -->
-          <div class="pointer-events-none absolute left-[40.8%] right-[7%] top-[85.5%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.28em] text-pine/55 dark:text-verdigris/65 lowercase">
+          <!-- Wide-Tracked Lower Toolkit Strip Cleanly Spaced Below "portfo / lio." -->
+          <div class="pointer-events-none absolute left-[43%] right-[7%] top-[83.5%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.28em] text-pine/55 dark:text-verdigris/65 lowercase">
             <span>r</span>
             <span>·</span>
             <span>python</span>
@@ -678,18 +684,16 @@
             <span>excel</span>
           </div>
 
-          <!-- BLOCK 5: Right Square Dark Pine (Analyst Seated at Laptop) → Experience -->
-          <div data-d="-14" class="hero-parallax k-block-wrap absolute left-[69%] top-[66.5%] w-[9.8%] h-[16.8%] z-10">
+          <!-- BLOCK 5: Right Square Dark Pine (Vertically Aligned at 72% Directly Under Monogram!) → Experience -->
+          <div data-d="-12" class="hero-parallax k-block-wrap absolute left-[72%] top-[65%] w-[10%] h-[15.5%] z-10">
             <a href="#experience" data-cursor="experience" class="k-block bg-pine-950 dark:bg-pine-800 flex items-end justify-center pb-1.5 overflow-hidden shadow-md">
               <svg viewBox="0 0 76 62" class="w-[82%] h-[82%]" fill="none" aria-hidden="true">
-                <!-- Chair + Seated Analyst + Desk + Laptop -->
                 <line x1="18" y1="36" x2="18" y2="58" stroke="#F4F7F5" stroke-width="1.8"/>
                 <line x1="18" y1="45" x2="31" y2="45" stroke="#F4F7F5" stroke-width="2"/>
                 <line x1="30" y1="45" x2="30" y2="58" stroke="#F4F7F5" stroke-width="1.6"/>
                 <circle cx="26" cy="18" r="4" fill="#F4F7F5"/>
                 <path d="M23 24 L30 24 L33 42 L41 43 L41 58 L38 58 L37 46 L25 44 Z" fill="#F4F7F5"/>
                 <path d="M28 28 L42 35" stroke="#F4F7F5" stroke-width="2.2" stroke-linecap="round"/>
-                <!-- Mini Desk + Glowing Laptop -->
                 <line x1="38" y1="39" x2="62" y2="39" stroke="#F4F7F5" stroke-width="2"/>
                 <line x1="42" y1="39" x2="42" y2="58" stroke="#F4F7F5" stroke-width="1.6"/>
                 <line x1="58" y1="39" x2="58" y2="58" stroke="#F4F7F5" stroke-width="1.6"/>
@@ -699,34 +703,27 @@
             </a>
           </div>
 
-          <!-- Analyst Holding Award/Chart Perched on Top of Block 6 -->
-          <div data-d="11" class="hero-parallax pointer-events-none absolute left-[16.4%] top-[61.8%] w-[9%] h-[11.5%] z-10">
-            <svg viewBox="0 0 80 58" class="w-full h-full" fill="none" aria-hidden="true">
-              <!-- Small Chair Prop + Standing Analyst with Statistical Chart -->
-              <path d="M14 34 L14 56 M14 44 L28 44 L28 56" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
-              <circle cx="47" cy="10" r="4" class="fill-pine-950 dark:fill-alabaster"/>
-              <path d="M43 16 L51 16 L52 38 L49 56 L46 56 L46 40 L44 56 L41 56 L42 38 Z" class="fill-pine-950 dark:fill-alabaster"/>
-              <rect x="29" y="16" width="16" height="12" rx="1" class="fill-white dark:fill-pine-900 stroke-pine-950 dark:stroke-alabaster" stroke-width="1.8"/>
-              <polyline points="32,25 36,20 39,23 43,19" stroke="#C87D2F" stroke-width="1.6"/>
-            </svg>
-          </div>
-
-          <!-- BLOCK 6: Stepped Lower-Left Pine Square → Achievements & Certificates -->
-          <div data-d="11" class="hero-parallax k-block-wrap absolute left-[16%] top-[71.5%] w-[9.8%] h-[14.2%] z-10">
-            <a href="#achievements" data-cursor="awards & certs" class="k-block bg-pine dark:bg-pine-700 overflow-hidden shadow-md">
+          <!-- BLOCK 6: Stepped Lower-Left Pine Square (Clean 4.5% Gutter Below Block 2) → Achievements & Certificates -->
+          <div data-d="10" class="hero-parallax k-block-wrap absolute left-[17%] top-[66.5%] w-[10%] h-[14.5%] z-10">
+            <a href="#achievements" data-cursor="awards & certs" class="k-block bg-pine dark:bg-pine-700 flex items-center justify-center overflow-hidden shadow-md">
+              <!-- Clean Minimal White Medal / Achievement Crest Inside Block 6 -->
+              <svg viewBox="0 0 60 54" class="w-[56%] h-auto" fill="none" aria-hidden="true">
+                <path d="M20 6 L27 24 L21 24 L14 6 Z" fill="#E5A95C"/>
+                <path d="M40 6 L33 24 L39 24 L46 6 Z" fill="#5EC4B4"/>
+                <circle cx="30" cy="34" r="12" stroke="#F4F7F5" stroke-width="2.2" fill="rgba(244,247,245,0.12)"/>
+                <circle cx="30" cy="34" r="4.5" fill="#E5A95C"/>
+              </svg>
               <span class="k-label">05 · awards</span>
             </a>
           </div>
 
-          <!-- BLOCK 7: Stepped Bottom-Left Wide Dark Pine Greeting Block ("hi!") → Contact -->
-          <div data-d="14" class="hero-parallax k-block-wrap absolute left-[6.5%] top-[85.7%] w-[19.3%] h-[14.2%] z-10">
+          <!-- BLOCK 7: Bottom-Left Wide Dark Pine Greeting Block ("hi!" — Flush Right Edge 27% With Block 2 & 6!) → Contact -->
+          <div data-d="13" class="hero-parallax k-block-wrap absolute left-[7%] top-[84.5%] w-[20%] h-[14%] z-10">
             <a href="#contact" data-cursor="say hi" class="k-block bg-pine-950 dark:bg-pine-800 px-3 flex items-end justify-start overflow-hidden shadow-md">
               <svg viewBox="0 0 110 66" class="h-[88%] w-auto" fill="none" aria-hidden="true">
-                <!-- Waving Analyst Figure -->
                 <circle cx="24" cy="18" r="4" fill="#F4F7F5"/>
                 <path d="M19 24 L29 24 L31 46 L27.5 46 L28.5 64 L25.5 64 L24 48 L22 64 L19 64 L20.5 46 L18 46 Z" fill="#F4F7F5"/>
                 <path d="M29 27 L36 19" stroke="#F4F7F5" stroke-width="2.2" stroke-linecap="round"/>
-                <!-- Crisp Speech Bubble "hi!" -->
                 <path d="M40 12 L74 12 Q78 12 78 16 L78 29 Q78 33 74 33 L46 33 L39 38 L41 33 Q40 33 40 29 Z" fill="#F4F7F5"/>
                 <text x="59" y="26" text-anchor="middle" fill="#0F221F" font-size="11.5" font-weight="800" font-style="italic" font-family="Bricolage Grotesque, sans-serif">hi!</text>
               </svg>
@@ -734,14 +731,14 @@
             </a>
           </div>
 
-          <!-- Bottom Editorial Signature Row: "b   y   [blurred block]   f a d h l i  a l f a r i z i" -->
-          <div class="pointer-events-none absolute left-[27.6%] top-[92.5%] flex items-center gap-8 text-[12px] font-medium tracking-[0.35em] text-pine-900/65 dark:text-mist/70">
+          <!-- Bottom Editorial Signature Row: "b   y   [blurred block]   m u h a m a d   f a d h l i   a l f a r i z i" -->
+          <div class="pointer-events-none absolute left-[30%] top-[93%] flex items-center gap-7 text-[12px] font-medium tracking-[0.35em] text-pine-900/65 dark:text-mist/70">
             <span>b</span>
             <span>y</span>
           </div>
-          <div class="pointer-events-none absolute left-[50.5%] right-[6.5%] top-[92.5%] flex items-center justify-between text-[12px] lg:text-[13px] tracking-[0.26em] text-pine-950 dark:text-alabaster">
-            <span class="font-bold">fadhli</span>
-            <span class="font-normal text-pine-900/75 dark:text-mist/80">muhamad</span>
+          <div class="pointer-events-none absolute left-[51.5%] right-[7%] top-[93%] flex items-center justify-between text-[12px] lg:text-[13px] tracking-[0.24em] text-pine-950 dark:text-alabaster">
+            <span class="font-bold">muhamad</span>
+            <span class="font-normal text-pine-900/75 dark:text-mist/80">fadhli</span>
             <span class="font-bold">alfarizi</span>
           </div>
         </div>
@@ -807,126 +804,157 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <!-- LEFT COLUMN: STICKY FLIPPABLE 3D LANYARD ID CARD -->
-          <div class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col items-center">
-            <div id="lanyard-wrap" class="lanyard-drop w-full max-w-[310px]">
-              <!-- Lanyard Strap + Metal Clasp SVG -->
-              <div class="flex flex-col items-center pointer-events-none select-none" aria-hidden="true">
-                <div class="w-10 h-10 bg-pine dark:bg-pine-800 border-x border-pine-700/40 relative overflow-hidden">
-                  <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-mono-tabular text-[7px] tracking-widest text-verdigris/85">UNPAD</div>
+          <!-- LEFT COLUMN: STICKY FLIPPABLE 3D LANYARD ID CARD (EXACT REFERENCE SHAPE & CONTENT) -->
+          <div class="lg:col-span-4 lg:sticky lg:top-20 flex flex-col items-center">
+            <div id="lanyard-wrap" class="lanyard-drop w-full max-w-[300px]">
+              <!-- Swing Wrapper Including V-Strap + Metallic Clip + 3D Card -->
+              <div id="lanyard-swing" class="lanyard-swing flex flex-col items-center">
+                <!-- V-Shaped Fading Lanyard Strap + Silver Metallic Badge Clasp (Exact Reference!) -->
+                <div class="relative flex flex-col items-center pointer-events-none select-none -mb-3 z-20" aria-hidden="true">
+                  <svg viewBox="0 0 136 108" class="w-32 h-24 overflow-visible">
+                    <defs>
+                      <linearGradient id="strapFade" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#9E5419" stop-opacity="0"/>
+                        <stop offset="35%" stop-color="#9E5419" stop-opacity="0.92"/>
+                        <stop offset="100%" stop-color="#783D11" stop-opacity="1"/>
+                      </linearGradient>
+                      <linearGradient id="metalClip" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#B8C4C1"/>
+                        <stop offset="50%" stop-color="#F2F6F5"/>
+                        <stop offset="100%" stop-color="#9BA8A5"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Left & Right V-Strap Ribbons -->
+                    <polygon points="18,0 32,0 64,92 53,92" fill="url(#strapFade)"/>
+                    <polygon points="118,0 104,0 72,92 83,92" fill="url(#strapFade)"/>
+                    <!-- Metallic Clasp Ring & Rounded Silver Clip -->
+                    <rect x="55" y="84" width="26" height="22" rx="7" fill="url(#metalClip)" stroke="#889895" stroke-width="1.2"/>
+                    <rect x="61" y="99" width="14" height="8" rx="3" fill="#D2DCDA" stroke="#7A8A87" stroke-width="1"/>
+                  </svg>
                 </div>
-                <div class="w-14 h-3.5 rounded-t-md bg-pine-900 dark:bg-pine-700 border border-pine-700/50"></div>
-                <div class="w-5 h-3 border-2 border-pine-700 dark:border-verdigris/70 rounded-b-md -mt-0.5"></div>
-              </div>
 
-              <!-- Flippable 3D ID Card Container -->
-              <div id="lanyard-swing" class="lanyard-swing id-flip-scene -mt-1">
-                <div id="id-card-inner" data-cursor="flip card" role="button" tabindex="0" aria-label="Flip analyst ID card to view contact details and CV download" class="id-flip-inner cursor-pointer">
-                  <!-- FRONT FACE -->
-                  <div class="id-face id-face-front rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 p-4 shadow-lg space-y-3.5">
-                    <!-- Top Punch Slot + Status -->
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-pine dark:text-verdigris">FMIPA · STAT</span>
-                      <span class="w-10 h-1.5 rounded-full bg-mist dark:bg-pine-800 border border-pine/15"></span>
-                      <span class="inline-flex items-center gap-1 font-mono-tabular text-[10px] font-semibold text-ochre-600 dark:text-ochre-300">
-                        <span class="w-1.5 h-1.5 rounded-full bg-verdigris"></span>2024
-                      </span>
-                    </div>
-
-                    <!-- Portrait Image -->
-                    <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-mist dark:bg-pine-800 border border-pine/15 dark:border-verdigris/20">
-                      <img id="hero-avatar" src="assets/profile-fadhli.jpg" alt="Photo of Muhamad Fadhli Alfarizi" fetchpriority="high" class="w-full h-full object-cover object-top" />
-                      <div id="hero-avatar-fallback" class="hidden w-full h-full bg-pine dark:bg-pine-800 flex items-center justify-center text-alabaster text-5xl font-display font-extrabold">MF</div>
-                    </div>
-
-                    <!-- Identity Footer -->
-                    <div class="space-y-1 pt-0.5">
-                      <div class="font-display text-lg font-extrabold text-pine-950 dark:text-alabaster leading-tight">
-                        Muhamad Fadhli Alfarizi
-                      </div>
-                      <div class="text-xs font-medium text-pine-900/75 dark:text-mist/80">
-                        Statistics Undergraduate · Unpad
-                      </div>
-                    </div>
-
-                    <div class="pt-2.5 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between text-[11px]">
-                      <span class="inline-flex items-center gap-1.5 font-semibold text-pine dark:text-verdigris">
-                        <span class="w-2 h-2 rounded-full bg-verdigris"></span>
-                        Open to internships
-                      </span>
-                      <span class="font-mono-tabular text-[10px] text-ochre-600 dark:text-ochre-300">flip ↻</span>
-                    </div>
-                  </div>
-
-                  <!-- BACK FACE (Deep Pine Studio Card with Barcode + CV Download) -->
-                  <div class="id-face id-face-back rounded-2xl border border-pine-700 dark:border-verdigris/30 bg-pine-900 text-alabaster p-5 shadow-lg flex flex-col justify-between">
-                    <div class="space-y-3">
-                      <div class="flex items-center justify-between text-[10px] font-mono-tabular text-verdigris">
-                        <span>ANALYST CREDENTIAL</span>
-                        <span>ID · 2024–2028</span>
-                      </div>
-                      <div>
-                        <div class="font-display text-base font-bold text-alabaster">Muhamad Fadhli Alfarizi</div>
-                        <div class="text-xs text-mist/75">Jakarta Timur / Sumedang, Indonesia</div>
-                      </div>
-                      <div class="space-y-1.5 pt-2 border-t border-verdigris/15 text-xs">
-                        <div class="font-mono-tabular text-[10px] uppercase tracking-wider text-ochre-300">Focus Areas</div>
-                        <p class="text-mist/90 leading-relaxed">
-                          Statistical Modeling · Exploratory Data Analysis · Statistical Quality Control · Time Series · Survey Data
-                        </p>
-                      </div>
-                    </div>
-
-                    <!-- Stylized Barcode -->
-                    <div class="space-y-3">
-                      <div class="rounded-lg bg-pine-950/70 border border-verdigris/15 p-3 space-y-1.5">
-                        <svg viewBox="0 0 220 34" class="w-full h-7" fill="#E2ECE8" aria-hidden="true">
-                          <rect x="2" y="2" width="3" height="30"/><rect x="8" y="2" width="1.5" height="30"/><rect x="13" y="2" width="4" height="30"/>
-                          <rect x="21" y="2" width="2" height="30"/><rect x="27" y="2" width="5" height="30"/><rect x="36" y="2" width="1.5" height="30"/>
-                          <rect x="41" y="2" width="3" height="30"/><rect x="48" y="2" width="2" height="30"/><rect x="54" y="2" width="4.5" height="30"/>
-                          <rect x="63" y="2" width="1.5" height="30"/><rect x="68" y="2" width="3" height="30"/><rect x="76" y="2" width="5" height="30"/>
-                          <rect x="85" y="2" width="2" height="30"/><rect x="91" y="2" width="3" height="30"/><rect x="99" y="2" width="1.5" height="30"/>
-                          <rect x="104" y="2" width="4" height="30"/><rect x="113" y="2" width="2" height="30"/><rect x="119" y="2" width="3.5" height="30"/>
-                          <rect x="127" y="2" width="1.5" height="30"/><rect x="133" y="2" width="5" height="30"/><rect x="142" y="2" width="2" height="30"/>
-                          <rect x="148" y="2" width="3" height="30"/><rect x="156" y="2" width="4" height="30"/><rect x="164" y="2" width="1.5" height="30"/>
-                          <rect x="170" y="2" width="3" height="30"/><rect x="178" y="2" width="2" height="30"/><rect x="184" y="2" width="5" height="30"/>
-                          <rect x="193" y="2" width="2" height="30"/><rect x="199" y="2" width="3.5" height="30"/><rect x="207" y="2" width="1.5" height="30"/>
-                          <rect x="212" y="2" width="4" height="30"/>
-                        </svg>
-                        <div class="font-mono-tabular text-[9px] text-center tracking-[0.25em] text-mist/70">UNPAD-FMIPA-STAT-2024</div>
-                      </div>
-
-                      <div class="space-y-2">
-                        <a href="assets/CV-Muhamad-Fadhli-Alfarizi.pdf" target="_blank" rel="noopener noreferrer" data-no-flip class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-verdigris hover:bg-alabaster text-pine-950 transition">
-                          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                          <span>Download CV (PDF)</span>
-                        </a>
-                        <div class="grid grid-cols-2 gap-2">
-                          <button type="button" id="card-copy-email" data-no-flip class="px-3 py-2 rounded-xl text-[11px] font-semibold border border-verdigris/30 bg-pine-950/60 hover:border-ochre-300 text-alabaster transition">
-                            Copy Email
-                          </button>
-                          <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-no-flip class="text-center px-3 py-2 rounded-xl text-[11px] font-semibold border border-verdigris/30 bg-pine-950/60 hover:border-ochre-300 text-alabaster transition">
-                            LinkedIn ↗
-                          </a>
+                <!-- Flippable 3D ID Card Scene -->
+                <div class="id-flip-scene w-full">
+                  <div id="id-card-inner" data-cursor="flip card" role="button" tabindex="0" aria-label="My ID card. Press to flip it over for my contact details and CV." class="id-flip-inner cursor-pointer">
+                    <!-- FRONT FACE (Exact Kenza Card Structure: Monogram + Punch Slot + Name + Square Photo + Based In / Open To + ID Footer) -->
+                    <div class="id-face id-face-front rounded-[22px] border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 px-5 pt-4 pb-4 shadow-[0_18px_40px_-16px_rgba(15,34,31,0.22)] space-y-3.5">
+                      <!-- Card Top Punch Slot + Brand Row -->
+                      <div class="flex flex-col items-center gap-2">
+                        <span class="w-12 h-2 rounded-full bg-alabaster dark:bg-pine-950 border border-pine/15 shadow-inner"></span>
+                        <div class="w-full flex items-center justify-between pt-0.5">
+                          <!-- Mini Architectural MF Mark -->
+                          <svg viewBox="0 0 32 34" class="w-5 h-5" fill="none" aria-hidden="true">
+                            <path d="M2 16 C2 6, 8 2, 15 2 L15 11 C10 11, 8 13, 8 16 Z" class="fill-verdigris/60"/>
+                            <path d="M15 16 C15 7, 22 4, 30 7 C29 15, 24 19, 15 19 Z" class="fill-pine-950 dark:fill-alabaster"/>
+                            <path d="M2 32 L2 21 C6 18, 11 17, 15 19 L15 25 C15 29, 10 32, 2 32 Z" class="fill-pine dark:fill-verdigris"/>
+                            <circle cx="21" cy="24" r="3.5" class="fill-verdigris/70"/>
+                          </svg>
+                          <span class="text-xs tracking-[0.06em] text-pine-950 dark:text-alabaster">
+                            <span class="font-normal text-pine-900/70 dark:text-mist/75">fadhli</span><strong class="font-display font-extrabold">alfarizi</strong>
+                          </span>
                         </div>
                       </div>
 
-                      <div class="text-right font-mono-tabular text-[10px] text-ochre-300">flip back ↺</div>
+                      <!-- Crisp Rounded Square Portrait Frame -->
+                      <div class="relative aspect-square rounded-2xl overflow-hidden bg-pine-950 border border-pine/10 dark:border-verdigris/20">
+                        <img id="hero-avatar" src="assets/profile-fadhli.jpg" alt="Portrait of Muhamad Fadhli Alfarizi" draggable="false" fetchpriority="high" class="w-full h-full object-cover object-top" />
+                        <div id="hero-avatar-fallback" class="hidden w-full h-full bg-pine dark:bg-pine-800 flex items-center justify-center text-alabaster text-5xl font-display font-extrabold">MF</div>
+                      </div>
+
+                      <!-- Identity Title Block -->
+                      <div class="text-center space-y-0.5">
+                        <div class="font-display text-[15px] font-extrabold tracking-[0.06em] uppercase text-pine-950 dark:text-alabaster leading-tight">
+                          MUHAMAD FADHLI ALFARIZI
+                        </div>
+                        <div class="text-[11px] text-pine-900/70 dark:text-mist/75 leading-snug">
+                          statistics undergraduate (s-1)<br/>data analyst · quality control
+                        </div>
+                      </div>
+
+                      <!-- Exact Reference 2-Column Metadata Row (based in | open to) -->
+                      <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-pine/10 dark:border-verdigris/15 text-[10.5px]">
+                        <div>
+                          <div class="font-mono-tabular text-[9px] text-pine-900/50 dark:text-mist/50">based in</div>
+                          <div class="font-semibold text-pine-950 dark:text-alabaster leading-tight mt-0.5">Jakarta / Sumedang, ID</div>
+                        </div>
+                        <div>
+                          <div class="font-mono-tabular text-[9px] text-pine-900/50 dark:text-mist/50">open to</div>
+                          <div class="font-semibold text-pine-950 dark:text-alabaster leading-tight mt-0.5">data · statistics · research</div>
+                        </div>
+                      </div>
+
+                      <!-- Exact Reference Bottom Hairline Footer -->
+                      <div class="pt-2 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px]">
+                        <span class="text-pine-900/55 dark:text-mist/55">ID · 2026</span>
+                        <span class="font-semibold text-ochre-600 dark:text-ochre-300">tap to flip ↻</span>
+                      </div>
+                    </div>
+
+                    <!-- BACK FACE (Exact Reference Deep Studio Card: say hello + 4 contact rows + Download CV ↓ + compact bottom barcode + let's talk + flip back ↺) -->
+                    <div class="id-face id-face-back rounded-[22px] border border-pine-700/80 dark:border-verdigris/30 bg-pine-950 text-alabaster px-5 pt-5 pb-4 shadow-[0_18px_40px_-16px_rgba(15,34,31,0.35)] flex flex-col justify-between">
+                      <div class="space-y-4">
+                        <div class="flex flex-col items-center gap-2.5">
+                          <span class="w-12 h-2 rounded-full bg-pine-900 border border-verdigris/20"></span>
+                          <div class="w-full flex items-center justify-between">
+                            <span class="micro-track text-[11px] font-semibold text-verdigris">say hello</span>
+                            <span class="font-mono-tabular text-[10px] text-mist/50">ID · 2026</span>
+                          </div>
+                        </div>
+
+                        <!-- Exact Reference 4-Item Contact List -->
+                        <ul class="divide-y divide-verdigris/15 text-xs">
+                          <li class="py-2.5 flex items-center justify-between gap-2">
+                            <span class="font-mono-tabular text-[10px] text-mist/60 shrink-0">email</span>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                              <a href="mailto:alfarizifadhli20@gmail.com" data-no-flip class="text-[11px] font-semibold text-alabaster hover:text-verdigris truncate transition">alfarizifadhli20@gmail.com</a>
+                              <button type="button" id="card-copy-email" data-no-flip aria-label="Copy email address" class="text-mist/60 hover:text-ochre-300 shrink-0 transition" title="Copy email">
+                                <i data-lucide="copy" class="w-3 h-3"></i>
+                              </button>
+                            </div>
+                          </li>
+                          <li class="py-2.5 flex items-center justify-between gap-2">
+                            <span class="font-mono-tabular text-[10px] text-mist/60 shrink-0">instagram</span>
+                            <a href="https://www.instagram.com/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-no-flip class="text-[11px] font-semibold text-alabaster hover:text-verdigris transition">@fadhlialfarizi</a>
+                          </li>
+                          <li class="py-2.5 flex items-center justify-between gap-2">
+                            <span class="font-mono-tabular text-[10px] text-mist/60 shrink-0">linkedin</span>
+                            <a href="https://www.linkedin.com/in/fadhlialfarizi" target="_blank" rel="noopener noreferrer" data-no-flip class="text-[11px] font-semibold text-alabaster hover:text-verdigris transition">in/fadhlialfarizi</a>
+                          </li>
+                          <li class="py-2.5 flex items-center justify-between gap-2">
+                            <span class="font-mono-tabular text-[10px] text-mist/60 shrink-0">location</span>
+                            <span class="text-[11px] font-semibold text-alabaster">Jakarta / Sumedang, ID</span>
+                          </li>
+                        </ul>
+
+                        <!-- Reference Download CV Pill Button -->
+                        <a href="assets/CV-Muhamad-Fadhli-Alfarizi.pdf" target="_blank" rel="noopener noreferrer" data-no-flip class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-verdigris hover:bg-alabaster text-pine-950 transition">
+                          <span>Download CV ↓</span>
+                        </a>
+                      </div>
+
+                      <!-- Exact Reference Compact Barcode Footer Bar (Mini Bars + let's talk + flip back ↺) -->
+                      <div class="pt-3 border-t border-verdigris/15 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                          <svg viewBox="0 0 64 20" class="w-12 h-4 shrink-0" fill="#E2ECE8" aria-hidden="true">
+                            <rect x="0" y="0" width="2.5" height="20"/><rect x="4" y="0" width="1.2" height="20"/><rect x="7" y="0" width="3" height="20"/>
+                            <rect x="12" y="0" width="1.5" height="20"/><rect x="16" y="0" width="3.5" height="20"/><rect x="22" y="0" width="1.2" height="20"/>
+                            <rect x="25" y="0" width="2.5" height="20"/><rect x="30" y="0" width="1.5" height="20"/><rect x="34" y="0" width="3" height="20"/>
+                            <rect x="39" y="0" width="1.2" height="20"/><rect x="42" y="0" width="2.8" height="20"/><rect x="47" y="0" width="1.5" height="20"/>
+                            <rect x="51" y="0" width="3.2" height="20"/><rect x="57" y="0" width="1.2" height="20"/><rect x="60" y="0" width="3" height="20"/>
+                          </svg>
+                          <span class="text-[11px] font-semibold text-alabaster/90">let's talk</span>
+                        </div>
+                        <span class="font-mono-tabular text-[10px] text-ochre-300">flip back ↺</span>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Quick Action Below ID Card -->
-              <div class="mt-4 flex items-center justify-center gap-2.5">
-                <button id="flip-card-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white/90 dark:bg-pine-900 hover:border-ochre dark:hover:border-ochre-300 transition">
-                  Flip ID Card ↻
-                </button>
-                <a href="assets/CV-Muhamad-Fadhli-Alfarizi.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
-                  <span>CV PDF</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
+              <!-- Quiet Reference Hint Directly Under Card -->
+              <p class="mt-3.5 text-center font-mono-tabular text-[11px] tracking-[0.14em] text-pine-900/50 dark:text-mist/55 select-none">
+                drag to swing · tap to flip
+              </p>
             </div>
           </div>
 
@@ -1193,8 +1221,6 @@
             <g class="desk-hotspot" data-desk-station="publications" data-cursor="publications" role="button" tabindex="0" aria-label="Station 3: Publications, SQC Book, and Statistics Tools" transform="translate(64, 240)">
               <rect x="0" y="14" width="212" height="140" fill="transparent"/>
               <g class="desk-item-inner">
-                <!-- Luminous Hover Glow Behind Books & Calculator -->
-                <rect class="desk-glow-layer" x="62" y="18" width="142" height="132" rx="10" fill="#5EC4B4" fill-opacity="0.16" stroke="#5EC4B4" stroke-width="2"/>
                 <!-- Potted Succulent -->
                 <path d="M22 150 L14 116 L50 116 L42 150 Z" fill="#A5611B"/>
                 <path d="M32 116 C 18 92, 10 84, 6 70 C 20 76, 28 90, 32 116 Z" fill="#14534B"/>
@@ -1204,9 +1230,7 @@
                 <g transform="translate(92, 20)">
                   <rect x="0" y="0" width="76" height="54" rx="7" fill="#0F221F" stroke="#14534B" stroke-width="1.5"/>
                   <rect x="7" y="7" width="62" height="19" rx="3" fill="#E2ECE8"/>
-                  <rect class="desk-glow-layer" x="7" y="7" width="62" height="19" rx="3" fill="#5EC4B4" fill-opacity="0.35"/>
                   <text x="12" y="20" fill="#0F221F" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">Z=1.96  α</text>
-                  <!-- Calculator Key Grid -->
                   <g fill="#2A4641">
                     <rect x="8" y="31" width="11" height="7" rx="1.5"/><rect x="23" y="31" width="11" height="7" rx="1.5"/>
                     <rect x="38" y="31" width="11" height="7" rx="1.5"/><rect x="53" y="31" width="15" height="7" rx="1.5" fill="#5EC4B4"/>
@@ -1221,7 +1245,6 @@
                 <text x="88" y="115" fill="#F4F7F5" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">BIAStatistics 6(2)</text>
                 <rect x="82" y="75" width="96" height="23" rx="3" fill="#C87D2F"/>
                 <text x="95" y="90" fill="#FFFFFF" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">SNSA V 2026</text>
-                <!-- Hotspot Badge 3 (Positioned Cleanly on Outer Corner) -->
                 <g transform="translate(184, 30)">
                   <g class="hotspot-badge-inner">
                     <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
@@ -1232,30 +1255,21 @@
               </g>
             </g>
 
-            <!-- STATION 1: MAIN ANALYST MONITOR (X̄ Control Chart + Normal Bell Curve Inset — Illuminates On Hover!) -->
+            <!-- STATION 1: MAIN ANALYST MONITOR (Clean Embossed Lift On Hover — Zero Neon Outline!) -->
             <g class="desk-hotspot" data-desk-station="projects" data-cursor="selected projects" role="button" tabindex="0" aria-label="Station 1: Selected Projects — X-bar Control Chart" transform="translate(304, 146)">
               <rect x="-12" y="-20" width="348" height="270" fill="transparent"/>
               <g class="desk-item-inner">
-                <!-- Subtle Unpad Mortarboard Cap on Top-Right Bezel -->
                 <g transform="translate(274, -14) rotate(7)">
                   <polygon points="0,10 26,0 52,10 26,20" fill="#0F221F"/>
                   <path d="M12,15 L12,24 Q26,30 40,24 L40,15" fill="#14534B"/>
                   <line x1="46" y1="12" x2="48" y2="27" stroke="#E5A95C" stroke-width="1.6"/>
                   <circle cx="48" cy="28" r="2.2" fill="#E5A95C"/>
                 </g>
-                <!-- Stand Firmly Planted on Tabletop -->
                 <rect x="134" y="206" width="54" height="32" fill="#16302B"/>
                 <rect x="102" y="236" width="118" height="8" rx="4" fill="#0F221F"/>
-                <!-- Illuminated Outer Aura When Hovered -->
-                <rect class="desk-glow-layer" x="-4" y="-4" width="330" height="218" rx="17" fill="none" stroke="#5EC4B4" stroke-width="3.5" stroke-opacity="0.85"/>
-                <!-- Screen Frame -->
                 <rect x="0" y="0" width="322" height="210" rx="14" fill="#0F221F" filter="url(#deskCardShadow)"/>
-                <rect x="12" y="12" width="298" height="186" rx="8" fill="#F1F6F4"/>
-                <!-- Bright Illuminated Screen Backlight Layer -->
-                <rect class="desk-glow-layer" x="12" y="12" width="298" height="186" rx="8" fill="#FFFFFF" stroke="#5EC4B4" stroke-width="2"/>
-                <!-- Live X-Bar Control Chart Inside Monitor -->
+                <rect x="12" y="12" width="298" height="186" rx="8" fill="#F4F7F5"/>
                 <text x="26" y="34" fill="#14534B" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">X̄ CONTROL CHART · 155 CURRENCIES</text>
-                <!-- Mini Normal Distribution Inset Pill (Top-Right Inside Monitor) -->
                 <g transform="translate(238, 20)">
                   <rect x="0" y="0" width="58" height="22" rx="4" fill="#E2ECE8" fill-opacity="0.85"/>
                   <path d="M6 18 C 16 18, 20 5, 29 5 C 38 5, 42 18, 52 18" fill="rgba(94,196,180,0.35)" stroke="#14534B" stroke-width="1.3"/>
@@ -1272,8 +1286,7 @@
                   <circle cx="34" cy="118" r="3.6"/><circle cx="96" cy="112" r="3.6"/>
                   <circle cx="158" cy="98" r="3.6"/><circle cx="220" cy="88" r="3.6"/><circle cx="248" cy="101" r="3.6"/>
                 </g>
-                <text id="desk-monitor-status" x="26" y="184" fill="#6B7F7B" font-size="8.2" font-family="JetBrains Mono, monospace">Point at any station to peek · click to explore</text>
-                <!-- Hotspot Badge 1 (Clean Outer Top-Left Corner) -->
+                <text id="desk-monitor-status" x="26" y="184" fill="#6B7F7B" font-size="8.2" font-family="JetBrains Mono, monospace">Point at any station to peek · click to open</text>
                 <g transform="translate(4, 2)">
                   <g class="hotspot-badge-inner">
                     <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
@@ -1286,14 +1299,12 @@
 
             <!-- Center Desk Props: MF Mug + Mini Gold Achievement Trophy -->
             <g transform="translate(640, 344)">
-              <!-- Coffee Mug -->
               <rect x="0" y="10" width="32" height="36" rx="5" fill="#FFFFFF" stroke="#0F221F" stroke-width="2"/>
               <path d="M32 18 C41 18, 41 36, 32 36" fill="none" stroke="#0F221F" stroke-width="2.2"/>
               <text x="16" y="32" text-anchor="middle" fill="#14534B" font-size="9.5" font-weight="800" font-family="Bricolage Grotesque, sans-serif">MF</text>
               <path d="M11 4 C9 -2, 14 -4, 12 -10" stroke="#5EC4B4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
               <path d="M21 4 C19 -2, 24 -4, 22 -10" stroke="#5EC4B4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
             </g>
-            <!-- Mini Putra Himasta / Academic Trophy Stand -->
             <g transform="translate(682, 338)">
               <rect x="2" y="45" width="24" height="7" rx="2" fill="#0F221F"/>
               <rect x="7" y="40" width="14" height="5" rx="1" fill="#A5611B"/>
@@ -1304,18 +1315,15 @@
               <circle cx="14" cy="20" r="2.2" fill="#FFF7E6"/>
             </g>
 
-            <!-- STATION 2: ANALYST LAPTOP (R / Python / SQL & Distribution Bars — Lights Up On Hover!) -->
+            <!-- STATION 2: ANALYST LAPTOP (Embossed Lift On Hover — Zero Neon Outline!) -->
             <g class="desk-hotspot" data-desk-station="more-projects" data-cursor="more projects" role="button" tabindex="0" aria-label="Station 2: More Projects and GitHub repositories" transform="translate(722, 272)">
               <rect x="-12" y="-14" width="208" height="136" fill="transparent"/>
               <g class="desk-item-inner">
-                <rect class="desk-glow-layer" x="6" y="-4" width="174" height="114" rx="12" fill="none" stroke="#5EC4B4" stroke-width="3" stroke-opacity="0.85"/>
                 <rect x="10" y="0" width="166" height="106" rx="9" fill="#0F221F" filter="url(#deskCardShadow)"/>
                 <rect x="18" y="8" width="150" height="90" rx="5" fill="#16302B"/>
-                <rect class="desk-glow-layer" x="18" y="8" width="150" height="90" rx="5" fill="#1F4A42" stroke="#5EC4B4" stroke-width="1.5"/>
                 <text x="27" y="25" fill="#5EC4B4" font-size="8.2" font-weight="600" font-family="JetBrains Mono, monospace">&gt; library(qcc)</text>
                 <text x="27" y="40" fill="#E5A95C" font-size="8.2" font-family="JetBrains Mono, monospace">z &lt;- scale(fx_155)</text>
                 <text x="27" y="55" fill="#F4F7F5" font-size="8.2" font-family="JetBrains Mono, monospace">qcc(z, type="xbar")</text>
-                <!-- Mini Statistical Histogram Output Inside Terminal -->
                 <g transform="translate(27, 66)">
                   <rect x="0" y="14" width="12" height="10" rx="1.5" fill="#5EC4B4" fill-opacity="0.55"/>
                   <rect x="16" y="8" width="12" height="16" rx="1.5" fill="#5EC4B4" fill-opacity="0.78"/>
@@ -1325,7 +1333,6 @@
                   <text x="86" y="20" fill="#9FD7CE" font-size="7.5" font-family="JetBrains Mono, monospace">p &lt; .05</text>
                 </g>
                 <path d="M0 106 L186 106 L196 118 L-10 118 Z" fill="#2A4641"/>
-                <!-- Hotspot Badge 2 -->
                 <g transform="translate(178, 2)">
                   <g class="hotspot-badge-inner">
                     <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
@@ -1336,16 +1343,13 @@
               </g>
             </g>
 
-            <!-- STATION 4: FIELD SURVEY & LAB CLIPBOARD + PEN (Experience & Organizations — Lights Up On Hover!) -->
+            <!-- STATION 4: FIELD SURVEY & LAB CLIPBOARD + PEN (Embossed Lift On Hover — Zero Neon Outline!) -->
             <g class="desk-hotspot" data-desk-station="experience" data-cursor="experience" role="button" tabindex="0" aria-label="Station 4: Experience and Organizations" transform="translate(932, 286)">
               <rect x="-8" y="-10" width="124" height="118" fill="transparent"/>
               <g class="desk-item-inner">
-                <rect class="desk-glow-layer" x="-4" y="4" width="104" height="104" rx="11" fill="none" stroke="#5EC4B4" stroke-width="3"/>
                 <rect x="0" y="8" width="96" height="96" rx="8" fill="#E2ECE8" stroke="#14534B" stroke-width="2" filter="url(#deskCardShadow)"/>
-                <rect class="desk-glow-layer" x="2" y="10" width="92" height="92" rx="6" fill="#FFFFFF" fill-opacity="0.65"/>
                 <rect x="28" y="0" width="40" height="16" rx="4" fill="#14534B"/>
                 <text x="12" y="34" fill="#0F221F" font-size="8.2" font-weight="700" font-family="JetBrains Mono, monospace">SURVEY · LAB</text>
-                <!-- Survey Checkmarks & Data Lines -->
                 <rect x="12" y="43" width="7" height="7" rx="1.5" fill="#14534B"/>
                 <line x1="24" y1="46.5" x2="82" y2="46.5" stroke="#14534B" stroke-width="2" stroke-opacity="0.55"/>
                 <rect x="12" y="57" width="7" height="7" rx="1.5" fill="#5EC4B4"/>
@@ -1353,13 +1357,11 @@
                 <rect x="12" y="71" width="7" height="7" rx="1.5" fill="#C87D2F"/>
                 <line x1="24" y1="74.5" x2="78" y2="74.5" stroke="#C87D2F" stroke-width="2"/>
                 <text x="12" y="94" fill="#14534B" font-size="8" font-weight="600" font-family="JetBrains Mono, monospace">Unpad · RSHS</text>
-                <!-- Pen Clipped on Right Side -->
                 <g transform="translate(102, 24) rotate(4)">
                   <rect x="0" y="0" width="6" height="62" rx="3" fill="#0F221F"/>
                   <rect x="0" y="4" width="6" height="12" rx="2" fill="#C87D2F"/>
                   <polygon points="0,62 6,62 3,70" fill="#E5A95C"/>
                 </g>
-                <!-- Hotspot Badge 4 -->
                 <g transform="translate(96, 8)">
                   <g class="hotspot-badge-inner">
                     <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
@@ -1386,35 +1388,27 @@
             <line x1="1020" y1="406" x2="1042" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="978" y1="406" x2="960" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
 
-            <!-- STATION 5: INTERACTIVE DESK DRAWER WITH HANGING GOLD ACHIEVEMENT MEDAL (Exact Kenza Easter Egg!) -->
+            <!-- STATION 5: INTERACTIVE DESK DRAWER WITH HANGING GOLD ACHIEVEMENT MEDAL (Embossed Lift!) -->
             <g id="desk-drawer-btn" class="desk-hotspot" data-desk-station="drawer" data-cursor="open awards" role="button" tabindex="0" aria-label="Station 5: Awards Medal and Certificates Drawer" transform="translate(744, 406)">
               <rect x="-10" y="-4" width="224" height="130" fill="transparent"/>
               <g class="desk-item-inner">
-                <rect class="desk-glow-layer" x="-4" y="-3" width="212" height="122" rx="9" fill="none" stroke="#E5A95C" stroke-width="3"/>
                 <rect x="0" y="0" width="204" height="116" rx="6" fill="#16302B" stroke="#0F221F" stroke-width="2" filter="url(#deskCardShadow)"/>
                 <line x1="12" y1="58" x2="192" y2="58" stroke="#5EC4B4" stroke-width="1.2" stroke-opacity="0.28"/>
-                <!-- Clean Centered Drawer Handles (Left of Medal — Zero Overlap!) -->
                 <rect x="64" y="25" width="46" height="7" rx="3.5" fill="#E2ECE8" fill-opacity="0.85"/>
                 <rect x="64" y="83" width="46" height="7" rx="3.5" fill="#5EC4B4" fill-opacity="0.8"/>
 
-                <!-- GLEAMING GOLD ACHIEVEMENT MEDAL HANGING OUT OF DRAWER TOP (Like Kenza's Medal!) -->
+                <!-- GLEAMING GOLD ACHIEVEMENT MEDAL HANGING OUT OF DRAWER TOP -->
                 <g transform="translate(154, 0)">
-                  <!-- Dual Pine & Ochre Ribbon Hanging From Drawer Seam -->
                   <polygon points="-13,0 -5,0 1,56 -6,56" fill="#14534B"/>
                   <polygon points="13,0 5,0 -1,56 6,56" fill="#B86B21"/>
                   <polygon points="-8,0 -5,0 0,56 -2,56" fill="#5EC4B4" fill-opacity="0.8"/>
-                  <!-- Clasp Ring -->
                   <rect x="-7" y="52" width="14" height="5" rx="2" fill="#E5A95C" stroke="#A5611B" stroke-width="1"/>
-                  <!-- Golden Glow Aura on Hover -->
-                  <circle class="desk-glow-layer" cx="0" cy="76" r="25" fill="#E5A95C" fill-opacity="0.32"/>
-                  <!-- Circular Gold Medallion -->
                   <circle cx="0" cy="76" r="20" fill="#E5A95C" stroke="#A5611B" stroke-width="2.2"/>
                   <circle cx="0" cy="76" r="15.5" fill="none" stroke="#FFF7E6" stroke-width="1" stroke-dasharray="2.5 2"/>
                   <text x="0" y="72.5" text-anchor="middle" dominant-baseline="central" fill="#0F221F" font-size="6.8" font-weight="800" font-family="JetBrains Mono, monospace">open</text>
                   <text x="0" y="81.5" text-anchor="middle" dominant-baseline="central" fill="#0F221F" font-size="6.8" font-weight="800" font-family="JetBrains Mono, monospace">me ✦</text>
                 </g>
 
-                <!-- Hotspot Badge 5 (Clean Top-Left Corner) -->
                 <g transform="translate(8, 8)">
                   <g class="hotspot-badge-inner">
                     <circle cx="0" cy="0" r="15" fill="#5EC4B4" fill-opacity="0.25"/>
@@ -1476,48 +1470,38 @@
 
           <p class="text-center text-xs text-pine-900/65 dark:text-mist/65">
             otherwise,
-            <a href="#projects" data-cursor="view all" class="font-semibold text-pine dark:text-verdigris underline decoration-ochre/60 underline-offset-4 hover:text-ochre-600 dark:hover:text-ochre-300 transition">
-              view all sections below ↓
-            </a>
+            <button id="view-all-sections-btn" type="button" data-cursor="view all" class="font-semibold text-pine dark:text-verdigris underline decoration-ochre/60 underline-offset-4 hover:text-ochre-600 dark:hover:text-ochre-300 transition">
+              view all at once 5 ↓
+            </button>
           </p>
         </div>
 
-        <!-- EXPANDABLE DESK STATION GALLERY TRAY (Opens Right Below Desk Like Kenza's 2.1–2.4 View!) -->
-        <div id="desk-station-panel" class="hidden rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 p-5 sm:p-6 shadow-md space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-pine/15 dark:border-verdigris/15">
-            <div class="space-y-1">
-              <div id="station-tray-eyebrow" class="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-ochre-600 dark:text-ochre-300">STATION 01</div>
-              <h3 id="station-tray-title" class="font-display text-xl sm:text-2xl font-extrabold text-pine-950 dark:text-alabaster">Selected Projects</h3>
-              <p id="station-tray-desc" class="text-xs sm:text-sm text-pine-900/75 dark:text-mist/75">Quick desk preview — inspect items directly or jump to the full section below.</p>
+        <!-- KENZA-STYLE ACTIVE SECTION HEADER BAR + CLOSE PILL (Only Visible When a Station or View-All Is Open!) -->
+        <div id="desk-active-bar" class="hidden scroll-mt-20 pt-8 mt-4 border-t border-pine/15 dark:border-verdigris/15">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-baseline gap-4 min-w-0">
+              <span id="desk-bar-num" class="font-display text-3xl sm:text-4xl font-extrabold text-ochre-600 dark:text-ochre-300 shrink-0">2.1</span>
+              <div class="space-y-0.5 min-w-0">
+                <div id="desk-bar-title" class="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.26em] text-pine-950 dark:text-alabaster">SELECTED PROJECTS</div>
+                <p id="desk-bar-sub" class="text-xs text-pine-900/65 dark:text-mist/65">Applied case studies in statistical quality control and data analysis</p>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <a id="station-tray-jump" href="#projects" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
-                <span id="station-tray-jump-label">Jump to full section</span>
-                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-              </a>
-              <button id="close-station-tray" type="button" aria-label="Close station preview" class="w-8 h-8 rounded-lg border border-pine/15 dark:border-verdigris/20 hover:bg-mist dark:hover:bg-pine-800 flex items-center justify-center text-pine-950 dark:text-alabaster transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
-            </div>
+            <button id="desk-close-section-btn" type="button" data-cursor="close" class="inline-flex items-center gap-2.5 pl-4 pr-2 py-1.5 rounded-full border border-pine/15 dark:border-verdigris/25 bg-white dark:bg-pine-900 shadow-sm hover:border-ochre dark:hover:border-ochre-300 text-xs font-semibold text-pine-950 dark:text-alabaster transition shrink-0">
+              <span>close</span>
+              <span class="w-6 h-6 rounded-full bg-pine-950 dark:bg-verdigris text-alabaster dark:text-pine-950 flex items-center justify-center">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
           </div>
-          <div id="station-tray-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SELECTED PROJECTS + STATISTICAL PIPELINE WALKTHROUGH ==================== -->
-    <section id="projects" class="section-divider scroll-mt-20 py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 reveal">
-        <div class="space-y-2">
-          <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.1 · selected projects</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
-            Selected Projects
-          </h2>
-          <p class="text-sm sm:text-base text-pine-900/75 dark:text-mist/75 max-w-2xl">
-            Applied case studies in statistical quality control and data analysis.
-          </p>
-        </div>
-
+    <!-- ==================== DESK-CONTROLLED CONTENT PANELS (HIDDEN UNTIL SELECTED OR VIEW-ALL) ==================== -->
+    <div id="desk-panels-container">
+    <!-- ==================== 2.1 SELECTED PROJECTS + INTERACTIVE DOT CHART WALKTHROUGH ==================== -->
+    <section id="projects" data-desk-panel="projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <!-- Case Study 01 Card -->
         <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm space-y-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -1594,46 +1578,83 @@
             </div>
           </div>
 
-          <!-- Interactive Statistical Pipeline Walkthrough (Statistics Adaptation of Kenza's "Walk through HAVEN") -->
+          <!-- Interactive Dot-on-Chart Statistical Walkthrough (Exact Reference "Walk through" Split Card!) -->
           <div class="pt-6 border-t border-pine/15 dark:border-verdigris/15 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="micro-track text-[11px] font-semibold text-pine dark:text-verdigris">walk through the statistical pipeline</div>
-              <span class="font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">click any step</span>
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h4 class="font-display text-sm sm:text-base font-extrabold text-ochre-700 dark:text-ochre-300">Walk through the X̄ Control Chart</h4>
+              <span class="text-xs text-pine-900/60 dark:text-mist/60">· tap a dot to inspect each stage</span>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-              <!-- Left: 4 Clickable Pipeline Nodes -->
-              <div class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-2">
-                <button type="button" data-pipe="0" data-cursor="step 01" class="pipe-node active text-left rounded-xl border border-pine/20 dark:border-verdigris/25 bg-alabaster dark:bg-pine-950 px-3.5 py-2.5 transition">
-                  <div class="font-mono-tabular text-[10px] opacity-80">STEP 01</div>
-                  <div class="font-display text-xs sm:text-sm font-bold">Data Ingestion</div>
-                </button>
-                <button type="button" data-pipe="1" data-cursor="step 02" class="pipe-node text-left rounded-xl border border-pine/20 dark:border-verdigris/25 bg-alabaster dark:bg-pine-950 px-3.5 py-2.5 transition">
-                  <div class="font-mono-tabular text-[10px] opacity-75">STEP 02</div>
-                  <div class="font-display text-xs sm:text-sm font-bold">Z-Score Scaling</div>
-                </button>
-                <button type="button" data-pipe="2" data-cursor="step 03" class="pipe-node text-left rounded-xl border border-pine/20 dark:border-verdigris/25 bg-alabaster dark:bg-pine-950 px-3.5 py-2.5 transition">
-                  <div class="font-mono-tabular text-[10px] opacity-75">STEP 03</div>
-                  <div class="font-display text-xs sm:text-sm font-bold">X̄ Control Limits</div>
-                </button>
-                <button type="button" data-pipe="3" data-cursor="step 04" class="pipe-node text-left rounded-xl border border-pine/20 dark:border-verdigris/25 bg-alabaster dark:bg-pine-950 px-3.5 py-2.5 transition">
-                  <div class="font-mono-tabular text-[10px] opacity-75">STEP 04</div>
-                  <div class="font-display text-xs sm:text-sm font-bold">Published Benchmark</div>
-                </button>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <!-- Left Floating Rounded Card: Interactive Statistical Pipeline Diagram With Clickable Dots -->
+              <div class="lg:col-span-5 relative rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 p-5 shadow-md flex flex-col justify-between min-h-[270px]">
+                <div class="flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/55 dark:text-mist/60">
+                  <span>Z-STANDARDIZED SERIES</span>
+                  <span>4 STAGES</span>
+                </div>
+
+                <!-- Interactive Diagram Canvas With Positioned Clickable Dots -->
+                <div class="relative w-full aspect-[4/3] my-2">
+                  <svg viewBox="0 0 320 220" class="w-full h-full" fill="none" aria-hidden="true">
+                    <!-- Soft Vertical Stage Columns -->
+                    <line x1="48" y1="22" x2="48" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
+                    <line x1="124" y1="22" x2="124" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
+                    <line x1="200" y1="22" x2="200" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
+                    <line x1="276" y1="22" x2="276" y2="196" class="stroke-pine/10 dark:stroke-verdigris/15" stroke-width="1" stroke-dasharray="3 3"/>
+                    <!-- Control Limit Horizontal Guides -->
+                    <line x1="18" y1="46" x2="304" y2="46" stroke="#C87D2F" stroke-width="1.5" stroke-dasharray="5 5"/>
+                    <line x1="18" y1="112" x2="304" y2="112" stroke="#5EC4B4" stroke-width="2"/>
+                    <line x1="18" y1="176" x2="304" y2="176" stroke="#C87D2F" stroke-width="1.5" stroke-dasharray="5 5"/>
+                    <text x="278" y="39" fill="#B86B21" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
+                    <text x="284" y="105" fill="#14534B" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
+                    <text x="278" y="191" fill="#B86B21" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
+                    <!-- Soft Bell Curve Distribution Backdrop -->
+                    <path d="M24 176 C 85 176, 118 52, 162 52 C 206 52, 239 176, 300 176" fill="rgba(94,196,180,0.08)" stroke="rgba(20,83,75,0.22)" stroke-width="1.4"/>
+                    <!-- Control Series Path -->
+                    <polyline class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.4" points="48,142 124,96 200,72 276,104"/>
+                  </svg>
+
+                  <!-- Floating Active Step Label Pill Directly Over Selected Dot -->
+                  <div id="pipe-dot-label" style="left: 15%; top: 52%;" class="pointer-events-none absolute -translate-x-1/2 -translate-y-full px-3 py-1 rounded-full bg-white dark:bg-pine-900 border border-pine/20 dark:border-verdigris/30 shadow-md text-[11px] font-display font-bold text-pine-950 dark:text-alabaster whitespace-nowrap transition-all duration-300 z-10">
+                    Data Ingestion
+                  </div>
+
+                  <!-- 4 Interactive Circular Dots Placed Directly On Chart Nodes -->
+                  <button type="button" data-pipe="0" data-dot-x="15%" data-dot-y="64.5%" data-dot-name="Data Ingestion" data-cursor="step in" aria-label="Step 1: Data Ingestion" style="left: 15%; top: 64.5%;" class="pipe-node chart-dot-btn active absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">1</button>
+                  <button type="button" data-pipe="1" data-dot-x="38.8%" data-dot-y="43.6%" data-dot-name="Z-Score Scaling" data-cursor="step in" aria-label="Step 2: Z-Score Scaling" style="left: 38.8%; top: 43.6%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">2</button>
+                  <button type="button" data-pipe="2" data-dot-x="62.5%" data-dot-y="32.7%" data-dot-name="X̄ Control Limits" data-cursor="step in" aria-label="Step 3: X-bar Control Limits" style="left: 62.5%; top: 32.7%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">3</button>
+                  <button type="button" data-pipe="3" data-dot-x="86.2%" data-dot-y="47.3%" data-dot-name="Published Benchmark" data-cursor="step in" aria-label="Step 4: Published Benchmark" style="left: 86.2%; top: 47.3%;" class="pipe-node chart-dot-btn absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-pine-950 border-2 border-white shadow-md z-20 flex items-center justify-center text-[9px] font-mono-tabular font-bold text-alabaster">4</button>
+                </div>
+
+                <div class="flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/55 dark:text-mist/55 pt-1 border-t border-pine/10 dark:border-verdigris/15">
+                  <span>01 Scope</span><span>02 Scale</span><span>03 SQC</span><span>04 Output</span>
+                </div>
               </div>
 
-              <!-- Right: Synchronized Stage Detail Panel -->
-              <div class="lg:col-span-7 rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/70 p-5 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <div id="pipe-tag" class="font-mono-tabular text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">STEP 01 · DATASET SCOPE</div>
-                  <h4 id="pipe-title" class="font-display text-lg font-bold text-pine-950 dark:text-alabaster">155 Global Currencies (Apr 2021 – Apr 2026)</h4>
+              <!-- Right Synchronized Stage Card (Exact Reference Split-View Proportion + Dark Pill CTA!) -->
+              <div class="lg:col-span-7 flex flex-col justify-between gap-5 rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/70 p-6 sm:p-7">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="pipe-tag" class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">step 01 · dataset scope</span>
+                    <span id="pipe-tool" class="font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">R · Excel</span>
+                  </div>
+                  <h4 id="pipe-title" class="font-display text-xl sm:text-2xl font-extrabold text-pine-950 dark:text-alabaster leading-snug">
+                    155 Global Currencies (Apr 2021 – Apr 2026)
+                  </h4>
                   <p id="pipe-desc" class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
                     Collected and aligned 61 monthly exchange-rate observations across 155 global currencies to establish an apples-to-apples longitudinal sample without selective peer filtering.
                   </p>
+                  <div class="pt-2">
+                    <span id="pipe-formula" class="inline-block font-mono-tabular text-xs px-3 py-1.5 rounded-lg bg-white dark:bg-pine-900 border border-pine/15 dark:border-verdigris/20 text-pine dark:text-verdigris">
+                      N = 155 currencies × 61 months
+                    </span>
+                  </div>
                 </div>
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs">
-                  <span id="pipe-formula" class="font-mono-tabular px-2.5 py-1 rounded bg-white dark:bg-pine-900 border border-pine/15 dark:border-verdigris/20 text-pine dark:text-verdigris">N = 155 currencies × 61 months</span>
-                  <span id="pipe-tool" class="font-mono-tabular text-[11px] text-pine-900/65 dark:text-mist/65">R · Excel</span>
+
+                <div class="pt-2">
+                  <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-pine-950 hover:bg-ochre-600 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
+                    <span>open the full article →</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -1654,9 +1675,9 @@
       </div>
     </section>
 
-    <!-- ==================== MORE PROJECTS & OPEN SOURCE ==================== -->
-    <section id="more-projects" class="section-divider scroll-mt-20 py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 reveal">
+    <!-- ==================== 2.2 MORE PROJECTS & OPEN SOURCE ==================== -->
+    <section id="more-projects" data-desk-panel="more-projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
         <div class="space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-1">
@@ -1734,9 +1755,9 @@
       </div>
     </section>
 
-    <!-- ==================== 03. PUBLICATIONS & MORE RESEARCH ==================== -->
-    <section id="publications" class="section-divider scroll-mt-20 py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 reveal">
+    <!-- ==================== 2.3 PUBLICATIONS & MORE RESEARCH ==================== -->
+    <section id="publications" data-desk-panel="publications" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
         <div class="space-y-2">
           <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">03 · research &amp; publications</p>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
@@ -1876,9 +1897,9 @@
       </div>
     </section>
 
-    <!-- ==================== 04. EXPERIENCE & ORGANIZATIONS ==================== -->
-    <section id="experience" class="section-divider scroll-mt-20 py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 reveal">
+    <!-- ==================== 2.4 EXPERIENCE & ORGANIZATIONS ==================== -->
+    <section id="experience" data-desk-panel="experience" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
         <div class="space-y-2">
           <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">04 · track record</p>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
@@ -2049,55 +2070,59 @@
       </div>
     </section>
 
-    <!-- ==================== 05. ACHIEVEMENTS (AWARDS & DELEGATIONS ONLY) ==================== -->
-    <section id="achievements" class="section-divider scroll-mt-20 py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 reveal">
-        <div class="space-y-2">
-          <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">05 · awards &amp; delegations</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
-            Achievements
-          </h2>
-          <p class="text-sm sm:text-base text-pine-900/75 dark:text-mist/75 max-w-2xl">
-            Awards, honors, and official competition delegations.
-          </p>
-        </div>
-
-        <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 06. CERTIFICATES (COURSES & TRAINING SLIDE SHOWCASE) ==================== -->
-    <section id="certificates" class="section-divider scroll-mt-20 py-16 sm:py-24">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <!-- ==================== 2.5 ACHIEVEMENTS & CERTIFICATES (DESK DRAWER PANEL) ==================== -->
+    <div id="credentials-panel" data-desk-panel="drawer" class="hidden desk-section-panel">
+      <!-- ACHIEVEMENTS (AWARDS & DELEGATIONS ONLY) -->
+      <section id="achievements" class="scroll-mt-20 pt-6 pb-14 sm:pb-16">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
           <div class="space-y-2">
-            <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">06 · training &amp; courses</p>
+            <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">05 · awards &amp; delegations</p>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
-              Certificates
+              Achievements
             </h2>
             <p class="text-sm sm:text-base text-pine-900/75 dark:text-mist/75 max-w-2xl">
-              Completed training programs, online courses, and technical skill specializations.
+              Awards, honors, and official competition delegations.
             </p>
           </div>
-          <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris shrink-0">1 of 1</span>
+
+          <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </div>
+      </section>
 
-        <div class="max-w-3xl mx-auto space-y-5">
-          <div class="relative" role="region" aria-label="Certificates slide showcase">
-            <button id="prev-cert" type="button" aria-label="Previous certificate" class="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre disabled:opacity-40 disabled:cursor-not-allowed text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i>
-            </button>
-            <button id="next-cert" type="button" aria-label="Next certificate" class="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre disabled:opacity-40 disabled:cursor-not-allowed text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
-              <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
-
-            <div id="cert-stage" class="cert-stage relative h-[400px] sm:h-[420px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
+      <!-- CERTIFICATES (COURSES & TRAINING SLIDE SHOWCASE) -->
+      <section id="certificates" class="section-divider scroll-mt-20 py-14 sm:py-16">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="space-y-2">
+              <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">06 · training &amp; courses</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
+                Certificates
+              </h2>
+              <p class="text-sm sm:text-base text-pine-900/75 dark:text-mist/75 max-w-2xl">
+                Completed training programs, online courses, and technical skill specializations.
+              </p>
+            </div>
+            <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris shrink-0">1 of 1</span>
           </div>
 
-          <div id="cert-dots" class="flex items-center justify-center gap-2"></div>
+          <div class="max-w-3xl mx-auto space-y-5">
+            <div class="relative" role="region" aria-label="Certificates slide showcase">
+              <button id="prev-cert" type="button" aria-label="Previous certificate" class="absolute left-0 sm:left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre disabled:opacity-40 disabled:cursor-not-allowed text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button id="next-cert" type="button" aria-label="Next certificate" class="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900/95 hover:border-ochre disabled:opacity-40 disabled:cursor-not-allowed text-pine-950 dark:text-alabaster shadow-md flex items-center justify-center transition">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+
+              <div id="cert-stage" class="cert-stage relative h-[400px] sm:h-[420px] overflow-hidden cursor-grab active:cursor-grabbing"></div>
+            </div>
+
+            <div id="cert-dots" class="flex items-center justify-center gap-2"></div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+    </div>
 
     <!-- ==================== CONTACT (KENZA-INSPIRED TWO-TONE EDITORIAL CLOSING) ==================== -->
     <section id="contact" class="section-divider scroll-mt-20 py-20 sm:py-28">
@@ -2547,242 +2572,94 @@
       setInterval(updateClock, 1000);
     }
 
-    // Interactive Analyst Desk: Floating Fanned Peek Popovers + Expandable Station Gallery Tray
+    // Interactive Analyst Desk: Floating Fanned Peek Popovers + Show-Only-Selected Full Section + Close Button
     const DESK_STATIONS = {
       projects: {
-        num: '01',
+        barNum: '2.1',
+        barTitle: 'SELECTED PROJECTS',
+        barSub: 'Applied case studies in statistical quality control and data analysis',
         eyebrow: '✦ SELECTED PROJECTS.',
         peekTitle: '1 flagship study',
         peekSub: '155 currencies · Z-score & X̄ chart',
         monitorHint: 'Station 1 · Selected Projects — 155-Currency X̄ Chart',
         anchor: { left: '54%', top: '34%' },
-        jumpHref: '#projects',
-        jumpLabel: 'Full case study & pipeline',
-        trayTitle: 'Selected Projects',
-        trayDesc: 'Flagship statistical quality control study plus open space for upcoming analytical case studies.',
         fanCards: [
           { tag: 'Z-SCORE', label: '155 Currencies', accent: 'pine' },
           { tag: 'X̄ CHART', label: 'UCL · CL · LCL', accent: 'ochre' },
           { tag: '2021–2026', label: '61 Monthly Obs', accent: 'mist' }
-        ],
-        cardsHtml: () => `
-          <article class="md:col-span-2 rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 sm:p-5 flex flex-col justify-between gap-4">
-            <div class="space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tabular">
-                <span class="font-bold text-ochre-600 dark:text-ochre-300">CASE STUDY 01 · 2026</span>
-                <span class="text-pine dark:text-verdigris">R · Microsoft Excel</span>
-              </div>
-              <h4 class="font-display text-base sm:text-lg font-bold text-pine-950 dark:text-alabaster leading-snug">
-                Rupiah Performance Against 155 Global Currencies Using an X̄ Control Chart
-              </h4>
-              <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Standardized 61 monthly exchange-rate periods (Apr 2021 – Apr 2026) via Z-scores and benchmarked Rupiah stability under X̄ Control Chart limits. Published in BIAStatistics Vol. 6 No. 2 and presented at SNSA V.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15">
-              <button type="button" data-tray-note="proj-rupiah" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Method notes</button>
-              <button type="button" data-tray-visual="project-01" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Enlarge schematic</button>
-              <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">Read article ↗</a>
-            </div>
-          </article>
-          <div class="rounded-xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-alabaster/45 dark:bg-pine-950/40 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <span class="font-mono-tabular text-[10px] font-bold text-ochre-600 dark:text-ochre-300">02 · UPCOMING</span>
-              <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">Next Case Studies</h4>
-              <p class="text-xs text-pine-900/70 dark:text-mist/70 leading-relaxed">Reserved for upcoming R, Python, SQL, and dashboard analyses once documented.</p>
-            </div>
-            <a href="#projects" class="text-xs font-semibold text-pine dark:text-verdigris hover:underline underline-offset-4">Inspect 4-step pipeline ↓</a>
-          </div>
-        `
+        ]
       },
       'more-projects': {
-        num: '02',
+        barNum: '2.2',
+        barTitle: 'MORE PROJECTS & GITHUB',
+        barSub: 'Static studio engineering, coursework slots, and live GitHub repository sync',
         eyebrow: '✦ MORE PROJECTS & GITHUB.',
         peekTitle: 'Portfolio + Live Repos',
         peekSub: 'R · Python · SQL · HTML/CSS/JS',
         monitorHint: 'Station 2 · More Projects & Live GitHub Repositories',
         anchor: { left: '72%', top: '52%' },
-        jumpHref: '#more-projects',
-        jumpLabel: 'View More Projects & GitHub',
-        trayTitle: 'More Projects & GitHub Sync',
-        trayDesc: 'Static studio engineering, coursework slots, and live GitHub repository sync from @Muhamad-Fadhli-Alfarizi.',
         fanCards: [
           { tag: 'GITHUB PAGES', label: 'Portfolio Studio', accent: 'pine' },
           { tag: 'R · PYTHON', label: 'qcc / scale()', accent: 'ochre' },
           { tag: 'LIVE API', label: 'Public Repos', accent: 'mist' }
-        ],
-        cardsHtml: () => `
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="font-mono-tabular text-[10px] font-bold text-ochre-600 dark:text-ochre-300">2026 · WEB PORTFOLIO</div>
-              <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Personal Portfolio Website</h4>
-              <p class="text-xs text-pine-900/75 dark:text-mist/75 leading-relaxed">Built with HTML, CSS, interactive SVG, and vanilla JavaScript featuring live desk navigation, flippable ID card, and GitHub API sync.</p>
-            </div>
-            <a href="https://github.com/Muhamad-Fadhli-Alfarizi/Muhamad-Fadhli-Alfarizi.github.io" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-pine dark:text-verdigris hover:underline underline-offset-4">Open GitHub repo ↗</a>
-          </article>
-          <article class="rounded-xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-alabaster/45 dark:bg-pine-950/40 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="font-mono-tabular text-[10px] text-pine-900/60 dark:text-mist/60">COURSEWORK &amp; LABS</div>
-              <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">Notebooks &amp; Models</h4>
-              <p class="text-xs text-pine-900/70 dark:text-mist/70 leading-relaxed">Clustering, prediction, and statistical computing scripts will appear automatically as repositories go public.</p>
-            </div>
-            <span class="font-mono-tabular text-[10px] text-ochre-600 dark:text-ochre-300">Slot open</span>
-          </article>
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="font-mono-tabular text-[10px] font-bold text-pine dark:text-verdigris">GITHUB PROFILE</div>
-              <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">@Muhamad-Fadhli-Alfarizi</h4>
-              <p class="text-xs text-pine-900/75 dark:text-mist/75 leading-relaxed">Browse all public repositories and future open-source contributions directly on GitHub.</p>
-            </div>
-            <a href="https://github.com/Muhamad-Fadhli-Alfarizi" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-ochre-600 dark:text-ochre-300 hover:underline underline-offset-4">Visit GitHub ↗</a>
-          </article>
-        `
+        ]
       },
       publications: {
-        num: '03',
+        barNum: '2.3',
+        barTitle: 'PUBLICATIONS & RESEARCH',
+        barSub: 'Journal articles, co-authored Statistical Quality Control book, and conference proceedings',
         eyebrow: '✦ PUBLICATIONS & BOOK.',
         peekTitle: '3 outputs',
         peekSub: 'BIAStatistics 6(2) · SQC Book · SNSA V',
         monitorHint: 'Station 3 · Publications — Journal, 107p SQC Book & SNSA V',
         anchor: { left: '22%', top: '48%' },
-        jumpHref: '#publications',
-        jumpLabel: 'View all publications',
-        trayTitle: 'Publications & Co-Authored Book',
-        trayDesc: 'Peer-reviewed BIAStatistics journal article, co-authored Statistical Quality Control e-book, and SNSA V presentation.',
         fanCards: [
           { tag: 'JOURNAL', label: 'BIAStatistics 6(2)', accent: 'pine' },
           { tag: 'E-BOOK', label: 'SQC · 107p', img: 'certificates/sqc-book-cover.jpg', accent: 'ochre' },
           { tag: 'CONF.', label: 'SNSA V 2026', accent: 'mist' }
-        ],
-        cardsHtml: () => `
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <span class="font-mono-tabular text-[10px] font-bold text-pine dark:text-verdigris">JOURNAL · AUG 2026</span>
-              <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster leading-snug">BIAStatistics Special Issue, Vol. 6 No. 2</h4>
-              <p class="text-xs text-pine-900/75 dark:text-mist/75 leading-relaxed">pp. 63–70 · Rupiah performance against 155 global currencies using an X̄ Control Chart.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" data-tray-note="pub-biastat" class="px-2.5 py-1 rounded-md text-[11px] font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Notes</button>
-              <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-pine dark:text-verdigris hover:underline">Read article ↗</a>
-            </div>
-          </article>
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <button type="button" data-tray-book-cover="1" class="w-14 h-20 rounded-lg overflow-hidden border border-pine/20 bg-[#2B1B11] shrink-0 hover:border-ochre transition" aria-label="Enlarge SQC book cover">
-                <img src="certificates/sqc-book-cover.jpg" alt="Statistical Quality Control book cover" class="w-full h-full object-cover" />
-              </button>
-              <div class="space-y-1 min-w-0">
-                <span class="font-mono-tabular text-[10px] font-bold text-ochre-600 dark:text-ochre-300">BOOK · 107 PAGES</span>
-                <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster leading-snug">Statistical Quality Control</h4>
-                <p class="text-[11px] text-pine-900/75 dark:text-mist/75 leading-relaxed">6 chapters · Prof. Yuyun Hidayat, M. Fadhli A., et al. (Unpad, 2025).</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" data-tray-book-cover="1" class="px-2.5 py-1 rounded-md text-[11px] font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Cover</button>
-              <a href="certificates/statistical-quality-control.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-pine dark:text-verdigris hover:underline">Read PDF ↗</a>
-            </div>
-          </article>
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <span class="font-mono-tabular text-[10px] font-bold text-pine-900/65 dark:text-mist/65">CONFERENCE · 2026</span>
-              <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster leading-snug">SNSA V — Research Presentation</h4>
-              <p class="text-xs text-pine-900/75 dark:text-mist/75 leading-relaxed">Seminar Nasional Statistika Aktuaria V, FMIPA Universitas Padjadjaran.</p>
-            </div>
-            <button type="button" data-tray-note="pub-snsa" class="self-start px-2.5 py-1 rounded-md text-[11px] font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Conference notes</button>
-          </article>
-        `
+        ]
       },
       experience: {
-        num: '04',
+        barNum: '2.4',
+        barTitle: 'EXPERIENCE & ORGANIZATIONS',
+        barSub: 'Academic lab teaching assistantships, primary survey fieldwork, and leadership roles',
         eyebrow: '✦ EXPERIENCE & ORGS.',
         peekTitle: '3 roles · 7 orgs',
         peekSub: '2× Lab TA · RSHS Survey · BE Himasta Chair',
         monitorHint: 'Station 4 · Lab TA (Unpad), RSHS Survey & BE Himasta Chair',
         anchor: { left: '80%', top: '54%' },
-        jumpHref: '#experience',
-        jumpLabel: 'Full experience & 7 orgs',
-        trayTitle: 'Academic, Field & Leadership Track Record',
-        trayDesc: 'Undergraduate statistics lab teaching, primary hospital satisfaction fieldwork, and student executive leadership.',
         fanCards: [
           { tag: 'LAB TA ×2', label: 'Parametric & EDA', accent: 'pine' },
           { tag: 'FIELDWORK', label: 'RSHS Bandung', accent: 'ochre' },
           { tag: 'CHAIRPERSON', label: '123 Board · 61 Prog', accent: 'mist' }
-        ],
-        cardsHtml: () => `
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 space-y-1.5">
-            <div class="font-mono-tabular text-[10px] font-bold text-pine dark:text-verdigris">FEB 2026 – PRESENT · UNPAD</div>
-            <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">2× Laboratory Teaching Assistant</h4>
-            <p class="text-xs text-pine-900/75 dark:text-mist/75 leading-relaxed">Guided undergraduate practicums for Parametric Statistical Method (Excel) and Exploratory Data Analysis (R &amp; Excel).</p>
-          </article>
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 space-y-1.5">
-            <div class="font-mono-tabular text-[10px] font-bold text-ochre-600 dark:text-ochre-300">JUN 2026 · BANDUNG</div>
-            <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">Community Satisfaction Surveyor</h4>
-            <p class="text-xs text-pine-900/75 dark:text-mist/75 leading-relaxed">Conducted primary structured satisfaction surveys and verified response quality at RS Hasan Sadikin (RSHS).</p>
-          </article>
-          <article class="rounded-xl border border-pine/25 dark:border-verdigris/30 bg-pine dark:bg-pine-950 text-alabaster p-4 space-y-1.5">
-            <div class="font-mono-tabular text-[10px] font-bold text-ochre-300">DEC 2025 – DEC 2026</div>
-            <h4 class="font-display text-sm font-bold text-alabaster">Chairperson, BE Himasta FMIPA Unpad</h4>
-            <p class="text-xs text-mist/85 leading-relaxed">Led a 123-member executive board overseeing 61 strategic work programs across academic and student initiatives.</p>
-          </article>
-        `
+        ]
       },
       drawer: {
-        num: '05',
+        barNum: '2.5',
+        barTitle: 'AWARDS & CERTIFICATES',
+        barSub: 'Honors and competition delegations separated cleanly from training certificates',
         eyebrow: '✦ AWARDS & CERTIFICATES.',
         peekTitle: '3 credentials',
         peekSub: '2 awards & delegations · 1 specialization',
         monitorHint: 'Station 5 · Desk Drawer — 2 Achievements + MySkill Specialization',
         anchor: { left: '74%', top: '76%' },
-        jumpHref: '#achievements',
-        jumpLabel: 'Go to Achievements & Certificates',
-        trayTitle: 'Desk Drawer — Awards & Certificates',
-        trayDesc: 'Honors and competition delegations (Achievements) kept distinct from completed technical training (Certificates).',
         fanCards: [
           { tag: 'AWARD 2025', label: 'Putra Himasta', accent: 'pine' },
           { tag: 'MYSKILL', label: 'Data Analysis', img: 'certificates/myskill-data-analysis.jpg', accent: 'ochre' },
           { tag: 'OSN 22/23', label: 'Economics', accent: 'mist' }
-        ],
-        cardsHtml: () => `
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1">
-              <div class="font-mono-tabular text-[10px] font-bold text-ochre-600 dark:text-ochre-300">AWARD · 2025</div>
-              <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">Putra Himasta Intelegensia</h4>
-              <p class="text-xs text-pine-900/75 dark:text-mist/75">Himasta FMIPA Universitas Padjadjaran · Selected representative of the Statistics student community.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-pine/10 dark:border-verdigris/15">
-              <button type="button" data-tray-ach="0" class="text-xs font-bold text-pine dark:text-verdigris hover:underline">See proof →</button>
-              <a href="#achievements" class="font-mono-tabular text-[10px] text-pine-900/60 dark:text-mist/60 hover:underline">05 Awards</a>
-            </div>
-          </article>
-          <article class="rounded-xl border border-pine/15 dark:border-verdigris/20 bg-alabaster/80 dark:bg-pine-950/75 p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1">
-              <div class="font-mono-tabular text-[10px] font-bold text-ochre-600 dark:text-ochre-300">DELEGATION · 2022 &amp; 2023</div>
-              <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster">Delegate, OSN Economics</h4>
-              <p class="text-xs text-pine-900/75 dark:text-mist/75">Represented SMA PKP Jakarta Islamic School in two consecutive National Science Olympiads.</p>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-pine/10 dark:border-verdigris/15">
-              <button type="button" data-tray-ach="1" class="text-xs font-bold text-pine dark:text-verdigris hover:underline">See proof →</button>
-              <a href="#achievements" class="font-mono-tabular text-[10px] text-pine-900/60 dark:text-mist/60 hover:underline">05 Awards</a>
-            </div>
-          </article>
-          <article class="rounded-xl border border-ochre/35 dark:border-ochre-300/35 bg-white dark:bg-pine-950 p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-start gap-3">
-              <button type="button" data-tray-cert="0" class="w-16 h-12 rounded-lg overflow-hidden border border-pine/15 bg-white shrink-0 hover:border-ochre transition" aria-label="Preview MySkill Data Analysis certificate">
-                <img src="certificates/myskill-data-analysis.jpg" alt="MySkill Data Analysis Specialization" class="w-full h-full object-cover" />
-              </button>
-              <div class="space-y-0.5 min-w-0">
-                <div class="font-mono-tabular text-[10px] font-bold text-pine dark:text-verdigris">CERTIFICATE · 16 COURSES</div>
-                <h4 class="font-display text-sm font-bold text-pine-950 dark:text-alabaster leading-snug">MySkill — Data Analysis</h4>
-                <p class="text-[11px] text-pine-900/70 dark:text-mist/70">Skill Specialization · Oct 2026</p>
-              </div>
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-pine/10 dark:border-verdigris/15">
-              <button type="button" data-tray-cert="0" class="text-xs font-bold text-ochre-600 dark:text-ochre-300 hover:underline">Preview PDF →</button>
-              <a href="#certificates" class="font-mono-tabular text-[10px] text-pine-900/60 dark:text-mist/60 hover:underline">06 Slides</a>
-            </div>
-          </article>
-        `
+        ]
       }
+    };
+
+    const HASH_TO_STATION = {
+      '#projects': 'projects',
+      '#more-projects': 'more-projects',
+      '#contributions': 'more-projects',
+      '#publications': 'publications',
+      '#more-research': 'publications',
+      '#experience': 'experience',
+      '#achievements': 'drawer',
+      '#certificates': 'drawer'
     };
 
     function initInteractiveDesk() {
@@ -2795,22 +2672,21 @@
       const peekAction = document.getElementById('desk-peek-action');
       const monitorStatus = document.getElementById('desk-monitor-status');
 
-      const trayPanel = document.getElementById('desk-station-panel');
-      const trayEyebrow = document.getElementById('station-tray-eyebrow');
-      const trayTitle = document.getElementById('station-tray-title');
-      const trayDesc = document.getElementById('station-tray-desc');
-      const trayJump = document.getElementById('station-tray-jump');
-      const trayJumpLabel = document.getElementById('station-tray-jump-label');
-      const trayGrid = document.getElementById('station-tray-grid');
-      const closeTrayBtn = document.getElementById('close-station-tray');
+      const activeBar = document.getElementById('desk-active-bar');
+      const barNum = document.getElementById('desk-bar-num');
+      const barTitle = document.getElementById('desk-bar-title');
+      const barSub = document.getElementById('desk-bar-sub');
+      const closeBtn = document.getElementById('desk-close-section-btn');
+      const viewAllBtn = document.getElementById('view-all-sections-btn');
       const lampBtn = document.getElementById('desk-lamp-btn');
+      const panels = Array.from(document.querySelectorAll('.desk-section-panel'));
 
-      if (!deskSvg || !popover || !trayPanel) return;
+      if (!deskSvg || !popover || !activeBar) return;
 
-      let activeStationKey = null;
+      let activeMode = null; // null | 'all' | stationKey
       let hoveredStationKey = null;
       let hidePeekTimer = null;
-      const defaultMonitorText = 'Point at any station to peek · click to explore';
+      const defaultMonitorText = 'Point at any station to peek · click to open';
 
       function buildFanCards(cards) {
         return cards.map((card, i) => {
@@ -2867,51 +2743,82 @@
           hoveredStationKey = null;
           highlightDeskItem(null);
           if (monitorStatus) {
-            monitorStatus.textContent = activeStationKey && DESK_STATIONS[activeStationKey]
-              ? DESK_STATIONS[activeStationKey].monitorHint
+            monitorStatus.textContent = activeMode && DESK_STATIONS[activeMode]
+              ? DESK_STATIONS[activeMode].monitorHint
               : defaultMonitorText;
           }
         }, 160);
       }
 
-      function openStationTray(key, toggleIfSame) {
-        if (toggleIfSame && activeStationKey === key && !trayPanel.classList.contains('hidden')) {
-          closeStationTray();
+      function openDeskPanel(key, options) {
+        const opts = options || {};
+        if (opts.toggleIfSame && activeMode === key) {
+          closeDeskPanels(false);
           return;
         }
-        const st = DESK_STATIONS[key];
-        if (!st) return;
-        activeStationKey = key;
         popover.classList.remove('peek-visible');
 
-        trayEyebrow.textContent = 'STATION ' + st.num + ' · DESK PREVIEW';
-        trayTitle.textContent = st.trayTitle;
-        trayDesc.textContent = st.trayDesc;
-        trayJump.setAttribute('href', st.jumpHref);
-        trayJumpLabel.textContent = st.jumpLabel;
-        trayGrid.innerHTML = st.cardsHtml();
-        trayPanel.classList.remove('hidden');
+        if (key === 'all') {
+          activeMode = 'all';
+          barNum.textContent = '2.0';
+          barTitle.textContent = 'ALL WORKS & CREDENTIALS';
+          barSub.textContent = 'Pick any station above to narrow it down, or close to return to the desk';
+          activeBar.classList.remove('hidden');
+          panels.forEach((p) => {
+            p.classList.remove('hidden');
+            p.classList.add('desk-panel-animate');
+          });
+          document.querySelectorAll('.station-pill[data-desk-station]').forEach((p) => p.classList.remove('active'));
+          deskSvg.querySelectorAll('.desk-hotspot[data-desk-station]').forEach((el) => el.classList.remove('is-selected'));
+          if (monitorStatus) monitorStatus.textContent = 'Viewing all 5 stations below';
+        } else {
+          const st = DESK_STATIONS[key];
+          if (!st) return;
+          activeMode = key;
+          barNum.textContent = st.barNum;
+          barTitle.textContent = st.barTitle;
+          barSub.textContent = st.barSub;
+          activeBar.classList.remove('hidden');
+          panels.forEach((p) => {
+            const match = p.dataset.deskPanel === key;
+            p.classList.toggle('hidden', !match);
+            if (match) {
+              p.classList.remove('desk-panel-animate');
+              void p.offsetWidth;
+              p.classList.add('desk-panel-animate');
+            }
+          });
+          document.querySelectorAll('.station-pill[data-desk-station]').forEach((p) => {
+            p.classList.toggle('active', p.dataset.deskStation === key);
+          });
+          deskSvg.querySelectorAll('.desk-hotspot[data-desk-station]').forEach((el) => {
+            el.classList.toggle('is-selected', el.dataset.deskStation === key);
+          });
+          if (monitorStatus) monitorStatus.textContent = st.monitorHint;
+        }
 
-        document.querySelectorAll('.station-pill[data-desk-station]').forEach((p) => {
-          p.classList.toggle('active', p.dataset.deskStation === key);
-        });
-        deskSvg.querySelectorAll('.desk-hotspot[data-desk-station]').forEach((el) => {
-          el.classList.toggle('is-selected', el.dataset.deskStation === key);
-        });
-        if (monitorStatus) monitorStatus.textContent = st.monitorHint;
-
-        const rect = trayPanel.getBoundingClientRect();
-        if (rect.top > window.innerHeight - 120) {
-          trayPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (opts.scrollTarget) {
+          const targetEl = document.querySelector(opts.scrollTarget);
+          if (targetEl) {
+            setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+          }
+        } else if (opts.scrollToBar !== false) {
+          setTimeout(() => activeBar.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
         }
       }
 
-      function closeStationTray() {
-        activeStationKey = null;
-        trayPanel.classList.add('hidden');
+      function closeDeskPanels(scrollBackToDesk) {
+        activeMode = null;
+        popover.classList.remove('peek-visible');
+        activeBar.classList.add('hidden');
+        panels.forEach((p) => p.classList.add('hidden'));
         document.querySelectorAll('.station-pill[data-desk-station]').forEach((p) => p.classList.remove('active'));
         deskSvg.querySelectorAll('.desk-hotspot[data-desk-station]').forEach((el) => el.classList.remove('is-selected'));
         if (monitorStatus) monitorStatus.textContent = defaultMonitorText;
+        if (scrollBackToDesk) {
+          const ws = document.getElementById('workspace');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
       // Bind Hover + Click + Keyboard on SVG Hotspots & Mirror Pills
@@ -2925,12 +2832,12 @@
         el.addEventListener('pointerleave', (e) => {
           if (e.pointerType === 'mouse') scheduleHidePeek();
         });
-        el.addEventListener('click', () => openStationTray(key, !isSvgHotspot));
+        el.addEventListener('click', () => openDeskPanel(key, { toggleIfSame: !isSvgHotspot }));
         if (isSvgHotspot) {
           el.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              openStationTray(key, false);
+              openDeskPanel(key, { toggleIfSame: false });
             }
           });
         }
@@ -2940,36 +2847,34 @@
       popover.addEventListener('pointerleave', scheduleHidePeek);
       peekAction.addEventListener('click', () => {
         const key = peekAction.dataset.targetStation || hoveredStationKey;
-        if (key) openStationTray(key, false);
+        if (key) openDeskPanel(key, { toggleIfSame: false });
       });
 
-      if (closeTrayBtn) closeTrayBtn.addEventListener('click', closeStationTray);
+      if (closeBtn) closeBtn.addEventListener('click', () => closeDeskPanels(true));
+      if (viewAllBtn) viewAllBtn.addEventListener('click', () => openDeskPanel('all', { toggleIfSame: true }));
 
-      // Delegate buttons inside the expandable station tray
-      trayGrid.addEventListener('click', (e) => {
-        const noteBtn = e.target.closest('[data-tray-note]');
-        if (noteBtn) { openNotesModal(noteBtn.dataset.trayNote); return; }
-
-        const visBtn = e.target.closest('[data-tray-visual]');
-        if (visBtn) {
-          const trigger = document.querySelector(`[data-open-visual="${visBtn.dataset.trayVisual}"]`);
-          if (trigger) trigger.click();
-          return;
+      // Intercept Internal Anchor Links Targeting Any Desk-Controlled Section (Navbar, Hero Blocks, Resume, Skills)
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        const mappedStation = HASH_TO_STATION[hash];
+        if (!mappedStation) return;
+        e.preventDefault();
+        openDeskPanel(mappedStation, {
+          toggleIfSame: false,
+          scrollTarget: hash === '#achievements' || hash === '#certificates' || hash === '#contributions' || hash === '#more-research' ? hash : '#desk-active-bar'
+        });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
         }
-
-        const coverBtn = e.target.closest('[data-tray-book-cover]');
-        if (coverBtn) {
-          const trigger = document.querySelector('[data-open-pub-cover]');
-          if (trigger) trigger.click();
-          return;
-        }
-
-        const achBtn = e.target.closest('[data-tray-ach]');
-        if (achBtn) { openProofModal(ACHIEVEMENTS[Number(achBtn.dataset.trayAch)]); return; }
-
-        const certBtn = e.target.closest('[data-tray-cert]');
-        if (certBtn) { openProofModal(CERTIFICATES[Number(certBtn.dataset.trayCert)]); return; }
       });
+
+      // Open Matching Station If User Arrives Directly With Hash in URL
+      if (window.location.hash && HASH_TO_STATION[window.location.hash]) {
+        const initialStation = HASH_TO_STATION[window.location.hash];
+        openDeskPanel(initialStation, { toggleIfSame: false, scrollToBar: false });
+      }
 
       // Playful Hanging Lamp Light Toggle
       if (lampBtn) {
@@ -2986,27 +2891,56 @@
         });
       }
 
-      window.__closeDeskTray = () => {
-        popover.classList.remove('peek-visible');
-        closeStationTray();
-      };
+      window.__closeDeskTray = () => closeDeskPanels(false);
     }
 
-    // Sticky Flippable 3D Lanyard ID Card with Gentle Swing Physics
+    // Sticky Flippable 3D Lanyard ID Card with Drag-to-Swing + Tap-to-Flip Physics (Exact Reference Behavior!)
     function initLanyardCard() {
       const wrap = document.getElementById('lanyard-wrap');
       const swing = document.getElementById('lanyard-swing');
       const inner = document.getElementById('id-card-inner');
-      const flipBtn = document.getElementById('flip-card-btn');
       if (!inner) return;
+
+      let dragActive = false;
+      let dragStartX = 0;
+      let dragMoved = false;
 
       const toggleFlip = () => {
         const flipped = inner.classList.toggle('is-flipped');
         inner.dataset.cursor = flipped ? 'flip front' : 'flip card';
       };
 
+      inner.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-no-flip]')) return;
+        dragActive = true;
+        dragStartX = e.clientX;
+        dragMoved = false;
+        if (swing) swing.style.transition = 'none';
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragActive || !swing) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) dragMoved = true;
+        const clamped = Math.max(-14, Math.min(14, -dx * 0.12));
+        swing.style.transform = `rotate(${clamped.toFixed(2)}deg)`;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!dragActive) return;
+        dragActive = false;
+        if (swing) {
+          swing.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+          swing.style.transform = '';
+        }
+      });
+
       inner.addEventListener('click', (e) => {
         if (e.target.closest('[data-no-flip]')) return;
+        if (dragMoved) {
+          dragMoved = false;
+          return;
+        }
         toggleFlip();
       });
       inner.addEventListener('keydown', (e) => {
@@ -3015,16 +2949,17 @@
           toggleFlip();
         }
       });
-      if (flipBtn) flipBtn.addEventListener('click', toggleFlip);
 
       if (swing) {
         swing.addEventListener('pointermove', (e) => {
-          if (e.pointerType !== 'mouse') return;
+          if (dragActive || e.pointerType !== 'mouse') return;
           const r = swing.getBoundingClientRect();
           const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
           swing.style.transform = `rotate(${(-nx * 2.8).toFixed(2)}deg)`;
         });
-        swing.addEventListener('pointerleave', () => { swing.style.transform = ''; });
+        swing.addEventListener('pointerleave', () => {
+          if (!dragActive) swing.style.transform = '';
+        });
       }
 
       if (wrap && 'IntersectionObserver' in window) {
@@ -3045,9 +2980,20 @@
     function selectPipelineStep(idx) {
       const s = PIPELINE_STEPS[idx];
       if (!s) return;
+      let activeBtn = null;
       document.querySelectorAll('.pipe-node').forEach((btn) => {
-        btn.classList.toggle('active', Number(btn.dataset.pipe) === idx);
+        const isMatch = Number(btn.dataset.pipe) === idx;
+        btn.classList.toggle('active', isMatch);
+        if (isMatch) activeBtn = btn;
       });
+      const labelEl = document.getElementById('pipe-dot-label');
+      if (labelEl && activeBtn && activeBtn.dataset.dotX && activeBtn.dataset.dotY) {
+        const rawX = parseFloat(activeBtn.dataset.dotX);
+        const clampedX = Number.isFinite(rawX) ? Math.max(22, Math.min(78, rawX)) + '%' : activeBtn.dataset.dotX;
+        labelEl.textContent = activeBtn.dataset.dotName || s.title;
+        labelEl.style.left = clampedX;
+        labelEl.style.top = `calc(${activeBtn.dataset.dotY} - 18px)`;
+      }
       document.getElementById('pipe-tag').textContent = s.tag;
       document.getElementById('pipe-title').textContent = s.title;
       document.getElementById('pipe-desc').textContent = s.desc;
@@ -3595,6 +3541,7 @@
       initLiveDeskClockAndCalendar();
       initLanyardCard();
       initScrollRevealAndSpy();
+      selectPipelineStep(0);
       loadGitHubRepos();
     }
 
