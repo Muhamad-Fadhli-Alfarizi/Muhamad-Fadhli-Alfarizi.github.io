@@ -2400,7 +2400,9 @@
         title: 'Putra Himpunan Mahasiswa Statistika Intelegensia',
         org: 'Himasta FMIPA Universitas Padjadjaran · 2025',
         desc: 'Named Putra Himasta Intelegensia 2025, representing the Statistics student community at FMIPA Universitas Padjadjaran.',
-        image: '',
+        image: 'certificates/achievements/putra-himasta-2025.jpg',
+        imgBg: 'bg-pine-950',
+        imgFit: 'object-cover object-[center_20%]',
         pdf: '',
         hint: 'Awarding · FMIPA Unpad'
       },
@@ -3214,8 +3216,9 @@
         <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-sm">
           <div class="space-y-4">
             ${a.image ? `
-            <button type="button" data-open-ach="${idx}" data-cursor="enlarge" class="open-ach-btn group relative block w-full aspect-[16/10] rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white hover:border-ochre transition">
-              <img src="${a.image}" alt="${a.title}" class="w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]" />
+            <button type="button" data-open-ach="${idx}" data-cursor="enlarge" class="open-ach-btn group relative block w-full aspect-[16/10] rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-pine-950 hover:border-ochre transition">
+              <img src="${a.image}" alt="${a.title}" class="w-full h-full ${a.imgFit || 'object-contain bg-white'} transition duration-300 group-hover:scale-[1.03]" />
+              <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded bg-pine-950/80 text-[10px] font-semibold text-alabaster">Enlarge</span>
             </button>
             ` : ''}
             <div class="space-y-1.5">
