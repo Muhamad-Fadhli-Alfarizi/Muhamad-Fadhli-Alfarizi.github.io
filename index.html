@@ -2139,7 +2139,7 @@
             </p>
           </div>
 
-          <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+          <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
       </section>
 
@@ -2158,12 +2158,12 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter certificates by category">
-                <button type="button" data-cert-filter="all" class="cert-filter-pill filter-pill active px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">All (8)</button>
-                <button type="button" data-cert-filter="training" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Training &amp; Cloud (2)</button>
+                <button type="button" data-cert-filter="all" class="cert-filter-pill filter-pill active px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">All (9)</button>
+                <button type="button" data-cert-filter="training" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Training &amp; Seminars (3)</button>
                 <button type="button" data-cert-filter="academic" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Academic (1)</button>
                 <button type="button" data-cert-filter="organizations" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Organizations (5)</button>
               </div>
-              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris ml-1">1 of 8</span>
+              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris ml-1">1 of 9</span>
             </div>
           </div>
 
@@ -2424,6 +2424,19 @@
 
     const ACHIEVEMENTS = [
       {
+        badge: 'Delegation · Nov 2026',
+        title: 'Delegate, Musyawarah Nasional XVIII IHMSI 2026',
+        org: 'Ikatan Himpunan Mahasiswa Statistika Indonesia (IHMSI) · Unpad',
+        credentialId: '11/737/SF/11/MUNAS/BEHIMASTA/XI/2026',
+        desc: 'Official delegate at the 18th National Congress of the Indonesian Statistics Student Associations (Munas XVIII IHMSI), held 29 Oct – 2 Nov 2026 at FMIPA Universitas Padjadjaran.',
+        image: 'certificates/achievements/munas-ihmsi-xviii-delegate-2026.jpg',
+        imgBg: 'bg-white',
+        imgFit: 'object-contain bg-white p-1',
+        pdf: 'certificates/achievements/munas-ihmsi-xviii-delegate-2026.pdf',
+        linkLabel: 'Preview PDF',
+        hint: 'National Congress · IHMSI 2026'
+      },
+      {
         badge: 'Award · 2025',
         title: 'Putra Himpunan Mahasiswa Statistika Intelegensia',
         org: 'Himasta FMIPA Universitas Padjadjaran · 2025',
@@ -2469,6 +2482,18 @@
         image: 'certificates/training/aws-cloud-essentials.png',
         pdf: 'https://www.credly.com/badges/110f1951-ab71-4c29-ac5b-a81804597161',
         linkLabel: 'Verify on Credly'
+      },
+      {
+        key: 'munas-seminar-2026',
+        category: 'training',
+        badge: 'Seminar · Nov 2026',
+        title: 'National Seminar — Statistics & Social Media for Public Policy',
+        org: 'Munas XVIII IHMSI 2026 · FMIPA Universitas Padjadjaran',
+        credentialId: '11/760/SF/11/MUNAS/BEHIMASTA/XI/2026',
+        desc: 'Participated in the Munas XVIII IHMSI 2026 national seminar themed "Analisis Statistika dan Media Sosial: Mendukung Kebijakan Publik Berbasis Data di Indonesia" (29 Oct – 2 Nov 2026).',
+        image: 'certificates/training/munas-ihmsi-xviii-seminar-2026.jpg',
+        pdf: 'certificates/training/munas-ihmsi-xviii-seminar-2026.pdf',
+        linkLabel: 'Preview PDF'
       },
       {
         key: 'lab-ta-eda',
@@ -2828,17 +2853,17 @@
       drawer: {
         barNum: '2.5',
         barTitle: 'AWARDS & CERTIFICATES',
-        barSub: 'Awards and competition delegations alongside 8 categorized certificates',
+        barSub: 'Awards and national delegations alongside 9 categorized certificates',
         eyebrow: '✦ AWARDS & CERTIFICATES.',
-        peekTitle: '10 credentials',
-        peekSub: '2 awards · 8 verified certificates',
-        monitorHint: 'Station 5 · Desk Drawer — 2 Awards & 8 Certificates',
+        peekTitle: '12 credentials',
+        peekSub: '3 awards & delegations · 9 certificates',
+        monitorHint: 'Station 5 · Desk Drawer — 3 Awards & 9 Certificates',
         navHref: '#achievements',
         anchor: { left: '74%', top: '76%' },
         fanCards: [
           { tag: 'MYSKILL', label: 'Data Analysis', img: 'certificates/training/myskill-data-analysis.jpg', accent: 'pine' },
-          { tag: 'AWS CLOUD', label: 'Cloud Essentials', img: 'certificates/training/aws-cloud-essentials.png', accent: 'ochre' },
-          { tag: 'UNPAD ORGS', label: '5 Certificates', img: 'certificates/organizations/be-himasta-cadre-dev-2025.png', accent: 'mist' }
+          { tag: 'IHMSI 2026', label: 'Munas Delegate', img: 'certificates/achievements/munas-ihmsi-xviii-delegate-2026.jpg', accent: 'ochre' },
+          { tag: 'AWS CLOUD', label: 'Cloud Essentials', img: 'certificates/training/aws-cloud-essentials.png', accent: 'mist' }
         ]
       }
     };
