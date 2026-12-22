@@ -148,7 +148,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      min-width: 34px;
+      width: 34px;
       height: 34px;
       padding: 0;
       border-radius: 9999px;
@@ -167,18 +167,19 @@
       z-index: 89;
       opacity: 0;
       transform: translate3d(-50%, -50%, 0);
-      transition: min-width 0.2s cubic-bezier(0.22, 1, 0.36, 1), height 0.2s cubic-bezier(0.22, 1, 0.36, 1), padding 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.22s ease, box-shadow 0.2s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.2s ease, box-shadow 0.16s ease;
       will-change: transform;
     }
     html.dark #cursor-ring { border-color: rgba(94, 196, 180, 0.5); }
     #cursor-ring.hover-link {
-      min-width: 44px;
+      width: 44px;
       height: 44px;
       border-color: #C87D2F;
       background: rgba(94, 196, 180, 0.12);
     }
     #cursor-ring.has-label {
-      min-width: 68px;
+      width: auto;
+      min-width: 60px;
       height: 30px;
       padding: 0 13px;
       border-color: #14534B;
@@ -227,15 +228,57 @@
     html.dark .nav-link[aria-current="location"] { color: #5EC4B4; }
     .nav-link[aria-current="location"]::after { transform: scaleX(1); }
 
-    /* Hero Modular Blocks (Kenza Constellation Geometry) */
-    .s-block {
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, filter 0.3s ease;
+    /* Artistic Interlocking Hero Blocks (Kenza Architectural Collage Pattern) */
+    .hero-parallax {
       will-change: transform;
+      transition: transform 0.22s ease-out;
+    }
+    .k-block {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.065) 50%, transparent 50%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, filter 0.28s ease;
+    }
+    .k-block:hover {
+      transform: scale(1.045);
+      box-shadow: 0 18px 36px -12px rgba(15, 34, 31, 0.42);
+      filter: brightness(1.08);
+    }
+    .k-block-wrap:hover { z-index: 30; }
+    .k-block .k-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      text-align: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #F4F7F5;
+      background: rgba(15, 34, 31, 0.62);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .k-block:hover .k-label { opacity: 1; }
+    .hero-orb {
+      background: radial-gradient(circle, rgba(94, 196, 180, 0.36) 0%, rgba(94, 196, 180, 0.14) 52%, transparent 74%);
+      filter: blur(8px);
+    }
+    html.dark .hero-orb {
+      background: radial-gradient(circle, rgba(94, 196, 180, 0.24) 0%, rgba(94, 196, 180, 0.08) 54%, transparent 74%);
+    }
+    .s-block {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
     .s-block:hover {
-      transform: translateY(-6px) scale(1.03);
-      box-shadow: 0 18px 34px -14px rgba(14, 35, 32, 0.35);
-      z-index: 25;
+      transform: scale(1.02);
     }
 
     /* Flippable 3D Lanyard Analyst ID Card */
@@ -284,28 +327,49 @@
       pointer-events: auto;
     }
 
-    /* Interactive Desk SVG Hotspots */
+    /* Interactive Desk SVG Hotspots — Firmly Grounded Scale + Luminous Screen/Item Glow (Zero Bouncing!) */
     .desk-hotspot {
       cursor: pointer;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+    }
+    .desk-item-inner {
       transform-box: fill-box;
       transform-origin: center bottom;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
     }
-    .desk-hotspot:hover,
-    .desk-hotspot.is-hovered,
-    .desk-hotspot.is-selected {
-      transform: translateY(-5px);
-      filter: drop-shadow(0 10px 14px rgba(15, 34, 31, 0.14));
+    .desk-hotspot:hover .desk-item-inner,
+    .desk-hotspot.is-hovered .desk-item-inner,
+    .desk-hotspot.is-selected .desk-item-inner {
+      transform: scale(1.035);
+      filter: brightness(1.06) drop-shadow(0 0 14px rgba(94, 196, 180, 0.5));
     }
-    .hotspot-badge {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    #desk-drawer-btn .desk-item-inner {
+      transform-origin: center top;
+    }
+    #desk-drawer-btn:hover .desk-item-inner,
+    #desk-drawer-btn.is-hovered .desk-item-inner,
+    #desk-drawer-btn.is-selected .desk-item-inner {
+      transform: scale(1.03);
+      filter: brightness(1.08) drop-shadow(0 0 16px rgba(229, 169, 92, 0.55));
+    }
+    .desk-glow-layer {
+      opacity: 0;
+      transition: opacity 0.26s ease;
+      pointer-events: none;
+    }
+    .desk-hotspot:hover .desk-glow-layer,
+    .desk-hotspot.is-hovered .desk-glow-layer,
+    .desk-hotspot.is-selected .desk-glow-layer {
+      opacity: 1;
+    }
+    .hotspot-badge-inner {
       transform-box: fill-box;
       transform-origin: center;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .desk-hotspot:hover .hotspot-badge,
-    .desk-hotspot.is-hovered .hotspot-badge,
-    .desk-hotspot.is-selected .hotspot-badge {
-      transform: scale(1.16);
+    .desk-hotspot:hover .hotspot-badge-inner,
+    .desk-hotspot.is-hovered .hotspot-badge-inner,
+    .desk-hotspot.is-selected .hotspot-badge-inner {
+      transform: scale(1.18);
     }
     .desk-lamp-toggle {
       cursor: pointer;
@@ -316,12 +380,12 @@
     .lamp-off #desk-lamp-cone { opacity: 0.04; }
     .lamp-off #desk-lamp-bulb { opacity: 0.18; }
 
-    /* Floating Kenza-Style Fanned Peek Popover */
+    /* Floating Kenza-Style Fanned Peek Popover (Fanned Cards Strictly Behind Foreground Card!) */
     #desk-peek-popover {
       opacity: 0;
       pointer-events: none;
-      transform: translate(-50%, -88%) scale(0.94);
-      transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate(-50%, -92%) scale(0.95);
+      transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), left 0.26s cubic-bezier(0.22, 1, 0.36, 1), top 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #desk-peek-popover.peek-visible {
       opacity: 1;
@@ -329,12 +393,12 @@
       transform: translate(-50%, -100%) scale(1);
     }
     .peek-fan-card {
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-      transform: translate(0px, 16px) rotate(0deg);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      transform: translate(0px, 24px) rotate(0deg);
     }
-    #desk-peek-popover.peek-visible .peek-fan-1 { transform: translate(-22px, -6px) rotate(-10deg); }
-    #desk-peek-popover.peek-visible .peek-fan-2 { transform: translate(0px, -16px) rotate(0deg); }
-    #desk-peek-popover.peek-visible .peek-fan-3 { transform: translate(22px, -5px) rotate(10deg); }
+    #desk-peek-popover.peek-visible .peek-fan-1 { transform: translate(-26px, 2px) rotate(-10deg); }
+    #desk-peek-popover.peek-visible .peek-fan-2 { transform: translate(0px, -8px) rotate(0deg); }
+    #desk-peek-popover.peek-visible .peek-fan-3 { transform: translate(26px, 3px) rotate(10deg); }
 
     /* Expandable Desk Station Tray */
     #desk-station-panel {
@@ -473,158 +537,257 @@
   </header>
 
   <main id="top">
-    <!-- ==================== HERO: MODULAR STATISTICAL BLOCK CONSTELLATION ==================== -->
-    <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between py-10 sm:py-14 px-5 sm:px-8">
-      <div class="max-w-6xl mx-auto w-full text-center">
-        <p class="micro-track text-[11px] sm:text-xs font-medium text-pine-900/70 dark:text-mist/75">
-          statistics · data analysis · quality control
-        </p>
-      </div>
+    <!-- ==================== HERO: ARTISTIC ARCHITECTURAL COLLAGE (KENZA PATTERN FOR STATISTICS) ==================== -->
+    <section class="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between py-8 sm:py-12 px-5 sm:px-8">
+      <!-- Artistic Interlocking Desktop Stage + Clean Mobile Layout -->
+      <div id="hero-constellation" class="max-w-5xl mx-auto w-full my-auto py-4">
+        <!-- Desktop Asymmetric Architectural Collage (Proportionally Locked 900×520 Stage) -->
+        <div class="hidden md:block relative w-full max-w-[900px] mx-auto aspect-[900/520] select-none">
+          <!-- Atmospheric Blurred Depth Blocks & Soft Luminous Verdigris Orbs -->
+          <div data-d="-9" class="hero-parallax pointer-events-none absolute left-[6.5%] top-[2%] w-[10.8%] h-[17.5%] bg-pine-950/90 dark:bg-pine-800/80 blur-[2.5px]"></div>
+          <div data-d="-14" class="hero-parallax hero-orb pointer-events-none absolute left-[28.5%] top-[1%] w-[12%] h-[20.5%] rounded-full"></div>
+          <div data-d="10" class="hero-parallax pointer-events-none absolute left-[38.5%] top-[81.5%] w-[10.2%] h-[16.5%] bg-pine-950/90 dark:bg-pine-800/80 blur-[2.5px]"></div>
+          <div data-d="-12" class="hero-parallax hero-orb pointer-events-none absolute right-[4.5%] bottom-[4%] w-[13.5%] h-[23%] rounded-full"></div>
 
-      <!-- Modular Constellation Stage (Desktop Spatial Composition + Clean Responsive Grid) -->
-      <div id="hero-constellation" class="max-w-5xl mx-auto w-full my-8 sm:my-10">
-        <!-- Desktop Spatial Architectural Blocks -->
-        <div class="hidden md:block relative h-[430px] lg:h-[465px]">
-          <!-- Soft Depth-of-Field Blurred Blocks (Kenza Atmospheric Motif) -->
-          <div data-d="-8" class="hero-parallax pointer-events-none absolute left-[8%] top-[14%] w-24 h-24 rounded-sm bg-pine/20 dark:bg-verdigris/15 blur-[5px]"></div>
-          <div data-d="10" class="hero-parallax pointer-events-none absolute right-[10%] bottom-[16%] w-28 h-20 rounded-sm bg-ochre/20 dark:bg-ochre-300/15 blur-[6px]"></div>
-
-          <!-- Block 1: About Me (Top-Left Pine — Bell Curve Motif) -->
-          <a href="#about" data-cursor="about me" data-d="14" class="hero-parallax s-block absolute left-[13%] top-[4%] w-32 h-32 bg-pine dark:bg-pine-800 border border-pine-700/40 dark:border-verdigris/30 text-alabaster p-3.5 flex flex-col justify-between shadow-md">
-            <div class="flex items-center justify-between font-mono-tabular text-[10px] text-verdigris">
-              <span>01</span>
-              <span>about</span>
-            </div>
-            <svg viewBox="0 0 100 50" class="w-full h-12" fill="none" aria-hidden="true">
-              <line x1="6" y1="42" x2="94" y2="42" stroke="#5EC4B4" stroke-width="1" stroke-opacity="0.5"/>
-              <path d="M8 42 C 26 42, 34 8, 50 8 C 66 8, 74 42, 92 42" stroke="#F4F7F5" stroke-width="2.2" fill="rgba(94,196,180,0.18)"/>
-              <line x1="50" y1="8" x2="50" y2="42" stroke="#E5A95C" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
-            </svg>
-            <div class="font-mono-tabular text-[9px] text-mist/80 tracking-wider">μ · profile &amp; cv</div>
-          </a>
-
-          <!-- Block 2: Selected Projects (Top-Right Ochre — X-Bar Control Chart Motif) -->
-          <a href="#projects" data-cursor="projects" data-d="-16" class="hero-parallax s-block absolute right-[16%] top-[2%] w-36 h-28 bg-ochre-600 dark:bg-ochre text-alabaster p-3.5 flex flex-col justify-between shadow-md">
-            <div class="flex items-center justify-between font-mono-tabular text-[10px] text-alabaster/80">
-              <span>02</span>
-              <span>projects</span>
-            </div>
-            <svg viewBox="0 0 110 42" class="w-full h-10" fill="none" aria-hidden="true">
-              <line x1="4" y1="9" x2="106" y2="9" stroke="#F4F7F5" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.65"/>
-              <line x1="4" y1="21" x2="106" y2="21" stroke="#F4F7F5" stroke-width="1" stroke-opacity="0.4"/>
-              <line x1="4" y1="33" x2="106" y2="33" stroke="#F4F7F5" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.65"/>
-              <polyline points="8,24 28,15 48,26 68,14 88,20 102,16" stroke="#FFFFFF" stroke-width="2"/>
-              <circle cx="28" cy="15" r="2.5" fill="#F4F7F5"/><circle cx="68" cy="14" r="2.5" fill="#F4F7F5"/><circle cx="102" cy="16" r="2.5" fill="#F4F7F5"/>
-            </svg>
-            <div class="font-mono-tabular text-[9px] text-alabaster/90">155 currencies · x̄</div>
-          </a>
-
-          <!-- Block 3: Research & SQC Book (Mid-Left Tall Dark Pine) -->
-          <a href="#publications" data-cursor="research" data-d="12" class="hero-parallax s-block absolute left-[5%] top-[43%] w-36 h-40 bg-pine-900 dark:bg-pine-800 border border-pine-700/50 dark:border-verdigris/30 text-alabaster p-3.5 flex flex-col justify-between shadow-md">
-            <div class="flex items-center justify-between font-mono-tabular text-[10px] text-ochre-300">
-              <span>03</span>
-              <span>research</span>
-            </div>
-            <svg viewBox="0 0 100 66" class="w-full h-16" fill="none" aria-hidden="true">
-              <rect x="14" y="10" width="28" height="46" rx="2" stroke="#5EC4B4" stroke-width="1.6"/>
-              <rect x="46" y="6" width="38" height="50" rx="2" fill="rgba(229,169,92,0.18)" stroke="#E5A95C" stroke-width="1.6"/>
-              <line x1="53" y1="18" x2="77" y2="18" stroke="#F4F7F5" stroke-width="1.5"/>
-              <line x1="53" y1="26" x2="73" y2="26" stroke="#F4F7F5" stroke-width="1.2" stroke-opacity="0.7"/>
-              <line x1="20" y1="22" x2="36" y2="22" stroke="#5EC4B4" stroke-width="1.2"/>
-            </svg>
-            <div class="font-mono-tabular text-[9px] text-mist/80">journal · 107p book</div>
-          </a>
-
-          <!-- CENTER STACKED EDITORIAL TITLE (Kenza Focal Anchor) -->
-          <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 text-center select-none pointer-events-none">
-            <div class="inline-block font-mono-tabular text-[11px] font-semibold tracking-widest text-pine-900/70 dark:text-mist/75 px-3 py-0.5 border border-pine/20 dark:border-verdigris/25 bg-alabaster/90 dark:bg-pine-950/90 mb-2">
-              2024 – 2026
-            </div>
-            <h1 class="font-display text-7xl lg:text-8xl font-extrabold tracking-tighter leading-[0.84] text-pine-950 dark:text-alabaster">
-              <span class="block">portfo</span>
-              <span class="block text-ochre-600 dark:text-ochre-300">lio<span class="text-pine dark:text-verdigris">.</span></span>
-            </h1>
-            <p class="mt-3 font-mono-tabular text-xs font-semibold tracking-wider text-pine-900/80 dark:text-mist/85 bg-alabaster/80 dark:bg-pine-950/80 px-2 py-0.5 inline-block">
-              Muhamad Fadhli Alfarizi · S-1 Statistika Unpad
-            </p>
+          <!-- Top-Right Quiet Handle -->
+          <div class="absolute right-[7%] top-[4.5%] font-mono-tabular text-[11px] tracking-[0.26em] text-pine-900/50 dark:text-mist/55">
+            @fadhlialfarizi
           </div>
 
-          <!-- Block 4: Experience & Desk (Mid-Right Pine — Scatter/Regression Motif) -->
-          <a href="#workspace" data-cursor="open desk" data-d="-12" class="hero-parallax s-block absolute right-[6%] top-[34%] w-36 h-36 bg-pine dark:bg-pine-800 border border-pine-700/40 dark:border-verdigris/30 text-alabaster p-3.5 flex flex-col justify-between shadow-md">
-            <div class="flex items-center justify-between font-mono-tabular text-[10px] text-verdigris">
-              <span>desk</span>
-              <span>5 stations</span>
-            </div>
-            <svg viewBox="0 0 100 58" class="w-full h-14" fill="none" aria-hidden="true">
-              <line x1="10" y1="50" x2="90" y2="50" stroke="#5EC4B4" stroke-width="1.2"/>
-              <line x1="10" y1="8" x2="10" y2="50" stroke="#5EC4B4" stroke-width="1.2"/>
-              <line x1="16" y1="44" x2="86" y2="14" stroke="#E5A95C" stroke-width="1.6" stroke-dasharray="3 3"/>
-              <circle cx="24" cy="40" r="3" fill="#F4F7F5"/><circle cx="38" cy="36" r="3" fill="#F4F7F5"/>
-              <circle cx="52" cy="26" r="3" fill="#5EC4B4"/><circle cx="66" cy="24" r="3" fill="#F4F7F5"/>
-              <circle cx="80" cy="15" r="3" fill="#E5A95C"/>
+          <!-- Wide-Tracked Upper Editorial Discipline Row -->
+          <div class="pointer-events-none absolute left-[6.5%] right-[6.5%] top-[22%] flex items-center justify-between text-[12px] lg:text-[13px] font-medium tracking-[0.42em] text-ochre-700/85 dark:text-ochre-300/85 lowercase">
+            <span>statistics</span>
+            <span>data analysis</span>
+          </div>
+
+          <!-- BLOCK 1: Wide Horizontal Ochre Date Bar (2024–2026) → About & Resume -->
+          <div data-d="10" class="hero-parallax k-block-wrap absolute left-[16%] top-[28%] w-[35.6%] h-[16.8%] z-10">
+            <a href="#about" data-cursor="about me" class="k-block bg-[#9E5419] dark:bg-ochre-700 px-4 py-2.5 flex items-center justify-between overflow-hidden shadow-md">
+              <div class="font-display text-2xl lg:text-[32px] font-semibold leading-[1.06] tracking-[0.26em] text-alabaster">
+                <div class="block">2024-</div>
+                <div class="block">2026</div>
+              </div>
+              <!-- Two Minimalist Analyst Scale Figures Discussing Data -->
+              <svg viewBox="0 0 74 58" class="h-[88%] w-auto shrink-0" fill="#F4F7F5" aria-hidden="true">
+                <!-- Left Figure -->
+                <circle cx="22" cy="13" r="4"/>
+                <path d="M17 19 L27 19 L29 38 L25 38 L24 55 L21 55 L21 39 L19 55 L16 55 L18 38 L15 38 Z"/>
+                <path d="M27 22 L36 18" stroke="#F4F7F5" stroke-width="2" stroke-linecap="round"/>
+                <!-- Right Figure with Clipboard -->
+                <circle cx="51" cy="14" r="4"/>
+                <path d="M46 20 L56 20 L57 38 L54 38 L55 55 L52 55 L50 39 L48 55 L45 55 L47 38 L45 38 Z"/>
+                <path d="M46 23 L38 25" stroke="#F4F7F5" stroke-width="2" stroke-linecap="round"/>
+                <rect x="33" y="21" width="7" height="9" rx="1" fill="#E5A95C"/>
+              </svg>
+              <span class="k-label">01 · about me</span>
+            </a>
+          </div>
+
+          <!-- Analyst Scale Silhouette Standing on Top of Block 3 (Presenting X-Bar Chart on Easel!) -->
+          <div data-d="-8" class="hero-parallax pointer-events-none absolute left-[55%] top-[29.5%] w-[10.5%] h-[15.5%] z-10">
+            <svg viewBox="0 0 92 78" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Easel + Control Chart Board -->
+              <line x1="22" y1="36" x2="14" y2="76" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
+              <line x1="36" y1="36" x2="42" y2="76" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
+              <line x1="29" y1="36" x2="28" y2="74" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="1.8"/>
+              <rect x="12" y="10" width="34" height="26" rx="1.5" class="fill-white dark:fill-pine-900 stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
+              <line x1="16" y1="17" x2="42" y2="17" stroke="#C87D2F" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <polyline points="16,28 22,22 28,26 35,19 41,23" stroke="#14534B" stroke-width="1.8"/>
+              <!-- Presenter Figure -->
+              <circle cx="67" cy="14" r="4.5" class="fill-pine-950 dark:fill-alabaster"/>
+              <path d="M62 21 L72 21 L73 46 L70 46 L70 76 L66.5 76 L66 49 L64 76 L60.5 76 L62 46 L60 46 Z" class="fill-pine-950 dark:fill-alabaster"/>
+              <path d="M62 24 L46 21" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
-            <div class="font-mono-tabular text-[9px] text-mist/85">interactive studio</div>
-          </a>
+          </div>
 
-          <!-- Block 5: Achievements (Bottom-Left Mid Pine — Award Crest) -->
-          <a href="#achievements" data-cursor="awards" data-d="16" class="hero-parallax s-block absolute left-[24%] bottom-[3%] w-32 h-24 bg-pine-700 dark:bg-pine-900 border border-pine-600/40 dark:border-verdigris/30 text-alabaster p-3 flex flex-col justify-between shadow-md">
-            <div class="flex items-center justify-between font-mono-tabular text-[10px] text-ochre-300">
-              <span>05</span>
-              <span>awards</span>
-            </div>
-            <div class="font-display text-xs font-bold leading-tight text-alabaster">Putra Himasta &amp; OSN</div>
-            <div class="font-mono-tabular text-[9px] text-mist/75">honors · delegations</div>
-          </a>
+          <!-- BLOCK 2: Flush Middle-Left Dark Pine Square → Interactive Desk -->
+          <div data-d="12" class="hero-parallax k-block-wrap absolute left-[16%] top-[44.8%] w-[9.8%] h-[16.8%] z-10">
+            <a href="#workspace" data-cursor="analyst desk" class="k-block bg-pine-950 dark:bg-pine-800 flex items-end justify-center pb-1.5 overflow-hidden shadow-md">
+              <!-- White Scale Figure Checking Control Monitor on Stand -->
+              <svg viewBox="0 0 76 68" class="w-[82%] h-[82%]" fill="none" aria-hidden="true">
+                <rect x="10" y="16" width="22" height="16" rx="1.5" stroke="#F4F7F5" stroke-width="2"/>
+                <polyline points="13,26 18,21 23,25 29,20" stroke="#5EC4B4" stroke-width="1.8"/>
+                <line x1="21" y1="32" x2="21" y2="54" stroke="#F4F7F5" stroke-width="1.8"/>
+                <line x1="14" y1="64" x2="21" y2="54" stroke="#F4F7F5" stroke-width="1.6"/>
+                <line x1="28" y1="64" x2="21" y2="54" stroke="#F4F7F5" stroke-width="1.6"/>
+                <circle cx="52" cy="18" r="4" fill="#F4F7F5"/>
+                <path d="M47 24 L57 24 L58 44 L55 44 L55 64 L52 64 L51 46 L49 64 L46 64 L47 44 L45 44 Z" fill="#F4F7F5"/>
+                <path d="M47 27 L34 25" stroke="#F4F7F5" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="k-label">02 · desk</span>
+            </a>
+          </div>
 
-          <!-- Block 6: Certificates (Bottom-Right Ochre — Credential Seal) -->
-          <a href="#certificates" data-cursor="certificates" data-d="-14" class="hero-parallax s-block absolute right-[24%] bottom-[3%] w-36 h-24 bg-ochre-700 dark:bg-ochre-600 text-alabaster p-3 flex flex-col justify-between shadow-md">
-            <div class="flex items-center justify-between font-mono-tabular text-[10px] text-alabaster/80">
-              <span>06</span>
-              <span>training</span>
-            </div>
-            <div class="font-display text-xs font-bold leading-tight">MySkill Data Analysis</div>
-            <div class="font-mono-tabular text-[9px] text-alabaster/85">16 courses · 16 hrs</div>
-          </a>
+          <!-- Wide-Tracked Middle Row: quality · control -->
+          <div class="pointer-events-none absolute left-[27.4%] top-[55.5%] w-[26.8%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.26em] text-pine/55 dark:text-verdigris/65 lowercase">
+            <span>quality</span>
+            <span>·</span>
+            <span>control</span>
+          </div>
+
+          <!-- BLOCK 3: Middle-Right Ochre Square → Selected Projects -->
+          <div data-d="-10" class="hero-parallax k-block-wrap absolute left-[55.5%] top-[44.8%] w-[9.8%] h-[16.8%] z-10">
+            <a href="#projects" data-cursor="selected projects" class="k-block bg-[#9E5419] dark:bg-ochre-700 overflow-hidden shadow-md">
+              <span class="k-label">projects</span>
+            </a>
+          </div>
+
+          <!-- Bespoke Geometric Architectural Monogram Emblem (Pine + Verdigris + Bell Curve) -->
+          <div data-d="-12" class="hero-parallax pointer-events-none absolute left-[66.8%] top-[44.8%] w-[8.4%] h-[16.8%] z-10">
+            <svg viewBox="0 0 76 86" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Sculptural Architectural Leaf/Curve Form Echoing Kenza's Emblem -->
+              <path d="M4 42 C4 16, 18 4, 34 4 L34 26 C24 26, 18 32, 18 42 Z" class="fill-verdigris/45 dark:fill-verdigris/30"/>
+              <path d="M34 42 C34 18, 52 10, 72 16 C70 36, 56 46, 34 46 Z" class="fill-pine-950 dark:fill-alabaster"/>
+              <path d="M4 82 L4 52 C14 44, 26 42, 34 46 L34 62 C34 74, 22 82, 4 82 Z" class="fill-pine dark:fill-verdigris"/>
+              <circle cx="49" cy="60" r="8.5" class="fill-verdigris/55 dark:fill-ochre-300/75"/>
+            </svg>
+          </div>
+
+          <!-- BLOCK 4: Tall Vertical Dark Pine Pillar Beside "portfo / lio" → Publications -->
+          <div data-d="13" class="hero-parallax k-block-wrap absolute left-[29.4%] top-[61.6%] w-[9.8%] h-[29.8%] z-10">
+            <a href="#publications" data-cursor="publications" class="k-block bg-pine-950 dark:bg-pine-800 flex items-end justify-center pb-2 overflow-hidden shadow-md">
+              <!-- White Researcher Inspecting Statistical Manuscript -->
+              <svg viewBox="0 0 68 82" class="w-[74%] h-auto" fill="none" aria-hidden="true">
+                <circle cx="35" cy="18" r="4.5" fill="#F4F7F5"/>
+                <path d="M30 25 L40 25 L42 50 L38.5 50 L40 78 L36.5 78 L34.5 53 L32 78 L28.5 78 L30.5 50 L28 50 Z" fill="#F4F7F5"/>
+                <path d="M30 29 L21 35 L25 40" stroke="#F4F7F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="16" y="29" width="11" height="14" rx="1.5" fill="#5EC4B4"/>
+                <line x1="19" y1="34" x2="24" y2="34" stroke="#0F221F" stroke-width="1.3"/>
+                <line x1="19" y1="38" x2="24" y2="38" stroke="#0F221F" stroke-width="1.3"/>
+              </svg>
+              <span class="k-label">03 · research</span>
+            </a>
+          </div>
+
+          <!-- ASYMMETRIC STACKED EDITORIAL TITLE ("portfo / lio") Right Beside Block 4 -->
+          <div class="pointer-events-none absolute left-[40.4%] top-[61.2%] z-20 text-left">
+            <h1 class="font-display text-[58px] lg:text-[74px] font-extrabold tracking-[-0.04em] leading-[0.86] text-[#9E5419] dark:text-ochre-300">
+              <span class="block">portfo</span>
+              <span class="block text-pine-950 dark:text-alabaster">lio<span class="text-ochre-600 dark:text-verdigris">.</span></span>
+            </h1>
+          </div>
+
+          <!-- Wide-Tracked Lower Toolkit Strip Directly Under "portfo / lio" -->
+          <div class="pointer-events-none absolute left-[40.8%] right-[7%] top-[85.5%] flex items-center justify-between text-[11px] lg:text-[12px] font-medium tracking-[0.28em] text-pine/55 dark:text-verdigris/65 lowercase">
+            <span>r</span>
+            <span>·</span>
+            <span>python</span>
+            <span>·</span>
+            <span>sql</span>
+            <span>·</span>
+            <span>excel</span>
+          </div>
+
+          <!-- BLOCK 5: Right Square Dark Pine (Analyst Seated at Laptop) → Experience -->
+          <div data-d="-14" class="hero-parallax k-block-wrap absolute left-[69%] top-[66.5%] w-[9.8%] h-[16.8%] z-10">
+            <a href="#experience" data-cursor="experience" class="k-block bg-pine-950 dark:bg-pine-800 flex items-end justify-center pb-1.5 overflow-hidden shadow-md">
+              <svg viewBox="0 0 76 62" class="w-[82%] h-[82%]" fill="none" aria-hidden="true">
+                <!-- Chair + Seated Analyst + Desk + Laptop -->
+                <line x1="18" y1="36" x2="18" y2="58" stroke="#F4F7F5" stroke-width="1.8"/>
+                <line x1="18" y1="45" x2="31" y2="45" stroke="#F4F7F5" stroke-width="2"/>
+                <line x1="30" y1="45" x2="30" y2="58" stroke="#F4F7F5" stroke-width="1.6"/>
+                <circle cx="26" cy="18" r="4" fill="#F4F7F5"/>
+                <path d="M23 24 L30 24 L33 42 L41 43 L41 58 L38 58 L37 46 L25 44 Z" fill="#F4F7F5"/>
+                <path d="M28 28 L42 35" stroke="#F4F7F5" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Mini Desk + Glowing Laptop -->
+                <line x1="38" y1="39" x2="62" y2="39" stroke="#F4F7F5" stroke-width="2"/>
+                <line x1="42" y1="39" x2="42" y2="58" stroke="#F4F7F5" stroke-width="1.6"/>
+                <line x1="58" y1="39" x2="58" y2="58" stroke="#F4F7F5" stroke-width="1.6"/>
+                <path d="M44 38 L53 38 L56 29 L48 29 Z" fill="#5EC4B4"/>
+              </svg>
+              <span class="k-label">04 · exp</span>
+            </a>
+          </div>
+
+          <!-- Analyst Holding Award/Chart Perched on Top of Block 6 -->
+          <div data-d="11" class="hero-parallax pointer-events-none absolute left-[16.4%] top-[61.8%] w-[9%] h-[11.5%] z-10">
+            <svg viewBox="0 0 80 58" class="w-full h-full" fill="none" aria-hidden="true">
+              <!-- Small Chair Prop + Standing Analyst with Statistical Chart -->
+              <path d="M14 34 L14 56 M14 44 L28 44 L28 56" class="stroke-pine-950 dark:stroke-alabaster" stroke-width="2.2"/>
+              <circle cx="47" cy="10" r="4" class="fill-pine-950 dark:fill-alabaster"/>
+              <path d="M43 16 L51 16 L52 38 L49 56 L46 56 L46 40 L44 56 L41 56 L42 38 Z" class="fill-pine-950 dark:fill-alabaster"/>
+              <rect x="29" y="16" width="16" height="12" rx="1" class="fill-white dark:fill-pine-900 stroke-pine-950 dark:stroke-alabaster" stroke-width="1.8"/>
+              <polyline points="32,25 36,20 39,23 43,19" stroke="#C87D2F" stroke-width="1.6"/>
+            </svg>
+          </div>
+
+          <!-- BLOCK 6: Stepped Lower-Left Pine Square → Achievements & Certificates -->
+          <div data-d="11" class="hero-parallax k-block-wrap absolute left-[16%] top-[71.5%] w-[9.8%] h-[14.2%] z-10">
+            <a href="#achievements" data-cursor="awards & certs" class="k-block bg-pine dark:bg-pine-700 overflow-hidden shadow-md">
+              <span class="k-label">05 · awards</span>
+            </a>
+          </div>
+
+          <!-- BLOCK 7: Stepped Bottom-Left Wide Dark Pine Greeting Block ("hi!") → Contact -->
+          <div data-d="14" class="hero-parallax k-block-wrap absolute left-[6.5%] top-[85.7%] w-[19.3%] h-[14.2%] z-10">
+            <a href="#contact" data-cursor="say hi" class="k-block bg-pine-950 dark:bg-pine-800 px-3 flex items-end justify-start overflow-hidden shadow-md">
+              <svg viewBox="0 0 110 66" class="h-[88%] w-auto" fill="none" aria-hidden="true">
+                <!-- Waving Analyst Figure -->
+                <circle cx="24" cy="18" r="4" fill="#F4F7F5"/>
+                <path d="M19 24 L29 24 L31 46 L27.5 46 L28.5 64 L25.5 64 L24 48 L22 64 L19 64 L20.5 46 L18 46 Z" fill="#F4F7F5"/>
+                <path d="M29 27 L36 19" stroke="#F4F7F5" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Crisp Speech Bubble "hi!" -->
+                <path d="M40 12 L74 12 Q78 12 78 16 L78 29 Q78 33 74 33 L46 33 L39 38 L41 33 Q40 33 40 29 Z" fill="#F4F7F5"/>
+                <text x="59" y="26" text-anchor="middle" fill="#0F221F" font-size="11.5" font-weight="800" font-style="italic" font-family="Bricolage Grotesque, sans-serif">hi!</text>
+              </svg>
+              <span class="k-label">contact · say hi</span>
+            </a>
+          </div>
+
+          <!-- Bottom Editorial Signature Row: "b   y   [blurred block]   f a d h l i  a l f a r i z i" -->
+          <div class="pointer-events-none absolute left-[27.6%] top-[92.5%] flex items-center gap-8 text-[12px] font-medium tracking-[0.35em] text-pine-900/65 dark:text-mist/70">
+            <span>b</span>
+            <span>y</span>
+          </div>
+          <div class="pointer-events-none absolute left-[50.5%] right-[6.5%] top-[92.5%] flex items-center justify-between text-[12px] lg:text-[13px] tracking-[0.26em] text-pine-950 dark:text-alabaster">
+            <span class="font-bold">fadhli</span>
+            <span class="font-normal text-pine-900/75 dark:text-mist/80">muhamad</span>
+            <span class="font-bold">alfarizi</span>
+          </div>
         </div>
 
-        <!-- Mobile / Tablet Clean Modular Hero -->
+        <!-- Mobile / Tablet Clean Architectural Hero -->
         <div class="md:hidden space-y-6 text-center">
-          <div>
-            <span class="inline-block font-mono-tabular text-[11px] font-semibold tracking-widest text-pine-900/70 dark:text-mist/75 px-3 py-0.5 border border-pine/20 dark:border-verdigris/25 bg-white/80 dark:bg-pine-900 mb-3">
+          <p class="micro-track text-[11px] font-medium text-ochre-700/85 dark:text-ochre-300/85">
+            statistics · data analysis · quality control
+          </p>
+          <div class="inline-block text-left">
+            <div class="inline-block bg-[#9E5419] text-alabaster font-mono-tabular text-xs font-semibold tracking-[0.25em] px-3 py-1 mb-2">
               2024 – 2026
-            </span>
-            <h1 class="font-display text-6xl font-extrabold tracking-tighter leading-[0.88] text-pine-950 dark:text-alabaster">
-              portfo<span class="text-ochre-600 dark:text-ochre-300">lio</span><span class="text-pine dark:text-verdigris">.</span>
+            </div>
+            <h1 class="font-display text-6xl font-extrabold tracking-tighter leading-[0.86] text-[#9E5419] dark:text-ochre-300">
+              <span class="block">portfo</span>
+              <span class="block text-pine-950 dark:text-alabaster">lio<span class="text-ochre-600 dark:text-verdigris">.</span></span>
             </h1>
-            <p class="mt-3 font-mono-tabular text-xs font-semibold text-pine-900/80 dark:text-mist/85">
-              Muhamad Fadhli Alfarizi · S-1 Statistika Unpad
+            <p class="mt-3 font-mono-tabular text-xs font-semibold tracking-wider text-pine-900/80 dark:text-mist/85">
+              by Muhamad Fadhli Alfarizi · Unpad
             </p>
           </div>
-          <div class="grid grid-cols-2 gap-3 text-left">
-            <a href="#about" class="s-block rounded-xl bg-pine text-alabaster p-4 space-y-1">
+          <div class="grid grid-cols-2 gap-2.5 text-left">
+            <a href="#about" class="s-block bg-pine-950 text-alabaster p-4 space-y-1">
               <div class="font-mono-tabular text-[10px] text-verdigris">01 · about</div>
               <div class="font-display text-sm font-bold">Profile &amp; CV</div>
             </a>
-            <a href="#workspace" class="s-block rounded-xl bg-ochre-600 text-alabaster p-4 space-y-1">
+            <a href="#workspace" class="s-block bg-[#9E5419] text-alabaster p-4 space-y-1">
               <div class="font-mono-tabular text-[10px] text-alabaster/80">02 · desk</div>
               <div class="font-display text-sm font-bold">Analyst Studio</div>
             </a>
-            <a href="#publications" class="s-block rounded-xl bg-pine-900 text-alabaster p-4 space-y-1">
+            <a href="#publications" class="s-block bg-pine text-alabaster p-4 space-y-1">
               <div class="font-mono-tabular text-[10px] text-ochre-300">03 · research</div>
               <div class="font-display text-sm font-bold">Journal &amp; Book</div>
             </a>
-            <a href="#certificates" class="s-block rounded-xl bg-pine-700 text-alabaster p-4 space-y-1">
-              <div class="font-mono-tabular text-[10px] text-verdigris">06 · training</div>
-              <div class="font-display text-sm font-bold">Certificates</div>
+            <a href="#achievements" class="s-block bg-pine-900 text-alabaster p-4 space-y-1">
+              <div class="font-mono-tabular text-[10px] text-verdigris">05 · awards</div>
+              <div class="font-display text-sm font-bold">Awards &amp; Certs</div>
             </a>
           </div>
         </div>
       </div>
 
       <!-- Quiet Interaction Hint + Scroll Cue -->
-      <div class="max-w-6xl mx-auto w-full flex flex-col items-center gap-3 text-center">
-        <p class="hidden md:block font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">
-          move your cursor · click a block to jump directly
+      <div class="max-w-6xl mx-auto w-full flex flex-col items-center gap-2.5 text-center pt-2">
+        <p class="hidden md:block font-mono-tabular text-[11px] tracking-[0.14em] text-pine-900/55 dark:text-mist/55">
+          move your cursor · click a block
         </p>
         <a href="#about" data-cursor="scroll" class="inline-flex items-center gap-2 text-xs font-semibold text-pine dark:text-verdigris hover:text-ochre-600 dark:hover:text-ochre-300 transition px-3 py-1 rounded-lg">
           <span>01 · profile and resume</span>
@@ -978,20 +1141,20 @@
               <g id="desk-cal-days"></g>
             </g>
 
-            <!-- Sticky Note Next to Monitor -->
-            <g transform="translate(226, 118) rotate(-4)" filter="url(#deskCardShadow)">
-              <rect x="0" y="0" width="66" height="68" rx="3" fill="#F6E5BE" stroke="#C87D2F" stroke-width="1" stroke-opacity="0.45"/>
-              <text x="8" y="18" fill="#0F221F" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">to do:</text>
-              <text x="8" y="33" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• R script</text>
-              <text x="8" y="46" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• X̄ chart</text>
-              <text x="8" y="59" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• SQC</text>
+            <!-- Sticky Note Next to Monitor (Statistics Notes) -->
+            <g transform="translate(224, 118) rotate(-4)" filter="url(#deskCardShadow)">
+              <rect x="0" y="0" width="68" height="68" rx="3" fill="#F6E5BE" stroke="#C87D2F" stroke-width="1" stroke-opacity="0.45"/>
+              <circle cx="34" cy="6" r="2.6" fill="#B86B21"/>
+              <text x="8" y="21" fill="#0F221F" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">to do:</text>
+              <text x="8" y="35" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• α = 0.05</text>
+              <text x="8" y="48" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• Z-score</text>
+              <text x="8" y="61" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">• X̄ chart</text>
             </g>
 
             <!-- LIVE WALL CLOCK (Right-Center Wall — Ticks Live Every Second) -->
             <g transform="translate(790, 96)">
               <circle cx="0" cy="0" r="38" fill="#FFFFFF" stroke="#0F221F" stroke-width="3" filter="url(#deskCardShadow)"/>
               <circle cx="0" cy="0" r="32" fill="none" stroke="#14534B" stroke-width="0.8" stroke-opacity="0.22"/>
-              <!-- 12 Hour Ticks -->
               <line x1="0" y1="-29" x2="0" y2="-23.5" stroke="#0F221F" stroke-width="2"/>
               <line x1="29" y1="0" x2="23.5" y2="0" stroke="#0F221F" stroke-width="2"/>
               <line x1="0" y1="29" x2="0" y2="23.5" stroke="#0F221F" stroke-width="2"/>
@@ -1013,122 +1176,207 @@
               <text id="desk-clock-text" x="0" y="55" text-anchor="middle" class="fill-pine dark:fill-verdigris" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace">03:15 pm</text>
             </g>
 
-            <!-- FRAMED DEGREE / UNPAD PLAQUE (Top-Right Wall) -->
+            <!-- FRAMED DEGREE / UNPAD PLAQUE WITH GOLD SEAL RIBBON (Top-Right Wall) -->
             <g transform="translate(886, 46)" filter="url(#deskCardShadow)">
               <rect x="0" y="0" width="166" height="114" rx="4" fill="#FFFFFF" stroke="#0F221F" stroke-width="5"/>
               <rect x="9" y="9" width="148" height="96" fill="none" stroke="#C87D2F" stroke-width="1" stroke-opacity="0.55"/>
               <text x="83" y="34" text-anchor="middle" fill="#6B7F7B" font-size="7.5" font-family="JetBrains Mono, monospace">UNIVERSITAS PADJADJARAN</text>
               <text x="83" y="55" text-anchor="middle" fill="#0F221F" font-size="11.5" font-weight="700" font-family="Bricolage Grotesque, sans-serif">B.Sc. Statistics</text>
               <text x="83" y="72" text-anchor="middle" fill="#14534B" font-size="8.5" font-family="Plus Jakarta Sans, sans-serif">FMIPA · Class of 2024</text>
-              <circle cx="136" cy="86" r="9" fill="#C87D2F" fill-opacity="0.22" stroke="#C87D2F" stroke-width="1.2"/>
-              <circle cx="136" cy="86" r="4" fill="#C87D2F"/>
+              <polygon points="131,90 128,104 134,100 136,104 136,90" fill="#14534B"/>
+              <polygon points="141,90 144,104 138,100 136,104 136,90" fill="#B86B21"/>
+              <circle cx="136" cy="84" r="9.5" fill="#E5A95C" stroke="#A5611B" stroke-width="1.3"/>
+              <circle cx="136" cy="84" r="4.5" fill="#FFF7E6"/>
             </g>
 
-            <!-- STATION 3: POTTED PLANT & STACKED BOOKS (SQC Book + BIAStatistics + SNSA V) -->
-            <g class="desk-hotspot" data-desk-station="publications" data-cursor="publications" role="button" tabindex="0" aria-label="Station 3: Publications and co-authored book" transform="translate(66, 290)">
-              <rect x="0" y="0" width="206" height="104" fill="transparent"/>
-              <!-- Potted Plant -->
-              <path d="M22 100 L14 66 L50 66 L42 100 Z" fill="#A5611B"/>
-              <path d="M32 66 C 18 42, 10 34, 6 20 C 20 26, 28 40, 32 66 Z" fill="#14534B"/>
-              <path d="M32 66 C 32 38, 34 22, 42 8 C 44 26, 40 44, 32 66 Z" fill="#1D6B60"/>
-              <path d="M32 66 C 46 46, 56 38, 64 28 C 56 44, 46 56, 32 66 Z" fill="#5EC4B4"/>
-              <!-- Stacked Books -->
-              <rect x="66" y="74" width="132" height="26" rx="3" fill="#0F221F"/>
-              <text x="80" y="91" fill="#E5A95C" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">SQC BOOK · 107p</text>
-              <rect x="74" y="48" width="118" height="26" rx="3" fill="#14534B"/>
-              <text x="88" y="65" fill="#F4F7F5" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">BIAStatistics 6(2)</text>
-              <rect x="82" y="25" width="96" height="23" rx="3" fill="#C87D2F"/>
-              <text x="95" y="40" fill="#FFFFFF" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">SNSA V 2026</text>
-              <!-- Hotspot Badge 3 (Clean Outer Corner) -->
-              <g class="hotspot-badge" transform="translate(186, 16)">
-                <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
-                <circle cx="0" cy="0" r="11" fill="#B86B21"/>
-                <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">3</text>
-              </g>
-            </g>
-
-            <!-- STATION 1: MAIN MONITOR (X̄ Control Chart Study) -->
-            <g class="desk-hotspot" data-desk-station="projects" data-cursor="selected projects" role="button" tabindex="0" aria-label="Station 1: Selected Projects — X-bar Control Chart" transform="translate(308, 146)">
-              <rect x="-12" y="-20" width="346" height="270" fill="transparent"/>
-              <!-- Subtle Unpad Mortarboard Cap on Top-Right Bezel -->
-              <g transform="translate(274, -14) rotate(7)">
-                <polygon points="0,10 26,0 52,10 26,20" fill="#0F221F"/>
-                <path d="M12,15 L12,24 Q26,30 40,24 L40,15" fill="#14534B"/>
-                <line x1="46" y1="12" x2="48" y2="27" stroke="#E5A95C" stroke-width="1.6"/>
-                <circle cx="48" cy="28" r="2.2" fill="#E5A95C"/>
-              </g>
-              <!-- Stand -->
-              <rect x="134" y="206" width="54" height="32" fill="#16302B"/>
-              <rect x="102" y="236" width="118" height="8" rx="4" fill="#0F221F"/>
-              <!-- Screen Frame -->
-              <rect x="0" y="0" width="322" height="210" rx="14" fill="#0F221F" filter="url(#deskCardShadow)"/>
-              <rect x="12" y="12" width="298" height="186" rx="8" fill="#F4F7F5"/>
-              <!-- Live X-Bar Control Chart Inside Monitor (Zero Overlap!) -->
-              <text x="26" y="34" fill="#14534B" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">X̄ CONTROL CHART · 155 CURRENCIES</text>
-              <line x1="26" y1="62" x2="294" y2="62" stroke="#C87D2F" stroke-width="1.4" stroke-dasharray="5 5"/>
-              <line x1="26" y1="108" x2="294" y2="108" stroke="#5EC4B4" stroke-width="1.8"/>
-              <line x1="26" y1="154" x2="294" y2="154" stroke="#C87D2F" stroke-width="1.4" stroke-dasharray="5 5"/>
-              <text x="270" y="56" fill="#A5611B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
-              <text x="276" y="102" fill="#14534B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
-              <text x="270" y="168" fill="#A5611B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
-              <polyline fill="none" stroke="#14534B" stroke-width="2.4" points="34,118 65,95 96,112 127,86 158,98 189,124 220,88 248,101"/>
-              <g fill="#5EC4B4" stroke="#0F221F" stroke-width="1.4">
-                <circle cx="34" cy="118" r="3.5"/><circle cx="96" cy="112" r="3.5"/>
-                <circle cx="158" cy="98" r="3.5"/><circle cx="220" cy="88" r="3.5"/><circle cx="248" cy="101" r="3.5"/>
-              </g>
-              <text id="desk-monitor-status" x="26" y="184" fill="#6B7F7B" font-size="8.2" font-family="JetBrains Mono, monospace">Point at any station to peek · click to explore</text>
-              <!-- Hotspot Badge 1 (Clean Outer Top-Left Corner — Never Clips Title) -->
-              <g class="hotspot-badge" transform="translate(4, 2)">
-                <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
-                <circle cx="0" cy="0" r="11" fill="#B86B21"/>
-                <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">1</text>
+            <!-- STATION 3: POTTED PLANT, STACKED STATISTICS BOOKS & SCIENTIFIC CALCULATOR -->
+            <g class="desk-hotspot" data-desk-station="publications" data-cursor="publications" role="button" tabindex="0" aria-label="Station 3: Publications, SQC Book, and Statistics Tools" transform="translate(64, 240)">
+              <rect x="0" y="14" width="212" height="140" fill="transparent"/>
+              <g class="desk-item-inner">
+                <!-- Luminous Hover Glow Behind Books & Calculator -->
+                <rect class="desk-glow-layer" x="62" y="18" width="142" height="132" rx="10" fill="#5EC4B4" fill-opacity="0.16" stroke="#5EC4B4" stroke-width="2"/>
+                <!-- Potted Succulent -->
+                <path d="M22 150 L14 116 L50 116 L42 150 Z" fill="#A5611B"/>
+                <path d="M32 116 C 18 92, 10 84, 6 70 C 20 76, 28 90, 32 116 Z" fill="#14534B"/>
+                <path d="M32 116 C 32 88, 34 72, 42 58 C 44 76, 40 94, 32 116 Z" fill="#1D6B60"/>
+                <path d="M32 116 C 46 96, 56 88, 64 78 C 56 94, 46 106, 32 116 Z" fill="#5EC4B4"/>
+                <!-- Scientific Statistical Calculator Perched on Books -->
+                <g transform="translate(92, 20)">
+                  <rect x="0" y="0" width="76" height="54" rx="7" fill="#0F221F" stroke="#14534B" stroke-width="1.5"/>
+                  <rect x="7" y="7" width="62" height="19" rx="3" fill="#E2ECE8"/>
+                  <rect class="desk-glow-layer" x="7" y="7" width="62" height="19" rx="3" fill="#5EC4B4" fill-opacity="0.35"/>
+                  <text x="12" y="20" fill="#0F221F" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">Z=1.96  α</text>
+                  <!-- Calculator Key Grid -->
+                  <g fill="#2A4641">
+                    <rect x="8" y="31" width="11" height="7" rx="1.5"/><rect x="23" y="31" width="11" height="7" rx="1.5"/>
+                    <rect x="38" y="31" width="11" height="7" rx="1.5"/><rect x="53" y="31" width="15" height="7" rx="1.5" fill="#5EC4B4"/>
+                    <rect x="8" y="42" width="11" height="7" rx="1.5"/><rect x="23" y="42" width="11" height="7" rx="1.5"/>
+                    <rect x="38" y="42" width="11" height="7" rx="1.5"/><rect x="53" y="42" width="15" height="7" rx="1.5" fill="#C87D2F"/>
+                  </g>
+                </g>
+                <!-- Stacked Statistics Publications -->
+                <rect x="66" y="124" width="134" height="26" rx="3" fill="#0F221F"/>
+                <text x="80" y="141" fill="#E5A95C" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">SQC BOOK · 107p</text>
+                <rect x="74" y="98" width="118" height="26" rx="3" fill="#14534B"/>
+                <text x="88" y="115" fill="#F4F7F5" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace">BIAStatistics 6(2)</text>
+                <rect x="82" y="75" width="96" height="23" rx="3" fill="#C87D2F"/>
+                <text x="95" y="90" fill="#FFFFFF" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">SNSA V 2026</text>
+                <!-- Hotspot Badge 3 (Positioned Cleanly on Outer Corner) -->
+                <g transform="translate(184, 30)">
+                  <g class="hotspot-badge-inner">
+                    <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
+                    <circle cx="0" cy="0" r="11" fill="#B86B21"/>
+                    <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">3</text>
+                  </g>
+                </g>
               </g>
             </g>
 
-            <!-- Coffee Mug Prop -->
-            <g transform="translate(652, 344)">
-              <rect x="0" y="10" width="34" height="36" rx="5" fill="#FFFFFF" stroke="#0F221F" stroke-width="2"/>
-              <path d="M34 18 C44 18, 44 36, 34 36" fill="none" stroke="#0F221F" stroke-width="2.2"/>
-              <text x="17" y="32" text-anchor="middle" fill="#14534B" font-size="10" font-weight="800" font-family="Bricolage Grotesque, sans-serif">MF</text>
-              <path d="M12 4 C10 -2, 15 -4, 13 -10" stroke="#5EC4B4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-              <path d="M22 4 C20 -2, 25 -4, 23 -10" stroke="#5EC4B4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            </g>
-
-            <!-- STATION 2: LAPTOP (R / Python / SQL & More Projects) -->
-            <g class="desk-hotspot" data-desk-station="more-projects" data-cursor="more projects" role="button" tabindex="0" aria-label="Station 2: More Projects and GitHub repositories" transform="translate(712, 272)">
-              <rect x="-14" y="-14" width="214" height="136" fill="transparent"/>
-              <rect x="10" y="0" width="166" height="106" rx="9" fill="#0F221F"/>
-              <rect x="18" y="8" width="150" height="90" rx="5" fill="#16302B"/>
-              <text x="28" y="26" fill="#5EC4B4" font-size="8.5" font-weight="600" font-family="JetBrains Mono, monospace">&gt; library(qcc)</text>
-              <text x="28" y="42" fill="#E5A95C" font-size="8.5" font-family="JetBrains Mono, monospace">z &lt;- scale(fx_155)</text>
-              <text x="28" y="58" fill="#F4F7F5" font-size="8.5" font-family="JetBrains Mono, monospace">qcc(z, type="xbar")</text>
-              <rect x="28" y="70" width="72" height="6" rx="2" fill="#5EC4B4" fill-opacity="0.45"/>
-              <rect x="28" y="82" width="108" height="6" rx="2" fill="#E5A95C" fill-opacity="0.35"/>
-              <path d="M0 106 L186 106 L196 118 L-10 118 Z" fill="#2A4641"/>
-              <!-- Hotspot Badge 2 (Clean Outer Corner) -->
-              <g class="hotspot-badge" transform="translate(178, 2)">
-                <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
-                <circle cx="0" cy="0" r="11" fill="#B86B21"/>
-                <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">2</text>
+            <!-- STATION 1: MAIN ANALYST MONITOR (X̄ Control Chart + Normal Bell Curve Inset — Illuminates On Hover!) -->
+            <g class="desk-hotspot" data-desk-station="projects" data-cursor="selected projects" role="button" tabindex="0" aria-label="Station 1: Selected Projects — X-bar Control Chart" transform="translate(304, 146)">
+              <rect x="-12" y="-20" width="348" height="270" fill="transparent"/>
+              <g class="desk-item-inner">
+                <!-- Subtle Unpad Mortarboard Cap on Top-Right Bezel -->
+                <g transform="translate(274, -14) rotate(7)">
+                  <polygon points="0,10 26,0 52,10 26,20" fill="#0F221F"/>
+                  <path d="M12,15 L12,24 Q26,30 40,24 L40,15" fill="#14534B"/>
+                  <line x1="46" y1="12" x2="48" y2="27" stroke="#E5A95C" stroke-width="1.6"/>
+                  <circle cx="48" cy="28" r="2.2" fill="#E5A95C"/>
+                </g>
+                <!-- Stand Firmly Planted on Tabletop -->
+                <rect x="134" y="206" width="54" height="32" fill="#16302B"/>
+                <rect x="102" y="236" width="118" height="8" rx="4" fill="#0F221F"/>
+                <!-- Illuminated Outer Aura When Hovered -->
+                <rect class="desk-glow-layer" x="-4" y="-4" width="330" height="218" rx="17" fill="none" stroke="#5EC4B4" stroke-width="3.5" stroke-opacity="0.85"/>
+                <!-- Screen Frame -->
+                <rect x="0" y="0" width="322" height="210" rx="14" fill="#0F221F" filter="url(#deskCardShadow)"/>
+                <rect x="12" y="12" width="298" height="186" rx="8" fill="#F1F6F4"/>
+                <!-- Bright Illuminated Screen Backlight Layer -->
+                <rect class="desk-glow-layer" x="12" y="12" width="298" height="186" rx="8" fill="#FFFFFF" stroke="#5EC4B4" stroke-width="2"/>
+                <!-- Live X-Bar Control Chart Inside Monitor -->
+                <text x="26" y="34" fill="#14534B" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">X̄ CONTROL CHART · 155 CURRENCIES</text>
+                <!-- Mini Normal Distribution Inset Pill (Top-Right Inside Monitor) -->
+                <g transform="translate(238, 20)">
+                  <rect x="0" y="0" width="58" height="22" rx="4" fill="#E2ECE8" fill-opacity="0.85"/>
+                  <path d="M6 18 C 16 18, 20 5, 29 5 C 38 5, 42 18, 52 18" fill="rgba(94,196,180,0.35)" stroke="#14534B" stroke-width="1.3"/>
+                  <line x1="29" y1="5" x2="29" y2="18" stroke="#C87D2F" stroke-width="1" stroke-dasharray="2 1.5"/>
+                </g>
+                <line x1="26" y1="62" x2="294" y2="62" stroke="#C87D2F" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <line x1="26" y1="108" x2="294" y2="108" stroke="#5EC4B4" stroke-width="1.8"/>
+                <line x1="26" y1="154" x2="294" y2="154" stroke="#C87D2F" stroke-width="1.4" stroke-dasharray="5 5"/>
+                <text x="270" y="56" fill="#A5611B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">UCL</text>
+                <text x="276" y="102" fill="#14534B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">CL</text>
+                <text x="270" y="168" fill="#A5611B" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">LCL</text>
+                <polyline fill="none" stroke="#14534B" stroke-width="2.4" points="34,118 65,95 96,112 127,86 158,98 189,124 220,88 248,101"/>
+                <g fill="#5EC4B4" stroke="#0F221F" stroke-width="1.4">
+                  <circle cx="34" cy="118" r="3.6"/><circle cx="96" cy="112" r="3.6"/>
+                  <circle cx="158" cy="98" r="3.6"/><circle cx="220" cy="88" r="3.6"/><circle cx="248" cy="101" r="3.6"/>
+                </g>
+                <text id="desk-monitor-status" x="26" y="184" fill="#6B7F7B" font-size="8.2" font-family="JetBrains Mono, monospace">Point at any station to peek · click to explore</text>
+                <!-- Hotspot Badge 1 (Clean Outer Top-Left Corner) -->
+                <g transform="translate(4, 2)">
+                  <g class="hotspot-badge-inner">
+                    <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
+                    <circle cx="0" cy="0" r="11" fill="#B86B21"/>
+                    <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">1</text>
+                  </g>
+                </g>
               </g>
             </g>
 
-            <!-- STATION 4: CLIPBOARD (Experience, Lab TA, RSHS Survey & BE Himasta) -->
-            <g class="desk-hotspot" data-desk-station="experience" data-cursor="experience" role="button" tabindex="0" aria-label="Station 4: Experience and Organizations" transform="translate(926, 286)">
-              <rect x="-8" y="-10" width="118" height="118" fill="transparent"/>
-              <rect x="0" y="8" width="96" height="96" rx="8" fill="#E2ECE8" stroke="#14534B" stroke-width="2"/>
-              <rect x="28" y="0" width="40" height="16" rx="4" fill="#14534B"/>
-              <text x="14" y="36" fill="#0F221F" font-size="8.5" font-weight="700" font-family="JetBrains Mono, monospace">LAB &amp; FIELD</text>
-              <line x1="14" y1="48" x2="82" y2="48" stroke="#14534B" stroke-width="2" stroke-opacity="0.5"/>
-              <line x1="14" y1="62" x2="72" y2="62" stroke="#14534B" stroke-width="2" stroke-opacity="0.5"/>
-              <line x1="14" y1="76" x2="78" y2="76" stroke="#C87D2F" stroke-width="2"/>
-              <text x="14" y="94" fill="#14534B" font-size="8" font-family="JetBrains Mono, monospace">Unpad · RSHS</text>
-              <!-- Hotspot Badge 4 (Clean Outer Corner) -->
-              <g class="hotspot-badge" transform="translate(96, 8)">
-                <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
-                <circle cx="0" cy="0" r="11" fill="#B86B21"/>
-                <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">4</text>
+            <!-- Center Desk Props: MF Mug + Mini Gold Achievement Trophy -->
+            <g transform="translate(640, 344)">
+              <!-- Coffee Mug -->
+              <rect x="0" y="10" width="32" height="36" rx="5" fill="#FFFFFF" stroke="#0F221F" stroke-width="2"/>
+              <path d="M32 18 C41 18, 41 36, 32 36" fill="none" stroke="#0F221F" stroke-width="2.2"/>
+              <text x="16" y="32" text-anchor="middle" fill="#14534B" font-size="9.5" font-weight="800" font-family="Bricolage Grotesque, sans-serif">MF</text>
+              <path d="M11 4 C9 -2, 14 -4, 12 -10" stroke="#5EC4B4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M21 4 C19 -2, 24 -4, 22 -10" stroke="#5EC4B4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- Mini Putra Himasta / Academic Trophy Stand -->
+            <g transform="translate(682, 338)">
+              <rect x="2" y="45" width="24" height="7" rx="2" fill="#0F221F"/>
+              <rect x="7" y="40" width="14" height="5" rx="1" fill="#A5611B"/>
+              <path d="M6 12 L22 12 L19 28 Q14 34 9 28 Z" fill="#E5A95C" stroke="#A5611B" stroke-width="1.5"/>
+              <line x1="14" y1="31" x2="14" y2="40" stroke="#A5611B" stroke-width="2.4"/>
+              <path d="M6 15 C1 15, 1 24, 7 25" fill="none" stroke="#C87D2F" stroke-width="1.6"/>
+              <path d="M22 15 C27 15, 27 24, 21 25" fill="none" stroke="#C87D2F" stroke-width="1.6"/>
+              <circle cx="14" cy="20" r="2.2" fill="#FFF7E6"/>
+            </g>
+
+            <!-- STATION 2: ANALYST LAPTOP (R / Python / SQL & Distribution Bars — Lights Up On Hover!) -->
+            <g class="desk-hotspot" data-desk-station="more-projects" data-cursor="more projects" role="button" tabindex="0" aria-label="Station 2: More Projects and GitHub repositories" transform="translate(722, 272)">
+              <rect x="-12" y="-14" width="208" height="136" fill="transparent"/>
+              <g class="desk-item-inner">
+                <rect class="desk-glow-layer" x="6" y="-4" width="174" height="114" rx="12" fill="none" stroke="#5EC4B4" stroke-width="3" stroke-opacity="0.85"/>
+                <rect x="10" y="0" width="166" height="106" rx="9" fill="#0F221F" filter="url(#deskCardShadow)"/>
+                <rect x="18" y="8" width="150" height="90" rx="5" fill="#16302B"/>
+                <rect class="desk-glow-layer" x="18" y="8" width="150" height="90" rx="5" fill="#1F4A42" stroke="#5EC4B4" stroke-width="1.5"/>
+                <text x="27" y="25" fill="#5EC4B4" font-size="8.2" font-weight="600" font-family="JetBrains Mono, monospace">&gt; library(qcc)</text>
+                <text x="27" y="40" fill="#E5A95C" font-size="8.2" font-family="JetBrains Mono, monospace">z &lt;- scale(fx_155)</text>
+                <text x="27" y="55" fill="#F4F7F5" font-size="8.2" font-family="JetBrains Mono, monospace">qcc(z, type="xbar")</text>
+                <!-- Mini Statistical Histogram Output Inside Terminal -->
+                <g transform="translate(27, 66)">
+                  <rect x="0" y="14" width="12" height="10" rx="1.5" fill="#5EC4B4" fill-opacity="0.55"/>
+                  <rect x="16" y="8" width="12" height="16" rx="1.5" fill="#5EC4B4" fill-opacity="0.78"/>
+                  <rect x="32" y="2" width="12" height="22" rx="1.5" fill="#E5A95C"/>
+                  <rect x="48" y="7" width="12" height="17" rx="1.5" fill="#5EC4B4" fill-opacity="0.78"/>
+                  <rect x="64" y="13" width="12" height="11" rx="1.5" fill="#5EC4B4" fill-opacity="0.55"/>
+                  <text x="86" y="20" fill="#9FD7CE" font-size="7.5" font-family="JetBrains Mono, monospace">p &lt; .05</text>
+                </g>
+                <path d="M0 106 L186 106 L196 118 L-10 118 Z" fill="#2A4641"/>
+                <!-- Hotspot Badge 2 -->
+                <g transform="translate(178, 2)">
+                  <g class="hotspot-badge-inner">
+                    <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
+                    <circle cx="0" cy="0" r="11" fill="#B86B21"/>
+                    <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">2</text>
+                  </g>
+                </g>
               </g>
+            </g>
+
+            <!-- STATION 4: FIELD SURVEY & LAB CLIPBOARD + PEN (Experience & Organizations — Lights Up On Hover!) -->
+            <g class="desk-hotspot" data-desk-station="experience" data-cursor="experience" role="button" tabindex="0" aria-label="Station 4: Experience and Organizations" transform="translate(932, 286)">
+              <rect x="-8" y="-10" width="124" height="118" fill="transparent"/>
+              <g class="desk-item-inner">
+                <rect class="desk-glow-layer" x="-4" y="4" width="104" height="104" rx="11" fill="none" stroke="#5EC4B4" stroke-width="3"/>
+                <rect x="0" y="8" width="96" height="96" rx="8" fill="#E2ECE8" stroke="#14534B" stroke-width="2" filter="url(#deskCardShadow)"/>
+                <rect class="desk-glow-layer" x="2" y="10" width="92" height="92" rx="6" fill="#FFFFFF" fill-opacity="0.65"/>
+                <rect x="28" y="0" width="40" height="16" rx="4" fill="#14534B"/>
+                <text x="12" y="34" fill="#0F221F" font-size="8.2" font-weight="700" font-family="JetBrains Mono, monospace">SURVEY · LAB</text>
+                <!-- Survey Checkmarks & Data Lines -->
+                <rect x="12" y="43" width="7" height="7" rx="1.5" fill="#14534B"/>
+                <line x1="24" y1="46.5" x2="82" y2="46.5" stroke="#14534B" stroke-width="2" stroke-opacity="0.55"/>
+                <rect x="12" y="57" width="7" height="7" rx="1.5" fill="#5EC4B4"/>
+                <line x1="24" y1="60.5" x2="72" y2="60.5" stroke="#14534B" stroke-width="2" stroke-opacity="0.55"/>
+                <rect x="12" y="71" width="7" height="7" rx="1.5" fill="#C87D2F"/>
+                <line x1="24" y1="74.5" x2="78" y2="74.5" stroke="#C87D2F" stroke-width="2"/>
+                <text x="12" y="94" fill="#14534B" font-size="8" font-weight="600" font-family="JetBrains Mono, monospace">Unpad · RSHS</text>
+                <!-- Pen Clipped on Right Side -->
+                <g transform="translate(102, 24) rotate(4)">
+                  <rect x="0" y="0" width="6" height="62" rx="3" fill="#0F221F"/>
+                  <rect x="0" y="4" width="6" height="12" rx="2" fill="#C87D2F"/>
+                  <polygon points="0,62 6,62 3,70" fill="#E5A95C"/>
+                </g>
+                <!-- Hotspot Badge 4 -->
+                <g transform="translate(96, 8)">
+                  <g class="hotspot-badge-inner">
+                    <circle cx="0" cy="0" r="16" fill="#C87D2F" fill-opacity="0.18"/>
+                    <circle cx="0" cy="0" r="11" fill="#B86B21"/>
+                    <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">4</text>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Quiet Under-Desk Left Grounding Prop: Statistics Archive Box (DATA · R · SQC) -->
+            <g transform="translate(216, 480)">
+              <rect x="0" y="10" width="136" height="58" rx="4" fill="#E2ECE8" stroke="#14534B" stroke-width="1.8"/>
+              <rect x="-4" y="4" width="144" height="12" rx="3" fill="#14534B"/>
+              <rect x="46" y="24" width="44" height="14" rx="3" fill="#FFFFFF" stroke="#14534B" stroke-width="1"/>
+              <text x="68" y="34" text-anchor="middle" fill="#0F221F" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">DATA · R</text>
+              <line x1="18" y1="52" x2="118" y2="52" stroke="#C87D2F" stroke-width="2" stroke-opacity="0.7"/>
             </g>
 
             <!-- DESK TABLETOP & LEGS -->
@@ -1138,23 +1386,42 @@
             <line x1="1020" y1="406" x2="1042" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="978" y1="406" x2="960" y2="544" stroke="#0F221F" stroke-width="3.5" stroke-linecap="round"/>
 
-            <!-- STATION 5: INTERACTIVE DESK DRAWER (Awards & Certificates — Zero Overlap!) -->
-            <g id="desk-drawer-btn" class="desk-hotspot" data-desk-station="drawer" data-cursor="open drawer" role="button" tabindex="0" aria-label="Station 5: Awards and Certificates drawer" transform="translate(744, 406)">
-              <rect x="-12" y="-6" width="228" height="140" fill="transparent"/>
-              <rect x="0" y="0" width="204" height="114" rx="6" fill="#16302B" stroke="#0F221F" stroke-width="2" filter="url(#deskCardShadow)"/>
-              <line x1="12" y1="56" x2="192" y2="56" stroke="#5EC4B4" stroke-width="1" stroke-opacity="0.25"/>
-              <rect x="78" y="23" width="48" height="7" rx="3.5" fill="#E5A95C"/>
-              <rect x="78" y="78" width="48" height="7" rx="3.5" fill="#5EC4B4" fill-opacity="0.78"/>
-              <!-- Clean Centered Pull-Tab Below Drawer (Zero Handle Overlap) -->
-              <g transform="translate(102, 114)">
-                <rect x="-44" y="-11" width="88" height="22" rx="11" fill="#C87D2F" stroke="#F4F7F5" stroke-width="1.5"/>
-                <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">open me ✦</text>
-              </g>
-              <!-- Hotspot Badge 5 (Clean Top-Left Corner) -->
-              <g class="hotspot-badge" transform="translate(8, 8)">
-                <circle cx="0" cy="0" r="15" fill="#5EC4B4" fill-opacity="0.25"/>
-                <circle cx="0" cy="0" r="10.5" fill="#5EC4B4"/>
-                <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#091513" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace">5</text>
+            <!-- STATION 5: INTERACTIVE DESK DRAWER WITH HANGING GOLD ACHIEVEMENT MEDAL (Exact Kenza Easter Egg!) -->
+            <g id="desk-drawer-btn" class="desk-hotspot" data-desk-station="drawer" data-cursor="open awards" role="button" tabindex="0" aria-label="Station 5: Awards Medal and Certificates Drawer" transform="translate(744, 406)">
+              <rect x="-10" y="-4" width="224" height="130" fill="transparent"/>
+              <g class="desk-item-inner">
+                <rect class="desk-glow-layer" x="-4" y="-3" width="212" height="122" rx="9" fill="none" stroke="#E5A95C" stroke-width="3"/>
+                <rect x="0" y="0" width="204" height="116" rx="6" fill="#16302B" stroke="#0F221F" stroke-width="2" filter="url(#deskCardShadow)"/>
+                <line x1="12" y1="58" x2="192" y2="58" stroke="#5EC4B4" stroke-width="1.2" stroke-opacity="0.28"/>
+                <!-- Clean Centered Drawer Handles (Left of Medal — Zero Overlap!) -->
+                <rect x="64" y="25" width="46" height="7" rx="3.5" fill="#E2ECE8" fill-opacity="0.85"/>
+                <rect x="64" y="83" width="46" height="7" rx="3.5" fill="#5EC4B4" fill-opacity="0.8"/>
+
+                <!-- GLEAMING GOLD ACHIEVEMENT MEDAL HANGING OUT OF DRAWER TOP (Like Kenza's Medal!) -->
+                <g transform="translate(154, 0)">
+                  <!-- Dual Pine & Ochre Ribbon Hanging From Drawer Seam -->
+                  <polygon points="-13,0 -5,0 1,56 -6,56" fill="#14534B"/>
+                  <polygon points="13,0 5,0 -1,56 6,56" fill="#B86B21"/>
+                  <polygon points="-8,0 -5,0 0,56 -2,56" fill="#5EC4B4" fill-opacity="0.8"/>
+                  <!-- Clasp Ring -->
+                  <rect x="-7" y="52" width="14" height="5" rx="2" fill="#E5A95C" stroke="#A5611B" stroke-width="1"/>
+                  <!-- Golden Glow Aura on Hover -->
+                  <circle class="desk-glow-layer" cx="0" cy="76" r="25" fill="#E5A95C" fill-opacity="0.32"/>
+                  <!-- Circular Gold Medallion -->
+                  <circle cx="0" cy="76" r="20" fill="#E5A95C" stroke="#A5611B" stroke-width="2.2"/>
+                  <circle cx="0" cy="76" r="15.5" fill="none" stroke="#FFF7E6" stroke-width="1" stroke-dasharray="2.5 2"/>
+                  <text x="0" y="72.5" text-anchor="middle" dominant-baseline="central" fill="#0F221F" font-size="6.8" font-weight="800" font-family="JetBrains Mono, monospace">open</text>
+                  <text x="0" y="81.5" text-anchor="middle" dominant-baseline="central" fill="#0F221F" font-size="6.8" font-weight="800" font-family="JetBrains Mono, monospace">me ✦</text>
+                </g>
+
+                <!-- Hotspot Badge 5 (Clean Top-Left Corner) -->
+                <g transform="translate(8, 8)">
+                  <g class="hotspot-badge-inner">
+                    <circle cx="0" cy="0" r="15" fill="#5EC4B4" fill-opacity="0.25"/>
+                    <circle cx="0" cy="0" r="10.5" fill="#5EC4B4"/>
+                    <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#091513" font-size="10.5" font-weight="800" font-family="JetBrains Mono, monospace">5</text>
+                  </g>
+                </g>
               </g>
             </g>
 
@@ -1162,13 +1429,13 @@
             <ellipse cx="560" cy="552" rx="460" ry="7" fill="#14534B" fill-opacity="0.09"/>
           </svg>
 
-          <!-- FLOATING KENZA-STYLE FANNED PEEK POPOVER (Appears Above Any Hovered Desk Object!) -->
+          <!-- FLOATING KENZA-STYLE FANNED PEEK POPOVER (Fanned Cards Strictly BEHIND Foreground Card!) -->
           <div id="desk-peek-popover" style="left: 50%; top: 55%;" class="hidden md:block absolute z-30 w-[290px] sm:w-[318px] max-w-[calc(100vw-2rem)]" role="region" aria-live="polite">
-            <div class="relative pt-14">
-              <!-- 3 Fanned Visual Mini-Cards Sticking Out Behind -->
-              <div id="desk-peek-fan" class="pointer-events-none absolute inset-x-4 top-0 flex justify-center items-end h-24" aria-hidden="true"></div>
-              <!-- Foreground Interactive Card -->
-              <button id="desk-peek-action" type="button" data-cursor="open" class="group relative w-full text-left rounded-2xl border border-pine/20 dark:border-verdigris/30 bg-white dark:bg-pine-900 p-4 shadow-2xl hover:border-ochre dark:hover:border-ochre-300 transition flex items-center justify-between gap-3">
+            <div class="relative pt-16 isolate">
+              <!-- 3 Fanned Visual Mini-Cards Strictly Behind (z-0) -->
+              <div id="desk-peek-fan" class="pointer-events-none absolute inset-x-4 top-0 z-0 flex justify-center items-end h-24" aria-hidden="true"></div>
+              <!-- Foreground Interactive Card Strictly In Front (z-20) -->
+              <button id="desk-peek-action" type="button" data-cursor="open" class="group relative z-20 w-full text-left rounded-2xl border border-pine/20 dark:border-verdigris/30 bg-white dark:bg-pine-900 p-4 shadow-2xl hover:border-ochre dark:hover:border-ochre-300 transition flex items-center justify-between gap-3">
                 <div class="min-w-0 space-y-1">
                   <div id="desk-peek-eyebrow" class="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-ochre-600 dark:text-ochre-300 truncate">✦ SELECTED PROJECTS.</div>
                   <div id="desk-peek-title" class="font-display text-lg font-extrabold text-pine-950 dark:text-alabaster leading-tight truncate">1 flagship study</div>
@@ -2144,6 +2411,35 @@
       let dx = tx, dy = ty;
       let active = false;
 
+      let lastCursorTarget = null;
+      const syncCursorForTarget = (target) => {
+        if (!target || !target.closest) {
+          ring.textContent = '';
+          ring.classList.remove('has-label', 'hover-link');
+          dot.classList.remove('labeled');
+          return;
+        }
+        const labeledEl = target.closest('[data-cursor]');
+        if (labeledEl) {
+          const label = labeledEl.dataset.cursor || '';
+          if (label) {
+            if (ring.textContent !== label) ring.textContent = label;
+            ring.classList.add('has-label');
+            ring.classList.remove('hover-link');
+            dot.classList.add('labeled');
+            return;
+          }
+        }
+        ring.textContent = '';
+        ring.classList.remove('has-label');
+        dot.classList.remove('labeled');
+        if (target.closest('a, button, .cert-item, [role="button"]')) {
+          ring.classList.add('hover-link');
+        } else {
+          ring.classList.remove('hover-link');
+        }
+      };
+
       window.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
         tx = e.clientX;
@@ -2152,6 +2448,10 @@
           active = true;
           dot.style.opacity = '1';
           ring.style.opacity = '1';
+        }
+        if (e.target !== lastCursorTarget) {
+          lastCursorTarget = e.target;
+          syncCursorForTarget(e.target);
         }
         const nx = (e.clientX / window.innerWidth - 0.5) * 2;
         const ny = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -2163,45 +2463,17 @@
 
       document.addEventListener('pointerleave', () => {
         active = false;
+        lastCursorTarget = null;
         dot.style.opacity = '0';
         ring.style.opacity = '0';
+        syncCursorForTarget(null);
         parallaxEls.forEach((el) => { el.style.transform = ''; });
       });
 
       document.addEventListener('pointerover', (e) => {
         if (e.pointerType !== 'mouse') return;
-        const labeledEl = e.target.closest && e.target.closest('[data-cursor]');
-        if (labeledEl) {
-          const label = labeledEl.dataset.cursor;
-          if (ring.textContent !== label) ring.textContent = label;
-          ring.classList.add('has-label');
-          ring.classList.remove('hover-link');
-          dot.classList.add('labeled');
-          return;
-        }
-        if (e.target.closest && e.target.closest('a, button, .cert-item')) {
-          ring.textContent = '';
-          ring.classList.remove('has-label');
-          ring.classList.add('hover-link');
-          dot.classList.remove('labeled');
-        }
-      });
-
-      document.addEventListener('pointerout', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const related = e.relatedTarget;
-        const nextLabeled = related && related.closest ? related.closest('[data-cursor]') : null;
-        if (!nextLabeled) {
-          ring.textContent = '';
-          ring.classList.remove('has-label');
-          dot.classList.remove('labeled');
-        } else {
-          const nextLabel = nextLabeled.dataset.cursor;
-          if (ring.textContent !== nextLabel) ring.textContent = nextLabel;
-        }
-        if (!related || !related.closest || !related.closest('a, button, .cert-item')) {
-          ring.classList.remove('hover-link');
-        }
+        lastCursorTarget = e.target;
+        syncCursorForTarget(e.target);
       });
 
       function tick() {
@@ -2283,7 +2555,7 @@
         peekTitle: '1 flagship study',
         peekSub: '155 currencies · Z-score & X̄ chart',
         monitorHint: 'Station 1 · Selected Projects — 155-Currency X̄ Chart',
-        anchor: { left: '42%', top: '38%' },
+        anchor: { left: '54%', top: '34%' },
         jumpHref: '#projects',
         jumpLabel: 'Full case study & pipeline',
         trayTitle: 'Selected Projects',
@@ -2372,7 +2644,7 @@
         peekTitle: '3 outputs',
         peekSub: 'BIAStatistics 6(2) · SQC Book · SNSA V',
         monitorHint: 'Station 3 · Publications — Journal, 107p SQC Book & SNSA V',
-        anchor: { left: '21%', top: '56%' },
+        anchor: { left: '22%', top: '48%' },
         jumpHref: '#publications',
         jumpLabel: 'View all publications',
         trayTitle: 'Publications & Co-Authored Book',
@@ -2460,7 +2732,7 @@
         peekTitle: '3 credentials',
         peekSub: '2 awards & delegations · 1 specialization',
         monitorHint: 'Station 5 · Desk Drawer — 2 Achievements + MySkill Specialization',
-        anchor: { left: '75%', top: '78%' },
+        anchor: { left: '74%', top: '76%' },
         jumpHref: '#achievements',
         jumpLabel: 'Go to Achievements & Certificates',
         trayTitle: 'Desk Drawer — Awards & Certificates',
@@ -2542,7 +2814,7 @@
 
       function buildFanCards(cards) {
         return cards.map((card, i) => {
-          const cls = i === 0 ? 'peek-fan-1' : i === 1 ? 'peek-fan-2 -ml-9 z-10' : 'peek-fan-3 -ml-9';
+          const cls = i === 0 ? 'peek-fan-1 z-[1]' : i === 1 ? 'peek-fan-2 -ml-9 z-[2]' : 'peek-fan-3 -ml-9 z-[1]';
           if (card.img) {
             return `
               <div class="peek-fan-card ${cls} w-24 h-20 rounded-xl border border-ochre/40 bg-white shadow-md overflow-hidden relative">
