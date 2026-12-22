@@ -2835,12 +2835,12 @@
         eyebrow: '✦ SELECTED PROJECTS.',
         peekTitle: '2 featured works',
         peekSub: 'Rupiah study (2026) · Applied SQC book',
-        monitorHint: 'Station 1 · Selected Projects & Applied Studies',
+        monitorHint: 'Station 1 · Selected Projects',
         navHref: '#workspace',
         anchor: { left: '54%', top: '34%' },
         fanCards: [
           { tag: 'STUDY 01', label: 'Rupiah 155 FX', accent: 'pine' },
-          { tag: 'BOOK 02', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', accent: 'ochre' },
+          { tag: 'BOOK 02', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', imgBg: 'bg-[#2B1B11]', fit: 'object-contain p-0.5', accent: 'ochre' },
           { tag: '2021–2026', label: '61 Monthly Obs', accent: 'mist' }
         ]
       },
@@ -2851,7 +2851,7 @@
         eyebrow: '✦ MORE PROJECTS & GITHUB.',
         peekTitle: 'Portfolio & GitHub',
         peekSub: 'Web portfolio · live public repos',
-        monitorHint: 'Station 2 · More Projects & Live GitHub Repositories',
+        monitorHint: 'Station 2 · More Projects & GitHub',
         navHref: '#workspace',
         anchor: { left: '72%', top: '52%' },
         fanCards: [
@@ -2867,14 +2867,10 @@
         eyebrow: '✦ PUBLICATIONS & BOOK.',
         peekTitle: '2 publications',
         peekSub: 'BIAStatistics 6(2) · SQC Book (107p)',
-        monitorHint: 'Station 3 · Publications — BIAStatistics Journal & SQC Book',
+        monitorHint: 'Station 3 · Publications & Book',
         navHref: '#publications',
         anchor: { left: '22%', top: '48%' },
-        fanCards: [
-          { tag: 'JOURNAL', label: 'BIAStatistics 6(2)', accent: 'pine' },
-          { tag: 'BOOK', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', accent: 'ochre' },
-          { tag: 'UNPAD', label: 'SNSA V Issue', accent: 'mist' }
-        ]
+        fanMode: 'publications'
       },
       experience: {
         barNum: '2.4',
@@ -2883,14 +2879,10 @@
         eyebrow: '✦ EXPERIENCE & ORGS.',
         peekTitle: '3 roles · 8 orgs',
         peekSub: '2× Lab TA · RSHS Survey · BE Himasta Chair',
-        monitorHint: 'Station 4 · Lab TA (Unpad), RSHS Survey & BE Himasta',
+        monitorHint: 'Station 4 · Experience & Organizations',
         navHref: '#experience',
         anchor: { left: '80%', top: '54%' },
-        fanCards: [
-          { tag: 'LAB TA ×2', label: 'Parametric & EDA', img: 'certificates/academic/lab-ta-eda-2026.png', accent: 'pine' },
-          { tag: 'FIELDWORK', label: 'RSHS Bandung', img: 'assets/documentation/rshs-survey-2026.jpg', accent: 'ochre' },
-          { tag: 'CHAIRPERSON', label: 'BE Himasta 2026', img: 'assets/documentation/be-himasta-loop-a-ipb-2026.jpg', accent: 'mist' }
-        ]
+        fanMode: 'documentation'
       },
       drawer: {
         barNum: '2.5',
@@ -2899,16 +2891,16 @@
         eyebrow: '✦ ACHIEVEMENTS & CERTIFICATES.',
         peekTitle: '15 credentials',
         peekSub: '2 awards & delegations · 13 certificates',
-        monitorHint: 'Station 5 · Desk Drawer — Achievements, Delegations & Certificates',
+        monitorHint: 'Station 5 · Awards & Certificates',
         navHref: '#achievements',
         anchor: { left: '74%', top: '76%' },
-        fanCards: [
-          { tag: 'MYSKILL', label: 'Data Analysis', img: 'certificates/training/myskill-data-analysis.jpg', accent: 'pine' },
-          { tag: 'IHMSI 2026', label: 'Munas Delegate', img: 'certificates/achievements/munas-ihmsi-xviii-delegate-2026.jpg', accent: 'ochre' },
-          { tag: 'AWS CLOUD', label: 'Cloud Essentials', img: 'certificates/training/aws-cloud-essentials.png', accent: 'mist' }
-        ]
+        fanMode: 'certificates'
       }
     };
+
+    const PUBLICATION_COVERS = [
+      { label: 'SQC Book · 2025', img: 'certificates/publications/sqc-book-cover.jpg', imgBg: 'bg-[#2B1B11]', fit: 'object-contain p-1', portrait: true }
+    ];
 
     const HASH_TO_STATION = {
       '#projects': 'projects',
@@ -2945,16 +2937,90 @@
       let activeMode = null; // null | 'all' | stationKey
       let hoveredStationKey = null;
       let hidePeekTimer = null;
+      let peekRotateTimer = null;
+      let lastPickedSignature = {};
       const defaultMonitorText = 'Point at any station to peek · click to open';
 
+      function pickRandomCards(pool, count, key) {
+        if (!Array.isArray(pool) || pool.length === 0) return [];
+        if (pool.length <= count) {
+          const copy = pool.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        }
+        let picked = [];
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const copy = pool.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          picked = copy.slice(0, count);
+          const sig = picked.map((p) => p.img || p.label).join('|');
+          if (sig !== lastPickedSignature[key]) {
+            lastPickedSignature[key] = sig;
+            break;
+          }
+        }
+        return picked;
+      }
+
+      function getStationFanCards(key) {
+        const st = DESK_STATIONS[key];
+        if (!st) return [];
+        if (st.fanMode === 'certificates') {
+          const certPool = CERTIFICATES
+            .filter((c) => c.image)
+            .map((c) => ({
+              label: c.title.split('—')[0].trim(),
+              img: c.image,
+              imgBg: 'bg-white',
+              fit: 'object-cover object-top'
+            }));
+          ACHIEVEMENTS.forEach((a) => {
+            if (a.image && a.pdf) {
+              certPool.push({
+                label: a.title.split(',')[0].trim() + ' · IHMSI',
+                img: a.image,
+                imgBg: 'bg-white',
+                fit: 'object-cover object-top'
+              });
+            }
+          });
+          return pickRandomCards(certPool, 3, 'drawer');
+        }
+        if (st.fanMode === 'documentation') {
+          const docPool = [
+            { label: 'RSHS Fieldwork', img: 'assets/documentation/rshs-survey-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' },
+            { label: 'MIPA Awards 2026', img: 'assets/documentation/be-himasta-mipa-awards-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' },
+            { label: 'Himasta × ASSA IPB', img: 'assets/documentation/be-himasta-loop-a-ipb-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' }
+          ];
+          return pickRandomCards(docPool, 3, 'experience');
+        }
+        if (st.fanMode === 'publications') {
+          return pickRandomCards(PUBLICATION_COVERS, 3, 'publications');
+        }
+        return st.fanCards || [];
+      }
+
       function buildFanCards(cards) {
+        const n = cards.length;
         return cards.map((card, i) => {
-          const cls = i === 0 ? 'peek-fan-1 z-[1]' : i === 1 ? 'peek-fan-2 -ml-9 z-[2]' : 'peek-fan-3 -ml-9 z-[1]';
+          let cls = 'peek-fan-2 z-[2]';
+          if (n === 3) {
+            cls = i === 0 ? 'peek-fan-1 z-[1]' : i === 1 ? 'peek-fan-2 -ml-9 z-[2]' : 'peek-fan-3 -ml-9 z-[1]';
+          } else if (n === 2) {
+            cls = i === 0 ? 'peek-fan-1 z-[1]' : 'peek-fan-3 -ml-7 z-[2]';
+          }
+          const sizeCls = card.portrait ? 'w-20 h-24' : 'w-24 h-20';
           if (card.img) {
             return `
-              <div class="peek-fan-card ${cls} w-24 h-20 rounded-xl border border-ochre/40 bg-white shadow-md overflow-hidden relative">
-                <img src="${card.img}" alt="" class="w-full h-full object-cover" />
-                <div class="absolute inset-x-0 bottom-0 bg-pine-950/80 px-1.5 py-0.5 text-[7.5px] font-mono-tabular font-bold text-alabaster truncate">${card.label}</div>
+              <div class="peek-fan-card ${cls} ${sizeCls} rounded-xl border border-ochre/40 ${card.imgBg || 'bg-white'} shadow-md overflow-hidden relative">
+                <img src="${card.img}" alt="" class="w-full h-full ${card.fit || 'object-cover'}" />
+                <div class="absolute inset-x-0 bottom-0 bg-pine-950/85 px-1.5 py-0.5 text-[7.5px] font-mono-tabular font-bold text-alabaster truncate">${card.label}</div>
               </div>
             `;
           }
@@ -2964,12 +3030,38 @@
               ? 'bg-pine text-alabaster border-pine-700/40'
               : 'bg-alabaster dark:bg-pine-800 text-pine-950 dark:text-alabaster border-pine/20 dark:border-verdigris/25';
           return `
-            <div class="peek-fan-card ${cls} w-24 h-20 rounded-xl border ${palette} shadow-md p-2 flex flex-col justify-between">
+            <div class="peek-fan-card ${cls} ${sizeCls} rounded-xl border ${palette} shadow-md p-2 flex flex-col justify-between">
               <span class="font-mono-tabular text-[7.5px] uppercase tracking-wider opacity-80">${card.tag}</span>
               <span class="font-display text-[10px] font-bold leading-tight">${card.label}</span>
             </div>
           `;
         }).join('');
+      }
+
+      function stopPeekRotation() {
+        if (peekRotateTimer) {
+          clearInterval(peekRotateTimer);
+          peekRotateTimer = null;
+        }
+      }
+
+      function startPeekRotation(key) {
+        stopPeekRotation();
+        const st = DESK_STATIONS[key];
+        if (!st || (st.fanMode !== 'certificates' && st.fanMode !== 'documentation')) return;
+        peekRotateTimer = setInterval(() => {
+          if (hoveredStationKey !== key || !popover.classList.contains('peek-visible')) {
+            stopPeekRotation();
+            return;
+          }
+          peekFan.style.transition = 'opacity 0.22s ease';
+          peekFan.style.opacity = '0.2';
+          setTimeout(() => {
+            if (hoveredStationKey !== key) return;
+            peekFan.innerHTML = buildFanCards(getStationFanCards(key));
+            peekFan.style.opacity = '1';
+          }, 180);
+        }, 2400);
       }
 
       function highlightDeskItem(key) {
@@ -2982,6 +3074,7 @@
         const st = DESK_STATIONS[key];
         if (!st) return;
         clearTimeout(hidePeekTimer);
+        const changedStation = hoveredStationKey !== key || !popover.classList.contains('peek-visible');
         hoveredStationKey = key;
         highlightDeskItem(key);
         popover.style.left = st.anchor.left;
@@ -2989,7 +3082,11 @@
         peekEyebrow.textContent = st.eyebrow;
         peekTitle.textContent = st.peekTitle;
         peekSub.textContent = st.peekSub;
-        peekFan.innerHTML = buildFanCards(st.fanCards);
+        if (changedStation) {
+          peekFan.style.opacity = '1';
+          peekFan.innerHTML = buildFanCards(getStationFanCards(key));
+          startPeekRotation(key);
+        }
         peekAction.dataset.targetStation = key;
         if (monitorStatus) monitorStatus.textContent = st.monitorHint;
         requestAnimationFrame(() => popover.classList.add('peek-visible'));
@@ -2998,6 +3095,7 @@
       function scheduleHidePeek() {
         clearTimeout(hidePeekTimer);
         hidePeekTimer = setTimeout(() => {
+          stopPeekRotation();
           popover.classList.remove('peek-visible');
           hoveredStationKey = null;
           highlightDeskItem(null);
@@ -3015,6 +3113,7 @@
           closeDeskPanels(false);
           return;
         }
+        stopPeekRotation();
         popover.classList.remove('peek-visible');
 
         if (key === 'all') {
@@ -3071,6 +3170,7 @@
 
       function closeDeskPanels(scrollBackToDesk) {
         activeMode = null;
+        stopPeekRotation();
         popover.classList.remove('peek-visible');
         activeBar.classList.add('hidden');
         panels.forEach((p) => p.classList.add('hidden'));
@@ -3087,6 +3187,7 @@
       // Auto-hide floating peek popover on page scroll so it never lingers off-desk
       window.addEventListener('scroll', () => {
         if (popover.classList.contains('peek-visible')) {
+          stopPeekRotation();
           popover.classList.remove('peek-visible');
           hoveredStationKey = null;
           highlightDeskItem(null);
