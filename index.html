@@ -1514,8 +1514,8 @@
             <div class="flex items-baseline gap-4 min-w-0">
               <span id="desk-bar-num" class="font-display text-3xl sm:text-4xl font-extrabold text-ochre-600 dark:text-ochre-300 shrink-0">2.1</span>
               <div class="space-y-0.5 min-w-0">
-                <div id="desk-bar-title" class="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.26em] text-pine-950 dark:text-alabaster">SELECTED PROJECTS · TOP 5</div>
-                <p id="desk-bar-sub" class="text-xs text-pine-900/65 dark:text-mist/65">Top 5 interactive data analysis projects with live standalone dashboards</p>
+                <div id="desk-bar-title" class="font-display text-sm sm:text-base font-extrabold uppercase tracking-[0.26em] text-pine-950 dark:text-alabaster">PROJECTS · TOP 5 &amp; STUDIES</div>
+                <p id="desk-bar-sub" class="text-xs text-pine-900/65 dark:text-mist/65">Top 5 interactive dashboards plus applied research projects in one space</p>
               </div>
             </div>
             <button id="desk-close-section-btn" type="button" data-cursor="close" class="inline-flex items-center gap-2.5 pl-4 pr-2 py-1.5 rounded-full border border-pine/15 dark:border-verdigris/25 bg-white dark:bg-pine-900 shadow-sm hover:border-ochre dark:hover:border-ochre-300 text-xs font-semibold text-pine-950 dark:text-alabaster transition shrink-0">
@@ -1531,152 +1531,144 @@
 
     <!-- ==================== DESK-CONTROLLED CONTENT PANELS (HIDDEN UNTIL SELECTED OR VIEW-ALL) ==================== -->
     <div id="desk-panels-container">
-    <!-- ==================== 2.1 SELECTED PROJECTS (TOP 5 INTERACTIVE FLAGSHIPS & STANDALONE DASHBOARDS) ==================== -->
+    <!-- ==================== 2.1 SELECTED PROJECTS (TOP 5 INTERACTIVE FLAGSHIPS + OTHER PROJECTS BELOW) ==================== -->
     <section id="projects" data-desk-panel="projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-2 max-w-2xl">
-            <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.1 · top 5 interactive showcase</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
-              Top 5 Interactive Projects &amp; Dashboards
-            </h2>
-            <p class="text-xs sm:text-sm text-pine-900/75 dark:text-mist/75 leading-relaxed">
-              Dedicated to five flagship data analysis projects you can try directly inside this portfolio, each paired with its own standalone interactive dashboard. Research papers and non-dashboard projects live under <a href="#more-projects" class="font-semibold text-pine dark:text-verdigris underline decoration-ochre/60 underline-offset-4 hover:text-ochre-600 dark:hover:text-ochre-300">More Projects</a>.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <a href="#more-projects" data-cursor="more projects" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
-              <span>Other projects &amp; papers</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </a>
-            <a href="#publications" data-cursor="publications" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
-              <span>Publications</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- 5 Reserved Interactive Flagship Slots (01 – 05) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 01</span>
-              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 1/5</span>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #1</h3>
-              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
-                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
-              <span>Interactive embed + live app</span>
-              <span>In preparation</span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 02</span>
-              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 2/5</span>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #2</h3>
-              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
-                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
-              <span>Interactive embed + live app</span>
-              <span>In preparation</span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 03</span>
-              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 3/5</span>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #3</h3>
-              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
-                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
-              <span>Interactive embed + live app</span>
-              <span>In preparation</span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 04</span>
-              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 4/5</span>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #4</h3>
-              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
-                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
-              <span>Interactive embed + live app</span>
-              <span>In preparation</span>
-            </div>
-          </div>
-
-          <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 05</span>
-              <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 5/5</span>
-            </div>
-            <div class="space-y-1.5">
-              <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #5</h3>
-              <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
-                Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
-              <span>Interactive embed + live app</span>
-              <span>In preparation</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2.2 MORE PROJECTS & OPEN SOURCE (CONCISE RESEARCH PROJECTS + WEB + LIVE GITHUB) ==================== -->
-    <section id="more-projects" data-desk-panel="more-projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div class="space-y-1">
-              <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.2 · other projects &amp; papers</p>
-              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">More Projects</h2>
-              <p class="text-xs sm:text-sm text-pine-900/70 dark:text-mist/70 max-w-2xl">
-                Applied statistical papers, collaborative books, web builds, and public GitHub repositories outside the Top 5 interactive dashboards.
+        <!-- PART A: TOP 5 INTERACTIVE PROJECTS & DASHBOARDS -->
+        <div class="space-y-7">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-2 max-w-2xl">
+              <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.1 · top 5 interactive showcase</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
+                Top 5 Interactive Projects &amp; Dashboards
+              </h2>
+              <p class="text-xs sm:text-sm text-pine-900/75 dark:text-mist/75 leading-relaxed">
+                Dedicated to five flagship data analysis projects you can try directly inside this portfolio, each paired with its own standalone interactive dashboard.
               </p>
             </div>
-            <div class="flex items-center gap-2">
-              <span id="gh-api-status" class="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 text-pine dark:text-verdigris">Syncing...</span>
-              <button id="reload-repos-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
-                <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Refresh</span>
-              </button>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="#other-projects" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
+                <span>Other projects ↓</span>
+              </a>
+              <a href="#publications" data-cursor="publications" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
+                <span>Publications</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
             </div>
+          </div>
+
+          <!-- 5 Reserved Interactive Flagship Slots (01 – 05) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 01</span>
+                <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 1/5</span>
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #1</h3>
+                <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                  Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+                <span>Interactive embed + live app</span>
+                <span>In preparation</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 02</span>
+                <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 2/5</span>
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #2</h3>
+                <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                  Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+                <span>Interactive embed + live app</span>
+                <span>In preparation</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 03</span>
+                <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 3/5</span>
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #3</h3>
+                <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                  Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+                <span>Interactive embed + live app</span>
+                <span>In preparation</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 04</span>
+                <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 4/5</span>
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #4</h3>
+                <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                  Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+                <span>Interactive embed + live app</span>
+                <span>In preparation</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-dashed border-pine/30 dark:border-verdigris/30 bg-white/70 dark:bg-pine-900/45 p-6 flex flex-col justify-between gap-5 min-h-[196px]">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">TOP 05</span>
+                <span class="font-mono-tabular text-[10px] px-2.5 py-0.5 rounded-full bg-mist/80 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">Interactive · Slot 5/5</span>
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Flagship Interactive Dashboard #5</h3>
+                <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                  Reserved for an interactive preview directly on this page plus a dedicated standalone dashboard link.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-pine/10 dark:border-verdigris/15 flex items-center justify-between font-mono-tabular text-[10px] text-pine-900/50 dark:text-mist/50">
+                <span>Interactive embed + live app</span>
+                <span>In preparation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART B: OTHER PROJECTS & APPLIED RESEARCH (CONCISE CARDS INSIDE STATION 1) -->
+        <div id="other-projects" class="scroll-mt-24 pt-10 border-t border-pine/15 dark:border-verdigris/15 space-y-6">
+          <div class="space-y-1">
+            <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">other projects &amp; research studies</p>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">
+              Other Projects
+            </h3>
+            <p class="text-xs sm:text-sm text-pine-900/70 dark:text-mist/70 max-w-2xl">
+              Research papers and collaborative statistical projects summarized concisely outside the Top 5 interactive dashboards.
+            </p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <!-- Concise Project Card 1: ARIMA–Control Chart (SNS XIV 2026) -->
+            <!-- Concise Card 1: ARIMA–Control Chart (SNS XIV 2026) -->
             <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2026</span>
                   <span class="text-pine-900/60 dark:text-mist/60">Time Series &amp; SPC · SNS XIV</span>
                 </div>
-                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
+                <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
                   IDR/USD Out-of-Control Signal Detection (ARIMA–Control Chart)
-                </h3>
+                </h4>
                 <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
                   First-author study pairing <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ARIMA(0,1,3) with Drift</code> and a residual I-Chart (±2σ) across 148 daily IDR/USD observations—flagging 9 shock dates and beating Random Walk benchmarks out-of-sample (0.20% MAPE).
                 </p>
@@ -1696,16 +1688,16 @@
               </div>
             </article>
 
-            <!-- Concise Project Card 2: Rupiah 155 Currencies X-bar Chart -->
+            <!-- Concise Card 2: Rupiah 155 Currencies X-bar Chart -->
             <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2026</span>
                   <span class="text-pine-900/60 dark:text-mist/60">SQC · BIAStatistics</span>
                 </div>
-                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
+                <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
                   Rupiah Performance Against 155 Global Currencies (X̄ Chart)
-                </h3>
+                </h4>
                 <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
                   Standardized five years of monthly exchange rates across 155 currencies (Apr 2021 – Apr 2026) via Z-scores and monitored the Rupiah's relative stability under X̄ Control Chart limits.
                 </p>
@@ -1721,16 +1713,16 @@
               </div>
             </article>
 
-            <!-- Concise Project Card 3: Statistical Quality Control Book -->
+            <!-- Concise Card 3: Statistical Quality Control Book -->
             <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2025</span>
                   <span class="text-pine-900/60 dark:text-mist/60">Collaborative Book · 107p</span>
                 </div>
-                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
+                <h4 class="font-display text-base font-bold text-pine-950 dark:text-alabaster leading-snug">
                   Statistical Quality Control — 5 Applied Non-Manufacturing Cases
-                </h3>
+                </h4>
                 <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
                   Co-authored a 107-page applied textbook with 17 Unpad authors covering five non-manufacturing SPC case studies plus chapters on univariate, attribute, capability (Cp/Cpk), and multivariate charts.
                 </p>
@@ -1745,10 +1737,31 @@
                 <a href="certificates/publications/statistical-quality-control.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="text-pine dark:text-verdigris hover:underline underline-offset-4">Read PDF →</a>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- Concise Project Card 4: Personal Portfolio Website -->
+    <!-- ==================== 2.2 MORE PROJECTS & OPEN SOURCE (PORTFOLIO & LIVE GITHUB REPOSITORIES) ==================== -->
+    <section id="more-projects" data-desk-panel="more-projects" class="hidden desk-section-panel scroll-mt-20 pb-16 sm:pb-20 pt-6">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-1">
+              <p class="micro-track text-[11px] font-semibold text-ochre-600 dark:text-ochre-300">2.2 · more projects</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-pine-950 dark:text-alabaster">More Projects</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="gh-api-status" class="font-mono-tabular text-[11px] px-2.5 py-1 rounded-lg border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 text-pine dark:text-verdigris">Syncing...</span>
+              <button id="reload-repos-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
-              <div class="space-y-2.5">
+              <div class="space-y-2">
                 <div class="flex items-center justify-between text-xs">
                   <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2026</span>
                   <span class="text-pine-900/60 dark:text-mist/60">Web Portfolio</span>
@@ -1757,7 +1770,7 @@
                 <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
                   Built and maintain this static GitHub Pages site from scratch—including the custom interactive desk, 3D lanyard card, and live repository sync.
                 </p>
-                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <div class="flex flex-wrap gap-1.5 pt-1">
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">HTML</span>
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">CSS</span>
                   <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">JavaScript</span>
@@ -1768,6 +1781,17 @@
                 <a href="https://muhamad-fadhli-alfarizi.github.io" target="_blank" rel="noopener noreferrer" class="text-pine-900/70 dark:text-mist/70">Live site →</a>
               </div>
             </article>
+
+            <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/50 dark:bg-pine-900/35 p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">To be added</div>
+                <h3 class="font-display text-sm font-bold text-pine-950/80 dark:text-alabaster/80">Course &amp; Lab Projects</h3>
+                <p class="text-xs text-pine-900/65 dark:text-mist/65 leading-relaxed">
+                  Clustering, prediction, and statistical computing notebooks will be added here as repositories are uploaded.
+                </p>
+              </div>
+              <span class="text-[11px] font-mono-tabular text-ochre-600 dark:text-ochre-300">Slot open</span>
+            </div>
 
             <div id="live-repo-grid" class="contents">
               <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/50 dark:bg-pine-900/35 p-5 flex items-center justify-center text-xs text-pine-900/65 dark:text-mist/65 text-center">
@@ -2378,11 +2402,11 @@
       sql: { name: 'SQL:', desc: ' Completed SQL for Data Analysis training (Fokasi Himasta × Pojok Statistik BPS, 2026) and applied SQL across coursework and data preparation.', href: '#certificates' },
       powerbi: { name: 'Power BI:', desc: ' Completed external training on survey design, testing, and interactive visualization with Power BI (Fokasi Himasta × Pojok Statistik BPS, 2025).', href: '#certificates' },
       excel: { name: 'Microsoft Office / Excel:', desc: ' Main tool for teaching Parametric Statistical Method and EDA practicums at Unpad, and double-checking control chart tables.', href: '#experience' },
-      sqc: { name: 'Statistical Quality Control:', desc: ' Core method across the BIAStatistics (2026) Rupiah paper, the SNS XIV ARIMA–I-Chart study, and six chapters of our co-authored Statistical Quality Control book.', href: '#more-projects' },
+      sqc: { name: 'Statistical Quality Control:', desc: ' Core method across the BIAStatistics (2026) Rupiah paper, the SNS XIV ARIMA–I-Chart study, and six chapters of our co-authored Statistical Quality Control book.', href: '#other-projects' },
       eda: { name: 'Exploratory Data Analysis:', desc: ' Guided undergraduate EDA lab cohorts (Feb–Jul 2026) and completed the MySkill Data Analysis track.', href: '#experience' },
       parametric: { name: 'Parametric Methods:', desc: ' Currently Lab Teaching Assistant at Unpad (Aug 2026 – Present), walking students through hypothesis testing and inference in Excel.', href: '#experience' },
       multivariate: { name: 'Multivariate Analysis:', desc: ' Covered Hotelling T², PCA-based T², MEWMA, and MCUSUM in Chapter 6 of Statistical Quality Control alongside coursework.', href: '#publications' },
-      timeseries: { name: 'Time Series:', desc: ' Modeled 148 daily IDR/USD observations via ARIMA(0,1,3) with Drift and residual I-Chart (SNS XIV, 2026) and tracked 155 currencies over 61 months (BIAStatistics, 2026).', href: '#more-projects' },
+      timeseries: { name: 'Time Series:', desc: ' Modeled 148 daily IDR/USD observations via ARIMA(0,1,3) with Drift and residual I-Chart (SNS XIV, 2026) and tracked 155 currencies over 61 months (BIAStatistics, 2026).', href: '#other-projects' },
       survey: { name: 'Field Surveys:', desc: ' Collected and verified on-site patient and visitor satisfaction surveys across 400 respondents at RS Hasan Sadikin (RSHS) Bandung in June 2026.', href: '#experience' },
       latex: { name: 'LaTeX:', desc: ' Used for typesetting statistical reports, mathematical equations, and structured academic manuscripts.', href: '#publications' },
       aws: { name: 'AWS Cloud:', desc: ' Completed AWS Knowledge: Cloud Essentials (Credly verified, Sep 2024) covering cloud compute, storage, databases, and security basics.', href: '#certificates' },
@@ -2902,34 +2926,34 @@
     const DESK_STATIONS = {
       projects: {
         barNum: '2.1',
-        barTitle: 'SELECTED PROJECTS · TOP 5',
-        barSub: 'Top 5 interactive data analysis projects with live standalone dashboards',
-        eyebrow: '✦ TOP 5 INTERACTIVE.',
-        peekTitle: 'Top 5 Dashboards',
-        peekSub: 'Interactive demos & standalone apps · 5 slots',
-        monitorHint: 'Station 1 · Top 5 Interactive Projects',
+        barTitle: 'PROJECTS · TOP 5 & STUDIES',
+        barSub: 'Top 5 interactive dashboards plus applied research projects in one space',
+        eyebrow: '✦ PROJECTS.',
+        peekTitle: 'Top 5 + 3 studies',
+        peekSub: 'Interactive dashboards · ARIMA–SPC · Rupiah · SQC',
+        monitorHint: 'Station 1 · Top 5 & Other Projects',
         navHref: '#workspace',
         anchor: { left: '54%', top: '34%' },
         fanCards: [
-          { tag: 'TOP 5', label: 'Interactive Demos', accent: 'pine' },
-          { tag: 'DASHBOARDS', label: 'Standalone Apps', accent: 'ochre' },
-          { tag: '01 – 05', label: 'Slots Ready', accent: 'mist' }
+          { tag: 'TOP 5', label: 'Interactive Apps', accent: 'pine' },
+          { tag: 'ARIMA–SPC', label: 'I-Chart Study', img: 'assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png', imgBg: 'bg-white', fit: 'object-cover', accent: 'ochre' },
+          { tag: 'SQC BOOK', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', imgBg: 'bg-[#2B1B11]', fit: 'object-contain p-0.5', accent: 'mist' }
         ]
       },
       'more-projects': {
         barNum: '2.2',
         barTitle: 'MORE PROJECTS & GITHUB',
-        barSub: 'Applied research projects, portfolio build, and live GitHub repositories',
+        barSub: 'Portfolio build, coursework archive, and live GitHub repositories',
         eyebrow: '✦ MORE PROJECTS & GITHUB.',
-        peekTitle: '4 projects + GitHub',
-        peekSub: 'ARIMA–SPC · Rupiah 155 FX · SQC Book · Web',
-        monitorHint: 'Station 2 · Other Projects & GitHub',
+        peekTitle: 'Portfolio & GitHub',
+        peekSub: 'Web portfolio · live public repos',
+        monitorHint: 'Station 2 · More Projects & GitHub',
         navHref: '#workspace',
         anchor: { left: '72%', top: '52%' },
         fanCards: [
-          { tag: 'ARIMA–SPC', label: 'I-Chart Study', img: 'assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png', imgBg: 'bg-white', fit: 'object-cover', accent: 'pine' },
-          { tag: 'SQC BOOK', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', imgBg: 'bg-[#2B1B11]', fit: 'object-contain p-0.5', accent: 'ochre' },
-          { tag: 'LIVE API', label: 'GitHub Repos', accent: 'mist' }
+          { tag: 'WEB', label: 'Portfolio Site', accent: 'pine' },
+          { tag: 'ARCHIVE', label: 'Coursework Slots', accent: 'ochre' },
+          { tag: 'LIVE API', label: 'Public Repos', accent: 'mist' }
         ]
       },
       publications: {
@@ -2977,6 +3001,7 @@
 
     const HASH_TO_STATION = {
       '#projects': 'projects',
+      '#other-projects': 'projects',
       '#more-projects': 'more-projects',
       '#contributions': 'more-projects',
       '#publications': 'publications',
@@ -3349,7 +3374,7 @@
         openDeskPanel(mappedStation, {
           toggleIfSame: false,
           navHref: hash === '#certificates' ? '#certificates' : hash === '#achievements' ? '#achievements' : undefined,
-          scrollTarget: hash === '#achievements' || hash === '#certificates' || hash === '#contributions' || hash === '#more-research' ? hash : '#desk-active-bar'
+          scrollTarget: hash === '#other-projects' || hash === '#achievements' || hash === '#certificates' || hash === '#contributions' || hash === '#more-research' ? hash : '#desk-active-bar'
         });
         if (window.history && window.history.replaceState) {
           window.history.replaceState(null, '', hash);
