@@ -2449,6 +2449,15 @@
         image: 'assets/documentation/be-himasta-loop-a-ipb-2026.jpg',
         imgBg: 'bg-pine-950',
         hint: 'Gedung Andi Hakim Nasoetion, IPB · 2026'
+      },
+      'munas-ihmsi-xviii-doc-2026': {
+        badge: 'Delegation · Nov 2026',
+        title: 'Musyawarah Nasional XVIII IHMSI 2026 — National Delegates',
+        org: 'Ikatan Himpunan Mahasiswa Statistika Indonesia · Rektorat Unpad',
+        desc: 'National delegates from Statistics student associations across Indonesia gathered at Rektorat Universitas Padjadjaran during Munas XVIII IHMSI 2026.',
+        image: 'assets/documentation/munas-ihmsi-xviii-doc-2026.jpg',
+        imgBg: 'bg-pine-950',
+        hint: 'Rektorat Unpad, Jatinangor · 2026'
       }
     };
 
@@ -2458,10 +2467,11 @@
         title: 'Delegate, Musyawarah Nasional XVIII IHMSI 2026',
         org: 'Ikatan Himpunan Mahasiswa Statistika Indonesia (IHMSI) · Unpad',
         credentialId: '11/737/SF/11/MUNAS/BEHIMASTA/XI/2026',
-        desc: 'Official delegate at the 18th National Congress of the Indonesian Statistics Student Associations (Munas XVIII IHMSI), held 29 Oct – 2 Nov 2026 at FMIPA Universitas Padjadjaran.',
-        image: 'certificates/achievements/munas-ihmsi-xviii-delegate-2026.jpg',
-        imgBg: 'bg-white',
-        imgFit: 'object-contain bg-white p-1',
+        desc: 'Official delegate at the 18th National Congress of the Indonesian Statistics Student Associations (Munas XVIII IHMSI), held 29 Oct – 2 Nov 2026 at Universitas Padjadjaran.',
+        image: 'assets/documentation/munas-ihmsi-xviii-doc-2026.jpg',
+        certImage: 'certificates/achievements/munas-ihmsi-xviii-delegate-2026.jpg',
+        imgBg: 'bg-pine-950',
+        imgFit: 'object-cover object-center',
         pdf: 'certificates/achievements/munas-ihmsi-xviii-delegate-2026.pdf',
         linkLabel: 'Preview PDF',
         hint: 'National Congress · IHMSI 2026'
@@ -2993,11 +3003,12 @@
               fit: 'object-cover object-top'
             }));
           ACHIEVEMENTS.forEach((a) => {
-            if (a.image && a.pdf) {
+            const cImg = a.certImage || (a.pdf ? a.image : '');
+            if (cImg) {
               certPool.push({
-                id: a.image,
+                id: cImg,
                 label: a.title.split(',')[0].trim() + ' · IHMSI',
-                img: a.image,
+                img: cImg,
                 imgBg: 'bg-white',
                 fit: 'object-cover object-top'
               });
@@ -3009,7 +3020,8 @@
           return [
             { id: 'rshs', label: 'RSHS Fieldwork', img: 'assets/documentation/rshs-survey-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' },
             { id: 'mipa', label: 'MIPA Awards 2026', img: 'assets/documentation/be-himasta-mipa-awards-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' },
-            { id: 'ipb', label: 'Himasta × ASSA IPB', img: 'assets/documentation/be-himasta-loop-a-ipb-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' }
+            { id: 'ipb', label: 'Himasta × ASSA IPB', img: 'assets/documentation/be-himasta-loop-a-ipb-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' },
+            { id: 'munas', label: 'Munas XVIII IHMSI', img: 'assets/documentation/munas-ihmsi-xviii-doc-2026.jpg', imgBg: 'bg-pine-950', fit: 'object-cover' }
           ];
         }
         if (st.fanMode === 'publications') {
@@ -3491,8 +3503,15 @@
               <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed pt-1">${a.desc}</p>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-pine/10 dark:border-verdigris/15">
-            <button type="button" data-open-ach="${idx}" data-cursor="details" class="open-ach-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre transition">Details</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15">
+            <div class="flex items-center gap-2">
+              ${a.certImage ? `
+              <button type="button" data-open-ach-cert="${idx}" data-cursor="certificate" class="open-ach-cert-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">Certificate</button>
+              <button type="button" data-open-ach="${idx}" data-cursor="view photo" class="open-ach-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre transition">Photo</button>
+              ` : `
+              <button type="button" data-open-ach="${idx}" data-cursor="details" class="open-ach-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre transition">Details</button>
+              `}
+            </div>
             <span class="font-mono-tabular text-[11px] text-pine-900/55 dark:text-mist/55">${a.image ? (a.hint || '') : 'Photo documentation pending'}</span>
           </div>
         </article>
@@ -3886,6 +3905,17 @@
       buildCertificatesSection();
 
       document.getElementById('achievements-grid').addEventListener('click', (e) => {
+        const certBtn = e.target.closest('.open-ach-cert-btn');
+        if (certBtn) {
+          const item = ACHIEVEMENTS[Number(certBtn.dataset.openAchCert)];
+          if (item) {
+            openProofModal(Object.assign({}, item, {
+              image: item.certImage || item.image,
+              imgBg: 'bg-white'
+            }));
+          }
+          return;
+        }
         const btn = e.target.closest('.open-ach-btn');
         if (btn) openProofModal(ACHIEVEMENTS[Number(btn.dataset.openAch)]);
       });
