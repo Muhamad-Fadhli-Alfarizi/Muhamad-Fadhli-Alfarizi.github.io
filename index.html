@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhamad Fadhli Alfarizi — Statistics &amp; Data Analysis Portfolio</title>
   <meta name="description" content="Statistics undergraduate at Universitas Padjadjaran focusing on data analysis, statistical modeling, and empirical research." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314534B'/%3E%3Ctext x='30' y='47' text-anchor='middle' fill='%23F5F6F2' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='44'%3Ef%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -56,6 +57,12 @@
     .font-mono-tabular {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
+    }
+    .brand-f {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1;
     }
 
     /* Architectural Drafting Graph-Paper Canvas (Pine, Warm Alabaster & Verdigris Palette) */
@@ -534,11 +541,11 @@
   <header class="sticky top-0 z-40 border-b border-pine/15 dark:border-verdigris/15 bg-alabaster/95 dark:bg-pine-950/95 backdrop-blur-sm">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" data-cursor="top" class="flex items-center gap-2.5 min-w-0 group rounded-lg">
-        <span class="font-display w-8 h-8 rounded-lg bg-pine dark:bg-verdigris text-alabaster dark:text-pine-950 flex items-center justify-center text-xs font-extrabold tracking-tight shrink-0 transition group-hover:bg-ochre dark:group-hover:bg-ochre-300">
-          MF
+        <span class="brand-f w-8 h-8 rounded-lg bg-pine dark:bg-verdigris text-alabaster dark:text-pine-950 flex items-center justify-center text-[21px] pb-0.5 pr-0.5 shrink-0 transition group-hover:bg-ochre dark:group-hover:bg-ochre-300 shadow-sm">
+          f
         </span>
         <span class="text-sm sm:text-[15px] tracking-tight text-pine-950 dark:text-alabaster truncate">
-          <span class="font-normal text-pine-900/75 dark:text-mist/75">fadhli</span><strong class="font-display font-extrabold">alfarizi</strong>
+          <strong class="font-display font-extrabold">fadhli</strong><span class="font-normal text-pine-900/75 dark:text-mist/75">alfarizi</span>
         </span>
       </a>
 
@@ -764,9 +771,9 @@
             <span>y</span>
           </div>
           <div class="pointer-events-none absolute left-[51.5%] right-[7%] top-[93%] flex items-center justify-between text-[12px] lg:text-[13px] tracking-[0.24em] text-pine-950 dark:text-alabaster">
-            <span class="font-bold">muhamad</span>
-            <span class="font-normal text-pine-900/75 dark:text-mist/80">fadhli</span>
-            <span class="font-bold">alfarizi</span>
+            <span class="font-normal text-pine-900/70 dark:text-mist/75">muhamad</span>
+            <strong class="font-display font-extrabold">fadhli</strong>
+            <span class="font-normal text-pine-900/70 dark:text-mist/75">alfarizi</span>
           </div>
         </div>
 
@@ -783,8 +790,8 @@
               <span class="block">portfo</span>
               <span class="block text-pine-950 dark:text-alabaster">lio<span class="text-ochre-600 dark:text-verdigris">.</span></span>
             </h1>
-            <p class="mt-3 font-mono-tabular text-xs font-semibold tracking-wider text-pine-900/80 dark:text-mist/85">
-              by Muhamad Fadhli Alfarizi · Unpad
+            <p class="mt-3 font-mono-tabular text-xs font-normal tracking-wider text-pine-900/75 dark:text-mist/80">
+              by Muhamad <strong class="font-bold text-pine-950 dark:text-alabaster">Fadhli</strong> Alfarizi · Unpad
             </p>
           </div>
           <div class="grid grid-cols-2 gap-2.5 text-left">
@@ -869,15 +876,10 @@
                       <div class="flex flex-col items-center gap-2">
                         <span class="w-12 h-2 rounded-full bg-alabaster dark:bg-pine-950 border border-pine/15 shadow-inner"></span>
                         <div class="w-full flex items-center justify-between pt-0.5">
-                          <!-- Mini Architectural MF Mark -->
-                          <svg viewBox="0 0 32 34" class="w-5 h-5" fill="none" aria-hidden="true">
-                            <path d="M2 16 C2 6, 8 2, 15 2 L15 11 C10 11, 8 13, 8 16 Z" class="fill-verdigris/60"/>
-                            <path d="M15 16 C15 7, 22 4, 30 7 C29 15, 24 19, 15 19 Z" class="fill-pine-950 dark:fill-alabaster"/>
-                            <path d="M2 32 L2 21 C6 18, 11 17, 15 19 L15 25 C15 29, 10 32, 2 32 Z" class="fill-pine dark:fill-verdigris"/>
-                            <circle cx="21" cy="24" r="3.5" class="fill-verdigris/70"/>
-                          </svg>
+                          <!-- Mini Editorial f Monogram Badge -->
+                          <span class="brand-f w-6 h-6 rounded-md bg-pine dark:bg-verdigris text-alabaster dark:text-pine-950 flex items-center justify-center text-[16px] pb-0.5 pr-0.5 shrink-0" aria-hidden="true">f</span>
                           <span class="text-xs tracking-[0.06em] text-pine-950 dark:text-alabaster">
-                            <span class="font-normal text-pine-900/70 dark:text-mist/75">fadhli</span><strong class="font-display font-extrabold">alfarizi</strong>
+                            <strong class="font-display font-extrabold">fadhli</strong><span class="font-normal text-pine-900/70 dark:text-mist/75">alfarizi</span>
                           </span>
                         </div>
                       </div>
@@ -885,13 +887,13 @@
                       <!-- Crisp Rounded Square Portrait Frame -->
                       <div class="relative aspect-square rounded-2xl overflow-hidden bg-pine-950 border border-pine/10 dark:border-verdigris/20">
                         <img id="hero-avatar" src="assets/profile-fadhli.jpg" alt="Portrait of Muhamad Fadhli Alfarizi" draggable="false" fetchpriority="high" class="w-full h-full object-cover object-top" />
-                        <div id="hero-avatar-fallback" class="hidden w-full h-full bg-pine dark:bg-pine-800 flex items-center justify-center text-alabaster text-5xl font-display font-extrabold">MF</div>
+                        <div id="hero-avatar-fallback" class="hidden w-full h-full bg-pine dark:bg-pine-800 flex items-center justify-center text-alabaster text-6xl brand-f">f</div>
                       </div>
 
                       <!-- Identity Title Block -->
                       <div class="text-center space-y-0.5">
-                        <div class="font-display text-[15px] font-extrabold tracking-[0.06em] uppercase text-pine-950 dark:text-alabaster leading-tight">
-                          MUHAMAD FADHLI ALFARIZI
+                        <div class="font-display text-[15px] tracking-[0.06em] uppercase text-pine-950 dark:text-alabaster leading-tight">
+                          <span class="font-semibold text-pine-900/75 dark:text-mist/80">MUHAMAD</span> <strong class="font-extrabold">FADHLI</strong> <span class="font-semibold text-pine-900/75 dark:text-mist/80">ALFARIZI</span>
                         </div>
                         <div class="text-[11px] text-pine-900/70 dark:text-mist/75 leading-snug">
                           statistics undergraduate · unpad<br/>data analysis &amp; research
@@ -1326,11 +1328,11 @@
               </g>
             </g>
 
-            <!-- Center Desk Props: MF Mug + Mini Gold Achievement Trophy -->
+            <!-- Center Desk Props: Editorial f Mug + Mini Gold Achievement Trophy -->
             <g transform="translate(640, 344)">
               <rect x="0" y="10" width="32" height="36" rx="5" fill="#FFFFFF" stroke="#0F221F" stroke-width="2"/>
               <path d="M32 18 C41 18, 41 36, 32 36" fill="none" stroke="#0F221F" stroke-width="2.2"/>
-              <text x="16" y="32" text-anchor="middle" fill="#14534B" font-size="9.5" font-weight="800" font-family="Bricolage Grotesque, sans-serif">MF</text>
+              <text x="15.5" y="34" text-anchor="middle" fill="#14534B" font-size="16" font-weight="700" font-style="italic" font-family="Playfair Display, Georgia, serif">f</text>
               <path d="M11 4 C9 -2, 14 -4, 12 -10" stroke="#5EC4B4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
               <path d="M21 4 C19 -2, 24 -4, 22 -10" stroke="#5EC4B4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
             </g>
