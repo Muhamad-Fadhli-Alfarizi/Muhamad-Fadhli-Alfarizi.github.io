@@ -1711,10 +1711,104 @@
           </div>
         </article>
 
+        <!-- Case Study 03 Card (ARIMA–Control Chart Out-of-Control Signal Detection, Real R Plots) -->
+        <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3 text-xs">
+                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">03</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-verdigris/20 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-semibold">Time Series &amp; SPC</span>
+                <span class="text-pine-900/70 dark:text-mist/70">Seminar Nasional Statistika XIV · 2026</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-method-note="proj-arima-spc" data-cursor="open notes" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                  Method notes
+                </button>
+                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
+                  <span>GitHub repo</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 max-w-3xl">
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-pine-950 dark:text-alabaster leading-snug">
+                Out-of-Control Signal Detection in IDR/USD Forecasting via ARIMA–Control Chart
+              </h3>
+              <p class="text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                Co-authored for Seminar Nasional Statistika XIV (2026), this project integrates Box–Jenkins forecasting (<code class="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-mist/70 dark:bg-pine-800">ARIMA(0,1,3) with Drift</code>) with an Individual Control Chart (I-Chart) on white-noise residuals across 148 daily IDR/USD observations (Jan–May 2026). Mapping all 9 ±2σ early-warning signals to calendar dates uncovered a sharp regime asymmetry—5 appreciation shocks in Jan–Mar versus 4 depreciation shocks in Apr–May—while strict out-of-sample 1-step rolling validation outperformed Random Walk benchmarks (0.20% MAPE, −6.0% RMSE vs. RW with Drift).
+              </p>
+            </div>
+
+            <!-- Study Metadata Strip -->
+            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Dataset</dt>
+                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">148 daily IDR/USD obs</dd>
+              </div>
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Model &amp; Diagnostics</dt>
+                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">ARIMA(0,1,3)+Drift · 12/12 pass</dd>
+              </div>
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">SPC Detection</dt>
+                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">9 ±2σ signals · 0 at ±3σ</dd>
+              </div>
+              <div>
+                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">OOS 1-Step MAPE</dt>
+                <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">0.20% (beats RW+Drift)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Real R-Generated Publication Figures (Click to Enlarge in Native Proof Modal) -->
+          <div class="pt-5 border-t border-pine/15 dark:border-verdigris/15 space-y-3">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div class="flex flex-wrap items-baseline gap-2">
+                <h4 class="font-display text-sm sm:text-base font-extrabold text-ochre-700 dark:text-ochre-300">Reproducible R visual outputs</h4>
+                <span class="text-xs text-pine-900/60 dark:text-mist/60">· click any chart to inspect full resolution</span>
+              </div>
+              <span class="font-mono-tabular text-[11px] text-pine-900/55 dark:text-mist/55">R · forecast · qcc · ggplot2</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button type="button" data-open-arima-fig="ichart" data-cursor="enlarge" aria-label="Enlarge ARIMA Residual I-Chart" class="group text-left rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 shadow-sm hover:border-ochre transition flex flex-col">
+                <div class="aspect-[16/10] bg-white overflow-hidden border-b border-pine/10 dark:border-verdigris/15">
+                  <img src="assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png" alt="ARIMA(0,1,3) Residual Individual Control Chart with dual ±2σ and ±3σ limits" class="w-full h-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
+                </div>
+                <div class="p-3 space-y-0.5">
+                  <div class="font-mono-tabular text-[10px] font-bold uppercase text-ochre-600 dark:text-ochre-300">Fig 01 · Residual I-Chart</div>
+                  <div class="text-xs font-semibold text-pine-950 dark:text-alabaster">Dual ±2σ / ±3σ Limits &amp; 9 OOC Dates</div>
+                </div>
+              </button>
+
+              <button type="button" data-open-arima-fig="forecast" data-cursor="enlarge" aria-label="Enlarge 30-Day IDR/USD Forecast" class="group text-left rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 shadow-sm hover:border-ochre transition flex flex-col">
+                <div class="aspect-[16/10] bg-white overflow-hidden border-b border-pine/10 dark:border-verdigris/15">
+                  <img src="assets/projects/arima-control-chart/04_forecast_30day.png" alt="30-Day IDR/USD Exchange Rate Forecast with 80% and 95% prediction intervals" class="w-full h-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
+                </div>
+                <div class="p-3 space-y-0.5">
+                  <div class="font-mono-tabular text-[10px] font-bold uppercase text-ochre-600 dark:text-ochre-300">Fig 02 · 30-Day Forecast</div>
+                  <div class="text-xs font-semibold text-pine-950 dark:text-alabaster">Drift Path Across Rp 18,000 Threshold</div>
+                </div>
+              </button>
+
+              <button type="button" data-open-arima-fig="backtest" data-cursor="enlarge" aria-label="Enlarge Out-of-Sample 30-Day Backtest" class="group text-left rounded-xl overflow-hidden border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-950 shadow-sm hover:border-ochre transition flex flex-col">
+                <div class="aspect-[16/10] bg-white overflow-hidden border-b border-pine/10 dark:border-verdigris/15">
+                  <img src="assets/projects/arima-control-chart/05_oos_backtest.png" alt="Out-of-Sample 30-Day Holdout Backtest comparing ARIMA and Random Walk benchmarks" class="w-full h-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
+                </div>
+                <div class="p-3 space-y-0.5">
+                  <div class="font-mono-tabular text-[10px] font-bold uppercase text-ochre-600 dark:text-ochre-300">Fig 03 · OOS Validation</div>
+                  <div class="text-xs font-semibold text-pine-950 dark:text-alabaster">1-Step Rolling vs. Random Walk Benchmarks</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </article>
+
         <!-- Clean Empty Slot for Upcoming Selected Projects -->
         <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/60 dark:bg-pine-900/40 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="font-mono-tabular text-xs font-semibold text-ochre-600 dark:text-ochre-300">03 · Upcoming</div>
+            <div class="font-mono-tabular text-xs font-semibold text-ochre-600 dark:text-ochre-300">04 · Upcoming</div>
             <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Next data analysis case studies</h3>
             <p class="text-xs sm:text-sm text-pine-900/70 dark:text-mist/70 max-w-xl">
               Space reserved for upcoming modeling, dashboard, and exploratory analysis write-ups as documentation and real project screenshots are added.
@@ -1893,6 +1987,48 @@
                 <img src="certificates/publications/sqc-book-cover.jpg" alt="Cover of Statistical Quality Control book" class="w-full h-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.03]" />
                 <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-pine-950/85 text-[10px] font-semibold text-alabaster">Enlarge</span>
               </button>
+            </div>
+          </li>
+          <!-- 03: Seminar Nasional Statistika XIV (2026) Conference Paper -->
+          <li class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-1 font-mono-tabular text-sm font-bold text-ochre-600 dark:text-ochre-300 pt-1">03</div>
+            <div class="md:col-span-8 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-md bg-verdigris/25 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-bold">Conference Paper</span>
+                <span class="text-pine-900/70 dark:text-mist/70">Seminar Nasional Statistika XIV · 2026</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-pine-950 dark:text-alabaster leading-snug">
+                Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart
+              </h3>
+              <p class="text-xs text-pine-900/80 dark:text-mist/80">
+                <strong class="text-pine-950 dark:text-alabaster font-semibold">Muhamad Fadhli Alfarizi</strong>, Rayyan Ilyas Fadani
+              </p>
+              <p class="text-xs italic text-pine dark:text-verdigris/90">Seminar Nasional Statistika XIV (2026) · Departemen Statistika FMIPA Universitas Padjadjaran</p>
+              <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed max-w-2xl">
+                Integrates Box–Jenkins ARIMA(0,1,3) with Drift forecasting and residual-based Individual Control Charts (I-Chart) on 148 daily IDR/USD observations to build an early-warning anomaly detection framework that avoids serial-correlation bias.
+              </p>
+              <div class="flex flex-wrap items-center gap-2 pt-2">
+                <button type="button" data-method-note="proj-arima-spc" class="method-note-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Method notes</button>
+                <button type="button" data-copy-citation="2" class="copy-citation-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Copy APA</button>
+                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
+                  <span>View code &amp; figures</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+            <div class="md:col-span-3 flex md:justify-end">
+              <dl class="w-full max-w-[200px] rounded-xl border border-pine/15 dark:border-verdigris/20 bg-white/90 dark:bg-pine-900 p-4 space-y-2.5 text-xs">
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-ochre-600 dark:text-ochre-300">Conference</dt>
+                  <dd class="font-display font-bold text-pine-950 dark:text-alabaster">SNS XIV (2026)</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Framework</dt>
+                  <dd class="font-medium text-pine-900/85 dark:text-mist/85">ARIMA(0,1,3) + I-Chart</dd>
+                </div>
+                <div class="pt-2 border-t border-pine/10 dark:border-verdigris/15 font-mono-tabular text-[10px] text-pine-900/60 dark:text-mist/60">
+                  Unpad Statistics · 2026
+                </div>
+              </dl>
             </div>
           </li>
         </ol>
@@ -2393,7 +2529,8 @@
 
     const CITATIONS = [
       'Hidayat, Y., Fadani, R. I., Pradana, G. A., Immanuel, F. C., & Alfarizi, M. F. (2026). Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart. BIAStatistics Special Issue, 6(2), 63–70.',
-      'Hidayat, Y., Febrianggi C. I., Rayyan I. F., Rovita D. P., Gregorius A. P., ... Alfarizi, M. F., et al. (2025). Statistical Quality Control: Everything Is Bad Until Quality Control Find It Otherwise. Department of Statistics, Universitas Padjadjaran.'
+      'Hidayat, Y., Febrianggi C. I., Rayyan I. F., Rovita D. P., Gregorius A. P., ... Alfarizi, M. F., et al. (2025). Statistical Quality Control: Everything Is Bad Until Quality Control Find It Otherwise. Department of Statistics, Universitas Padjadjaran.',
+      'Alfarizi, M. F., & Fadani, R. I. (2026). Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart. Seminar Nasional Statistika XIV (2026), Departemen Statistika FMIPA Universitas Padjadjaran.'
     ];
 
     const METHOD_NOTES = {
@@ -2430,6 +2567,19 @@
         ],
         link: 'certificates/publications/statistical-quality-control.pdf',
         linkLabel: 'Open book PDF'
+      },
+      'proj-arima-spc': {
+        label: 'Project Method Notes · 03',
+        title: 'IDR/USD ARIMA–Control Chart Out-of-Control Detection',
+        items: [
+          ['Data scope', '148 daily IDR/USD exchange rate observations (Jan 1 – May 28, 2026; Rp 16,699.50 – Rp 17,834.75, zero missing values).'],
+          ['Stationarity', 'Box-Cox λ = 1.00 (no variance transform); ADF level p = 0.99 → 1st difference (d = 1) ADF p = 0.01 & KPSS p = 0.077.'],
+          ['Model & diagnostics', 'ARIMA(0,1,3) with Drift (AIC = 1500.88; drift = +Rp 7.70/day, p = 0.0033; ma2 = −0.3282, p = 3.7e-5). Passed all 12 residual checks (KS, Shapiro-Wilk, Jarque-Bera, Box-Ljung with fitdf = 3, and squared-residual ARCH checks).'],
+          ['Residual I-Chart', '±2σ early-warning limits (−76.96 / +77.20 IDR) flagged 9 date-mapped shocks (5 appreciation Jan–Mar; 4 depreciation Apr–May); 0 breaches at Shewhart ±3σ (−115.50 / +115.74 IDR).'],
+          ['Out-of-sample check', 'Chronological 118/30 holdout split: 1-step rolling ARIMA achieved 0.204% MAPE (RMSE Rp 48.16), beating Random Walk with Drift (Rp 51.20) and Naive RW (Rp 52.88).']
+        ],
+        link: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
+        linkLabel: 'Open GitHub repository'
       }
     };
 
@@ -2893,15 +3043,15 @@
         barTitle: 'SELECTED PROJECTS',
         barSub: 'Applied statistical studies and collaborative analytical work',
         eyebrow: '✦ SELECTED PROJECTS.',
-        peekTitle: '2 featured works',
-        peekSub: 'Rupiah study (2026) · Applied SQC book',
+        peekTitle: '3 featured works',
+        peekSub: 'Rupiah X̄ (2026) · SQC book · ARIMA–SPC FX',
         monitorHint: 'Station 1 · Selected Projects',
         navHref: '#workspace',
         anchor: { left: '54%', top: '34%' },
         fanCards: [
           { tag: 'STUDY 01', label: 'Rupiah 155 FX', accent: 'pine' },
           { tag: 'BOOK 02', label: 'SQC · 107p', img: 'certificates/publications/sqc-book-cover.jpg', imgBg: 'bg-[#2B1B11]', fit: 'object-contain p-0.5', accent: 'ochre' },
-          { tag: '2021–2026', label: '61 Monthly Obs', accent: 'mist' }
+          { tag: 'STUDY 03', label: 'ARIMA–SPC FX', img: 'assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png', imgBg: 'bg-white', fit: 'object-cover', accent: 'mist' }
         ]
       },
       'more-projects': {
@@ -2925,8 +3075,8 @@
         barTitle: 'PUBLICATIONS & RESEARCH',
         barSub: 'Peer-reviewed journal articles and co-authored applied statistics books',
         eyebrow: '✦ PUBLICATIONS & BOOK.',
-        peekTitle: '2 publications',
-        peekSub: 'BIAStatistics 6(2) · SQC Book (107p)',
+        peekTitle: '3 research outputs',
+        peekSub: 'BIAStatistics 6(2) · SQC Book · SNS XIV',
         monitorHint: 'Station 3 · Publications & Book',
         navHref: '#publications',
         anchor: { left: '22%', top: '48%' },
@@ -3905,6 +4055,49 @@
         btn.addEventListener('click', () => {
           const cite = CITATIONS[Number(btn.dataset.copyCitation)];
           if (cite) copyText(cite, 'APA citation copied');
+        });
+      });
+
+      const ARIMA_FIGURES = {
+        ichart: {
+          badge: 'Residual SPC · Fig 01',
+          title: 'ARIMA(0,1,3) Residual Individual Control Chart (I-Chart)',
+          org: 'Seminar Nasional Statistika XIV (2026) · Alfarizi & Fadani',
+          desc: 'Dual control thresholds on verified white-noise ARIMA residuals: ±2σ Early Warning (−76.96 / +77.20 IDR) flags 9 shocks revealing a sharp directional shift (5 appreciation shocks Jan–Mar vs. 4 depreciation shocks Apr–May), while 0 points breach Shewhart ±3σ.',
+          image: 'assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png',
+          imgBg: 'bg-white',
+          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
+          linkLabel: 'Open GitHub repo',
+          hint: 'Generated in R (300 DPI) · N = 148 daily obs'
+        },
+        forecast: {
+          badge: 'Time Series · Fig 02',
+          title: '30-Day IDR/USD Forecast — ARIMA(0,1,3) with Drift',
+          org: 'Seminar Nasional Statistika XIV (2026) · Alfarizi & Fadani',
+          desc: 'Driven by a statistically significant positive drift (+Rp 7.70/day, p = 0.0033), the model projects gradual depreciation from Rp 17,819 (May 28) across the Rp 18,000 threshold to Rp 18,063 by Day 30 with widening 80% and 95% I(1) prediction intervals.',
+          image: 'assets/projects/arima-control-chart/04_forecast_30day.png',
+          imgBg: 'bg-white',
+          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
+          linkLabel: 'Open GitHub repo',
+          hint: 'Box-Cox λ = 1.00 · In-sample MAPE = 0.17%'
+        },
+        backtest: {
+          badge: 'Out-of-Sample · Fig 03',
+          title: '30-Day Chronological Holdout & 1-Step Rolling Backtest',
+          org: 'Portfolio Extension · Train: 118d | Test: 30d (Apr 29 – May 28)',
+          desc: 'Strict zero-leakage holdout validation: under daily 1-step-ahead monitoring, ARIMA(0,1,3) with Drift achieves 0.204% MAPE (RMSE Rp 48.16), cutting RMSE by 6.0% vs. Random Walk with Drift (Rp 51.20) and 8.9% vs. Naive RW (Rp 52.88).',
+          image: 'assets/projects/arima-control-chart/05_oos_backtest.png',
+          imgBg: 'bg-white',
+          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
+          linkLabel: 'Open GitHub repo',
+          hint: '4 of 9 depreciation shocks occurred in May holdout'
+        }
+      };
+
+      document.querySelectorAll('[data-open-arima-fig]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = ARIMA_FIGURES[btn.dataset.openArimaFig];
+          if (item) openProofModal(item);
         });
       });
 
