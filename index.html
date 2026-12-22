@@ -1957,8 +1957,14 @@
                   <i data-lucide="chevron-down" class="exp-chevron w-4 h-4"></i>
                 </span>
               </button>
-              <div class="exp-body hidden mt-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Collected on-site patient and visitor feedback at RS Hasan Sadikin using structured questionnaires, checking every response for completeness and consistency before handing the dataset over for hospital service evaluation.
+              <div class="exp-body hidden mt-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed space-y-3">
+                <p>Collected on-site patient and visitor feedback at RS Hasan Sadikin using structured questionnaires, checking every response for completeness and consistency before handing the dataset over for hospital service evaluation.</p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button type="button" data-open-doc-key="rshs-survey-2026" data-cursor="view photo" class="open-doc-key-btn group inline-flex items-center gap-2.5 pr-3.5 pl-1.5 py-1.5 rounded-xl text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-alabaster dark:bg-pine-950 hover:border-ochre transition">
+                    <img src="assets/documentation/rshs-survey-2026.jpg" alt="RSHS Bandung survey fieldwork documentation" class="w-10 h-7 rounded-lg object-cover shrink-0" />
+                    <span>View fieldwork photo</span>
+                  </button>
+                </div>
               </div>
             </article>
           </div>
@@ -2376,6 +2382,18 @@
       }
     };
 
+    const DOCUMENTATION_PHOTOS = {
+      'rshs-survey-2026': {
+        badge: 'Fieldwork · Jun 2026',
+        title: 'Community Satisfaction Survey — RS Hasan Sadikin (RSHS)',
+        org: 'Department of Statistics, Universitas Padjadjaran · Bandung',
+        desc: 'On-site survey team at RSUP Dr. Hasan Sadikin Bandung during primary community satisfaction data collection to support hospital service evaluation.',
+        image: 'assets/documentation/rshs-survey-2026.jpg',
+        imgBg: 'bg-pine-950',
+        hint: 'Primary Survey Fieldwork · Bandung'
+      }
+    };
+
     const ACHIEVEMENTS = [
       {
         badge: 'Award · 2025',
@@ -2773,7 +2791,7 @@
         anchor: { left: '80%', top: '54%' },
         fanCards: [
           { tag: 'LAB TA ×2', label: 'Parametric & EDA', img: 'certificates/academic/lab-ta-eda-2026.png', accent: 'pine' },
-          { tag: 'FIELDWORK', label: 'RSHS Bandung', accent: 'ochre' },
+          { tag: 'FIELDWORK', label: 'RSHS Bandung', img: 'assets/documentation/rshs-survey-2026.jpg', accent: 'ochre' },
           { tag: 'CHAIRPERSON', label: '123 Board · 61 Prog', accent: 'mist' }
         ]
       },
@@ -3563,6 +3581,13 @@
       document.querySelectorAll('.open-cert-key-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const item = CERTIFICATES.find((c) => c.key === btn.dataset.openCertKey);
+          if (item) openProofModal(item);
+        });
+      });
+
+      document.querySelectorAll('.open-doc-key-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = DOCUMENTATION_PHOTOS[btn.dataset.openDocKey];
           if (item) openProofModal(item);
         });
       });
