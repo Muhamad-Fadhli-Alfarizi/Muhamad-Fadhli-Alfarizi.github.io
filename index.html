@@ -1567,7 +1567,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                     Live · Auto-Updated Daily
                   </span>
-                  <span class="text-pine-900/70 dark:text-mist/70">Time Series &amp; SPC · 151 Currencies</span>
+                  <span class="text-pine-900/70 dark:text-mist/70">Time Series &amp; Adaptive SPC · 150 Currencies · 2-Year Window</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <button type="button" data-method-note="proj-fx-dashboard" data-cursor="architecture" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
@@ -1586,29 +1586,29 @@
 
               <div class="space-y-2 max-w-3xl">
                 <h3 class="font-display text-xl sm:text-2xl font-extrabold text-pine-950 dark:text-alabaster leading-snug">
-                  Global FX ARIMA–SPC Surveillance Dashboard
+                  World Currency Monitor — Multi-Model Econometric &amp; Adaptive SPC Dashboard
                 </h3>
                 <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                  Scaled the ARIMA–Control Chart methodology into an automated daily surveillance app covering <strong>151 sovereign fiat currencies</strong> (136 actively modeled via R <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">auto.arima()</code> + 15 pegged regimes). GitHub Actions refits every model daily, projects 30 trading days ahead, and flags live <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">±2σ</code> warning and <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">±3σ</code> action shocks—explore the live dashboard directly below or launch it full-screen.
+                  Scaled the ARIMA–Control Chart methodology into an automated daily surveillance observatory covering <strong>150 sovereign currencies across 2 full years (524 trading days)</strong>. Every day, GitHub Actions refits <strong>5 competing models</strong> (<code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ARIMA</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">GARCH-t</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">GJR-GARCH-t</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ETS</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">Theta</code>), auto-recommends the lowest 30-day OOS MAPE model (with live single/combined blending), and monitors shocks via <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">I-Chart (±2σ/±3σ)</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">EWMA</code>, and Huber <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">AEWMA</code> alongside an interactive 3D Globe and cross-rate base switcher.
                 </p>
               </div>
 
               <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
                 <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Coverage</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">151 currencies (136 active)</dd>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Coverage &amp; Span</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">150 currencies · 524d (2 yrs)</dd>
                 </div>
                 <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Pipeline</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">Daily R refit · GitHub Actions</dd>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Models &amp; SPC</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">5 Models + Blend · I-Chart/EWMA/AEWMA</dd>
                 </div>
                 <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Model Quality</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">97.1% WN · 69.1% beat RW</dd>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">30d OOS Accuracy</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">0.27% 1d MAPE · 86.5% beat RW</dd>
                 </div>
                 <div>
                   <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Interface</dt>
-                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">Apache ECharts 5 · 30d forecast</dd>
+                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">3D Globe · Custom Canvas · Compare</dd>
                 </div>
               </dl>
             </div>
@@ -1637,7 +1637,7 @@
                 <iframe
                   id="fx-dashboard-iframe"
                   data-src="https://muhamad-fadhli-alfarizi.github.io/idr-usd-arima-control-chart/"
-                  title="Live Interactive Global FX ARIMA-SPC Surveillance Dashboard (151 Currencies)"
+                  title="World Currency Monitor — Multi-Model Econometric &amp; Adaptive SPC Dashboard (150 Currencies)"
                   class="w-full h-full border-0"
                   loading="lazy"
                 ></iframe>
@@ -2512,12 +2512,12 @@
     const METHOD_NOTES = {
       'proj-fx-dashboard': {
         label: 'Top Project · Live Interactive Dashboard',
-        title: 'Global FX ARIMA–SPC Surveillance Dashboard (151 Currencies)',
+        title: 'World Currency Monitor — Multi-Model & Adaptive SPC (150 Currencies)',
         items: [
-          ['Live coverage', 'Tracks 151 sovereign fiat currencies against USD daily: 136 actively modeled via R auto.arima() plus 15 USD-pegged currencies classified separately.'],
-          ['Daily automation', 'GitHub Actions triggers the R modeling pipeline every day (~13.4s runtime), refreshing per-currency JSON feeds, 30-trading-day forecasts, and ±2σ / ±3σ residual I-Chart alerts.'],
-          ['Benchmark diagnostics', '97.1% of active models pass white-noise residual checks and 69.1% (94/136) beat Random Walk benchmarks out-of-sample.'],
-          ['Interactive frontend', 'Built with Apache ECharts 5, Tailwind CSS, region/regime filters, sortable alert watchlist, and light/dark instrument themes hosted on GitHub Pages.']
+          ['Live coverage & span', 'Tracks 150 sovereign currencies across 2 full years (524 trading days): 141 actively modeled + 9 pegged currencies, with client-side cross-rate base switching (USD, EUR, IDR, JPY, GBP).'],
+          ['5-Model Studio & Blend', 'Daily R pipeline refits ARIMA, ARIMA+GARCH(1,1)-t, ARIMA+GJR-GARCH(1,1)-t (leverage), ETS, and Theta, auto-recommending the lowest 30d OOS MAPE model while letting users combine 2+ models live.'],
+          ['Adaptive SPC & Diagnostics', 'Monitors volatility-standardized shocks via I-Chart (±2σ/±3σ), EWMA, and Capizzi–Masarotto Huber AEWMA; 85.1% pass ARCH-LM checks, median 1d OOS MAPE is 0.27% (0.95% 30d), and 86.5% beat Random Walk benchmarks.'],
+          ['Interactive frontend', 'Zero-framework static architecture with a lazy-loaded Three.js 3D Globe, custom high-DPI Canvas financial charts, side-by-side Base=100 comparison, live forecast audit log, and Light/Dark portfolio themes.']
         ],
         link: 'https://muhamad-fadhli-alfarizi.github.io/idr-usd-arima-control-chart/',
         linkLabel: 'Open full dashboard'
