@@ -2347,13 +2347,13 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter certificates by category">
-                <button type="button" data-cert-filter="all" class="cert-filter-pill filter-pill active px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">All (14)</button>
+                <button type="button" data-cert-filter="all" class="cert-filter-pill filter-pill active px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">All (15)</button>
                 <button type="button" data-cert-filter="training" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Training &amp; Courses (5)</button>
-                <button type="button" data-cert-filter="seminars" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Seminars (2)</button>
+                <button type="button" data-cert-filter="seminars" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Seminars (3)</button>
                 <button type="button" data-cert-filter="academic" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Academic (1)</button>
                 <button type="button" data-cert-filter="organizations" class="cert-filter-pill filter-pill px-3 py-1 rounded-lg text-xs font-semibold border border-pine/15 dark:border-verdigris/20 bg-white dark:bg-pine-900 transition">Organizations (6)</button>
               </div>
-              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris ml-1">1 of 14</span>
+              <span id="cert-counter" class="font-mono-tabular text-xs font-bold text-pine dark:text-verdigris ml-1">1 of 15</span>
             </div>
           </div>
 
@@ -2732,6 +2732,18 @@
         linkLabel: 'Preview PDF'
       },
       {
+        key: 'sns-xiv-workshop-2026',
+        category: 'seminars',
+        badge: 'Workshop · Aug 2026',
+        title: 'Workshop SNS XIV — AI-Assisted Scientific Writing',
+        org: 'Department of Statistics, FMIPA Unpad · Statistics Day Aethera',
+        credentialId: '38/538/SF/SEMNAS/HIMASTA/IX/2026',
+        desc: 'Participated in Workshop Seminar Nasional Statistika XIV themed "AI-Assisted Scientific Writing: Strategi Menulis Paper Ilmiah yang Efektif tanpa Melanggar Etika Akademik" on 30 August 2026.',
+        image: 'certificates/seminars/sns-xiv-workshop-ai-writing-2026.jpg',
+        pdf: 'certificates/seminars/sns-xiv-workshop-ai-writing-2026.pdf',
+        linkLabel: 'Preview PDF'
+      },
+      {
         key: 'lab-ta-eda',
         category: 'academic',
         badge: 'Academic · Jun 2026',
@@ -3093,10 +3105,10 @@
       drawer: {
         barNum: '2.5',
         barTitle: 'ACHIEVEMENTS, DELEGATIONS & CERTIFICATES',
-        barSub: 'Verified university awards and official delegations alongside 14 categorized certificates',
+        barSub: 'Verified university awards and official delegations alongside 15 categorized certificates',
         eyebrow: '✦ ACHIEVEMENTS & CERTIFICATES.',
-        peekTitle: '16 credentials',
-        peekSub: '2 awards & delegations · 14 certificates',
+        peekTitle: '17 credentials',
+        peekSub: '2 awards & delegations · 15 certificates',
         monitorHint: 'Station 5 · Awards & Certificates',
         navHref: '#achievements',
         anchor: { left: '74%', top: '76%' },
@@ -3254,7 +3266,7 @@
           activeVisibleKeys = [activeVisibleKeys[1], activeVisibleKeys[2], card.id];
           return card;
         }
-        // For larger pools (e.g. 14 certificates), draw randomly without duplicating currently visible cards
+        // For larger pools (e.g. 15 certificates), draw randomly without duplicating currently visible cards
         const stayIds = new Set(activeVisibleKeys.slice(1));
         if (activeDeckQueue.length === 0) {
           activeDeckQueue = shuffleCopy(activeDeckPool).filter((c) => !stayIds.has(c.id));
