@@ -1589,7 +1589,7 @@
                   World Currency Monitor — Multi-Model Econometric &amp; Adaptive SPC Dashboard
                 </h3>
                 <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                  Scaled the ARIMA–Control Chart methodology into an automated daily surveillance observatory covering <strong>150 sovereign currencies across 2 full years (524 trading days)</strong>. Every day, GitHub Actions refits <strong>5 competing models</strong> (<code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ARIMA</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">GARCH-t</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">GJR-GARCH-t</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ETS</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">Theta</code>), auto-recommends the lowest 30-day OOS MAPE model (with live single/combined blending), and monitors shocks via <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">I-Chart (±2σ/±3σ)</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">EWMA</code>, and Huber <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">AEWMA</code> alongside an interactive 3D Globe and cross-rate base switcher.
+                  Scaled the ARIMA–Control Chart methodology into a fail-safe, parallel daily surveillance observatory covering <strong>150 sovereign currencies across 2 full years (524 trading days)</strong>. Weekly 60-origin rolling CV benchmarks <strong>6 competing models</strong> (<code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ARIMA</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">GARCH-t</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">GJR-GARCH-t</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ETS</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">Theta</code>, <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">KFAS</code>) with a strict <strong>Diebold–Mariano gate</strong> and Conformal 80%/95% coverage calibration, paired with Phase I/II <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">I-Chart / CUSUM / EWMA / AEWMA</code>, BH-FDR, PCA Global vs Country-Specific shock decomposition, HCA clustering, and 95 <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">testthat</code> checks.
                 </p>
               </div>
 
@@ -1599,16 +1599,16 @@
                   <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">150 currencies · 524d (2 yrs)</dd>
                 </div>
                 <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Models &amp; SPC</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">5 Models + Blend · I-Chart/EWMA/AEWMA</dd>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">CV &amp; Calibration</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">60-Origin CV · 96.5% Conformal Cov</dd>
                 </div>
                 <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">30d OOS Accuracy</dt>
-                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">0.27% 1d MAPE · 86.5% beat RW</dd>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Honest DM Gate</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">27.2% DM p&lt;0.05 · BH-FDR + PCA</dd>
                 </div>
                 <div>
-                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Interface</dt>
-                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">3D Globe · Custom Canvas · Compare</dd>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">SPC &amp; Testing</dt>
+                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">Phase I/II CUSUM/AEWMA · 95 tests</dd>
                 </div>
               </dl>
             </div>
@@ -2511,13 +2511,13 @@
 
     const METHOD_NOTES = {
       'proj-fx-dashboard': {
-        label: 'Top Project · Live Interactive Dashboard',
-        title: 'World Currency Monitor — Multi-Model & Adaptive SPC (150 Currencies)',
+        label: 'Top Project · Live Interactive Dashboard (v3.0)',
+        title: 'World Currency Monitor — 60-Origin CV, Phase I/II SPC & Global Factors',
         items: [
-          ['Live coverage & span', 'Tracks 150 sovereign currencies across 2 full years (524 trading days): 141 actively modeled + 9 pegged currencies, with client-side cross-rate base switching (USD, EUR, IDR, JPY, GBP).'],
-          ['5-Model Studio & Blend', 'Daily R pipeline refits ARIMA, ARIMA+GARCH(1,1)-t, ARIMA+GJR-GARCH(1,1)-t (leverage), ETS, and Theta, auto-recommending the lowest 30d OOS MAPE model while letting users combine 2+ models live.'],
-          ['Adaptive SPC & Diagnostics', 'Monitors volatility-standardized shocks via I-Chart (±2σ/±3σ), EWMA, and Capizzi–Masarotto Huber AEWMA; 85.1% pass ARCH-LM checks, median 1d OOS MAPE is 0.27% (0.95% 30d), and 86.5% beat Random Walk benchmarks.'],
-          ['Interactive frontend', 'Zero-framework static architecture with a lazy-loaded Three.js 3D Globe, custom high-DPI Canvas financial charts, side-by-side Base=100 comparison, live forecast audit log, and Light/Dark portfolio themes.']
+          ['60-Origin CV & DM Gate', 'Weekly parallel rolling CV benchmarks ARIMA, GARCH-t, GJR-GARCH-t, ETS, Theta, KFAS Local-Level, and Ensemble against Naive/Drift across h=1/5/10/20/30d; only 27.2% earn DM-verified "Beats Baseline" (p<0.05) while Conformal intervals hit 83.8%/96.5% coverage.'],
+          ['Phase I/II SPC & Global Factors', 'Locked clean Phase I baselines with fat-tail Student-t limits power I-Chart, CUSUM, EWMA, AEWMA (ARL0≈370), Nelson Rules 1–4, Benjamini–Hochberg FDR, PCA Global USD vs Country-Specific shock attribution, Ward.D2 HCA blocs, and Hotelling T²/MEWMA Stress Index.'],
+          ['Data Integrity & Reliability', 'Validates all 150 currencies for feed glitches (logged in anomalies.json) vs PELT/strucchange structural breaks, writes atomically via schema_version 3.0 staging, pins renv.lock, and passes 95 automated testthat checks.'],
+          ['Interactive frontend', 'Zero-framework static architecture with Three.js 3D Globe, custom Canvas charts (PNG export, Conformal toggle, Quote Invert), localStorage Watchlist, Base Switcher, HCA Comparison, and plain-language Methodology & Limitations.']
         ],
         link: 'https://muhamad-fadhli-alfarizi.github.io/idr-usd-arima-control-chart/',
         linkLabel: 'Open full dashboard'
