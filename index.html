@@ -1653,57 +1653,99 @@
             </div>
           </article>
 
-          <!-- 02: PUBLISHED JOURNAL STUDY — RUPIAH PERFORMANCE AGAINST 155 GLOBAL CURRENCIES -->
-          <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-4 sm:p-8 shadow-sm space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex flex-wrap items-center gap-2.5 text-xs">
-                <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">02</span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pine/10 dark:bg-verdigris/15 text-pine dark:text-verdigris font-semibold">
-                  Published Journal · BIAStatistics 6(2)
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mist/85 dark:bg-pine-800 text-pine dark:text-verdigris font-mono-tabular text-[11px] font-semibold">
-                  Dashboard in progress
-                </span>
-                <span class="text-pine-900/70 dark:text-mist/70">2026 · 155 Currencies</span>
+          <!-- 02: LIVE INTERACTIVE DASHBOARD — RUPIAH PERFORMANCE AGAINST 155 GLOBAL CURRENCIES -->
+          <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-4 sm:p-8 shadow-sm space-y-5 sm:space-y-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                  <span class="font-mono-tabular font-bold text-ochre-600 dark:text-ochre-300">02</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-verdigris/20 dark:bg-verdigris/15 text-pine-950 dark:text-verdigris font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Interactive Dashboard · Live
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pine/10 dark:bg-pine-800 text-pine dark:text-verdigris font-semibold">
+                    Published · SNSA V / BIAStatistics 6(2)
+                  </span>
+                  <span class="text-pine-900/70 dark:text-mist/70">2026 · 155 Currencies</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-method-note="proj-rupiah" data-cursor="method notes" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                    Method notes
+                  </button>
+                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/rupiah-sdr-observatory" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                    <span>GitHub</span>
+                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  </a>
+                  <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read article" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                    <span>Journal article</span>
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                  </a>
+                  <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
+                    <span>Open full dashboard</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" data-method-note="proj-rupiah" data-cursor="method notes" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
-                  Method notes
-                </button>
-                <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read article" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
-                  <span>Read journal article</span>
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </a>
+
+              <div class="space-y-2 max-w-3xl">
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-pine-950 dark:text-alabaster leading-snug">
+                  Rupiah Performance Against 155 Global Currencies (X̄ Control Chart)
+                </h3>
+                <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                  Peer-reviewed cross-currency evaluation published in <em>BIAStatistics Special Issue (SNSA V), Vol. 6 No. 2</em> (ISSN 2087-2590 / e-ISSN 2599-2546), now paired with an interactive spatial telemetry observatory. Standardized <strong>155 global currencies vs. IMF SDR</strong> across <strong>61 months</strong> (Apr 2021 – Apr 2026) collected from XE via Python—showing IDR peaked near LCL in <strong>Aug 2022</strong> before breaching UCL internally (<strong>Rp 23,757.34/SDR</strong>) and globally (<strong>Z = +2.52, Rank #7/155</strong>) in 2026 under <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">L = 2</code>. Explore the interactive globe, toggle <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">L = 2</code> vs <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">L = 3</code>, and scrub the 2022–2026 progression below.
+                </p>
               </div>
+
+              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Coverage &amp; Benchmark</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">155 currencies vs IMF SDR</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Observation Span</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">61 months · Apr 2021 – Apr 2026</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">2026 IDR Position</dt>
+                  <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">Z = +2.52 (#7/155, &gt; UCL)</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Methodology</dt>
+                  <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">X̄ Chart · L = 2 (95% / 97.7%)</dd>
+                </div>
+              </dl>
             </div>
 
-            <div class="space-y-2 max-w-3xl">
-              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-pine-950 dark:text-alabaster leading-snug">
-                Rupiah Performance Against 155 Global Currencies (X̄ Control Chart)
-              </h3>
-              <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                Peer-reviewed cross-currency evaluation published in <em>BIAStatistics Special Issue (SNSA V), Vol. 6 No. 2</em>. Standardized five years of monthly exchange rates across <strong>155 global currencies</strong> (Apr 2021 – Apr 2026, 61 monthly observations each) using Z-scores and monitored the Rupiah's relative statistical control under X̄ Control Chart limits. A dedicated interactive dashboard is next in line.
-              </p>
+            <!-- Interactive Live Embedded Dashboard Preview -->
+            <div class="rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#04101A] shadow-md">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                  </span>
+                  <span class="truncate text-mist/70 ml-1">muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button id="reload-rupiah-dashboard-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Reload</span>
+                  </button>
+                  <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] hover:bg-alabaster transition">
+                    <span>Full screen ↗</span>
+                  </a>
+                </div>
+              </div>
+              <div class="relative w-full h-[520px] sm:h-[680px] bg-[#030B12]">
+                <iframe
+                  id="rupiah-dashboard-iframe"
+                  data-src="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/"
+                  title="Rupiah SDR Observatory — 155 Global Currencies X̄ Control Chart Dashboard (SNSA V 2026)"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                ></iframe>
+              </div>
             </div>
-
-            <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Coverage</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">155 global currencies</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Observation Span</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">61 months (2021 – 2026)</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Methodology</dt>
-                <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">Z-Score · X̄ Control Chart</dd>
-              </div>
-              <div>
-                <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Companion App</dt>
-                <dd class="font-semibold text-ochre-600 dark:text-ochre-300 mt-0.5">Interactive Dashboard Soon</dd>
-              </div>
-            </dl>
           </article>
 
           <!-- Remaining 3 Reserved Interactive Slots (03 – 05) -->
@@ -1943,18 +1985,24 @@
                 <span class="text-pine-900/70 dark:text-mist/70">Journal article · 10 August 2026</span>
               </div>
               <h3 class="font-display text-lg sm:text-xl font-bold text-pine-950 dark:text-alabaster leading-snug">
-                Analysis of the Rupiah's Performance Against Global Currencies Using an X̄ Control Chart
+                Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X̄ Control Chart
               </h3>
               <p class="text-xs text-pine-900/80 dark:text-mist/80">
-                Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, <strong class="text-pine-950 dark:text-alabaster font-semibold">Muhamad Fadhli Alfarizi</strong>
+                Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, <strong class="text-pine-950 dark:text-alabaster font-semibold">Muhamad Fadhli Alfarizi</strong>, et al. (17 authors)
               </p>
-              <p class="text-xs italic text-pine dark:text-verdigris/90">BIAStatistics Special Issue (SNSA V), Vol. 6 No. 2, pp. 63–70 · Universitas Padjadjaran</p>
+              <p class="text-xs italic text-pine dark:text-verdigris/90">Seminar Nasional Statistika Aktuaria V (2026) · BIAStatistics Special Issue, Vol. 6 No. 2, pp. 63–70 · ISSN 2087-2590 / e-ISSN 2599-2546</p>
               <p class="text-xs sm:text-sm text-pine-900/80 dark:text-mist/80 leading-relaxed max-w-2xl">
-                Analyzed five years of monthly exchange rates across 155 global currencies (April 2021 – April 2026), applying Z-score standardization and X̄ Control Charts to evaluate the Rupiah's relative position and stability.
+                Collected 61 end-of-month exchange rates (April 2021 – April 2026) across 155 global currencies vs. IMF Special Drawing Rights (SDR) from XE via Python. Two-stage X̄ Control Chart analysis (L = 2) shows IDR peaked near LCL in August 2022 before weakening continuously to breach UCL internally (Rp 23,757.34/SDR) and globally (Z = +2.51927, Rank #7/155) in 2026.
               </p>
               <div class="flex flex-wrap items-center gap-2 pt-2">
                 <button type="button" data-method-note="pub-biastat" class="method-note-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Method notes</button>
                 <button type="button" data-copy-citation="0" class="copy-citation-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Copy APA</button>
+                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/rupiah-sdr-observatory" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
+                  <span>GitHub</span><i data-lucide="github" class="w-3.5 h-3.5"></i>
+                </a>
+                <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="open dashboard" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
+                  <span>Interactive dashboard</span><i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                </a>
                 <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
                   <span>Read article</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -2495,8 +2543,8 @@
     const GITHUB_USERNAME = 'Muhamad-Fadhli-Alfarizi';
 
     const SKILL_PROOFS = {
-      r: { name: 'R & RStudio:', desc: ' Used to standardize 155 currency series and run X̄ Control Chart modeling for our BIAStatistics (2026) paper, plus weekly undergraduate EDA labs at Unpad.', href: '#publications' },
-      python: { name: 'Python:', desc: ' Used across exploratory analysis, clustering, and prediction exercises in the 16-course MySkill Data Analysis specialization.', href: '#certificates' },
+      r: { name: 'R & RStudio:', desc: ' Used for statistical quality control modeling (World Currency Monitor & SNS XIV ARIMA–Control Chart paper), cross-currency X̄ Chart evaluation (SNSA V, 2026), and weekly undergraduate EDA labs at Unpad.', href: '#publications' },
+      python: { name: 'Python:', desc: ' Used to collect monthly XE exchange-rate tables across 155 currencies vs. IMF SDR for our SNSA V (2026) paper, plus exploratory analysis, clustering, and prediction in the 16-course MySkill Data Analysis specialization.', href: '#projects' },
       sql: { name: 'SQL:', desc: ' Completed SQL for Data Analysis training (Fokasi Himasta × Pojok Statistik BPS, 2026) and applied SQL across coursework and data preparation.', href: '#certificates' },
       powerbi: { name: 'Power BI:', desc: ' Completed external training on survey design, testing, and interactive visualization with Power BI (Fokasi Himasta × Pojok Statistik BPS, 2025).', href: '#certificates' },
       excel: { name: 'Microsoft Office / Excel:', desc: ' Main tool for teaching Parametric Statistical Method and EDA practicums at Unpad, and double-checking control chart tables.', href: '#experience' },
@@ -2512,7 +2560,7 @@
     };
 
     const CITATIONS = [
-      'Hidayat, Y., Fadani, R. I., Pradana, G. A., Immanuel, F. C., & Alfarizi, M. F. (2026). Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X Control Chart. BIAStatistics Special Issue, 6(2), 63–70.',
+      'Hidayat, Y., Fadani, R. I., Pradana, G. A., Immanuel, F. C., Alfarizi, M. F., et al. (2026). Analisis Performa Rupiah Terhadap Mata Uang Global Menggunakan X̄ Control Chart. Seminar Nasional Statistika Aktuaria V (2026) · BIAStatistics Special Issue, 6(2), 63–70. ISSN 2087-2590 / e-ISSN 2599-2546.',
       'Hidayat, Y., Febrianggi C. I., Rayyan I. F., Rovita D. P., Gregorius A. P., ... Alfarizi, M. F., et al. (2025). Statistical Quality Control: Everything Is Bad Until Quality Control Find It Otherwise. Department of Statistics, Universitas Padjadjaran.',
       'Alfarizi, M. F., & Fadani, R. I. (2026). Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart. Seminar Nasional Statistika XIV (2026), Departemen Statistika FMIPA Universitas Padjadjaran.'
     ];
@@ -2531,24 +2579,24 @@
         linkLabel: 'Open full dashboard'
       },
       'proj-rupiah': {
-        label: 'Top Project · Published Study',
-        title: 'Rupiah Exchange-Rate X̄ Control Chart Study',
+        label: 'Top Project · SNSA V (2026) Observatory',
+        title: 'Rupiah Exchange-Rate X̄ Control Chart & 155-FX SDR Observatory',
         items: [
-          ['Data scope', 'Monthly exchange rates for 155 global currencies from April 2021 to April 2026 (61 monthly observations each).'],
-          ['Preprocessing', 'Standardized each currency series with Z-scores so nominal rates on different scales could be compared directly.'],
-          ['Method', 'Applied X̄ Control Chart limits (UCL, CL, LCL) to test whether the Rupiah stayed within statistical control relative to global currencies.'],
-          ['Tools', 'R for data preparation and calculations; Microsoft Excel for verification tables.']
+          ['Data scope & benchmark', '61 end-of-month exchange rates (April 2021 – April 2026) for 155 global currencies vs. IMF Special Drawing Rights (SDR: USD 43.38%, EUR 29.31%, CNY 12.28%, JPY 7.59%, GBP 7.44%) collected from XE via Python.'],
+          ['Stage 1 (Internal X̄ Chart)', 'Monitors IDR/SDR against its own 5-year mean & SD (L = 2). IDR peaked near LCL in August 2022 before weakening continuously and breaching UCL at Rp 23,757.34/SDR on 30 April 2026.'],
+          ['Stage 2 (Global Z-Score)', 'Standardizes all 155 currencies via Z = (x − x̄)/s. Exact Table 2 Top 10 > UCL: IRR (+3.89), LYD (+3.15), NPR (+2.89), INR/BTN (+2.87), PHP (+2.77), IDR (+2.52, #7/155), PGK (+2.17), MUR (+2.13), HNL (+2.05).'],
+          ['Yearly progression & macro', 'IDR shifted from below CL (2022) → near CL (2023) → above CL (2024) → > UCL out of control (2025–2026). May 2026 USD/IDR hit Rp 17,800 (surpassing 1998 AFC ~Rp 17,000); BI-Rate held at 4.75% with Spot/NDF/DNDF stabilization.']
         ],
-        link: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
-        linkLabel: 'Read published article'
+        link: 'https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/',
+        linkLabel: 'Open full dashboard'
       },
       'pub-biastat': {
         label: 'Publication Notes · 01',
-        title: 'BIAStatistics Special Issue (SNSA V), Vol. 6 No. 2 (2026)',
+        title: 'SNSA V (2026) · BIAStatistics Special Issue, Vol. 6 No. 2',
         items: [
-          ['Venue', 'BIAStatistics Special Issue (SNSA V), Vol. 6 No. 2, pp. 63–70, published 10 August 2026.'],
-          ['Co-authors', 'Prof. Yuyun Hidayat, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, and Muhamad Fadhli Alfarizi.'],
-          ['Summary', 'Five-year cross-currency comparison combining Z-score standardization with X̄ Control Chart limits across 155 currencies, presented at SNSA V.']
+          ['Venue & ISSN', 'Seminar Nasional Statistika Aktuaria V (2026), BIAStatistics Special Issue Vol. 6 No. 2, pp. 63–70 · ISSN Print 2087-2590 / Online 2599-2546 · Departemen Statistika FMIPA Universitas Padjadjaran.'],
+          ['Authors (17)', 'Yuyun Hidayat*, Rayyan Ilyas Fadani, Gregorius Adiyatma Pradana, Febrianggi Caesar Immanuel, Muhamad Fadhli Alfarizi, Gisyaila Fitria, Naura Jasmine Doelah, Arini Sabila Haq, Nur Tiara Azizah Anwar, Siti Qanita Nailah, Navira Amalia, Fathia Salwadifina, Nurul Syfa Mauludina, Mutiara Faza Artha Manggala, Bilbina Sya’bania Ghazy, Rovita Dwi Pratiwi, Kevin Pranandika Saputra Sejati.'],
+          ['Key result', 'Both internal (IDR/SDR) and cross-country (155 FX Z-score) X̄ Control Charts at L = 2 confirm IDR breached UCL in 2026 (Rp 23,757.34/SDR; Z = +2.51927, Rank #7/155), demonstrating statistically significant out-of-control depreciation.']
         ],
         link: 'https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365',
         linkLabel: 'Open journal article'
@@ -3052,7 +3100,7 @@
         barSub: 'Interactive data projects alongside published books and research papers',
         eyebrow: '✦ TOP PROJECTS.',
         peekTitle: '2 top projects · 2 others',
-        peekSub: '150-FX 3D Monitor · 155-FX Study · SQC Book',
+        peekSub: '150-FX 3D Monitor · 155-FX SDR Observatory · SQC Book',
         monitorHint: 'Station 1 · Top Projects & Other Works',
         navHref: '#workspace',
         anchor: { left: '54%', top: '34%' },
@@ -3418,10 +3466,12 @@
         }
 
         if (key === 'all' || key === 'projects') {
-          const fxFrame = document.getElementById('fx-dashboard-iframe');
-          if (fxFrame && !fxFrame.getAttribute('src') && fxFrame.dataset.src) {
-            fxFrame.src = fxFrame.dataset.src;
-          }
+          ['fx-dashboard-iframe', 'rupiah-dashboard-iframe'].forEach((frameId) => {
+            const frame = document.getElementById(frameId);
+            if (frame && !frame.getAttribute('src') && frame.dataset.src) {
+              frame.src = frame.dataset.src;
+            }
+          });
         }
 
         if (opts.scrollTarget) {
@@ -4244,6 +4294,16 @@
         });
       }
 
+      const reloadRupiahDashboardBtn = document.getElementById('reload-rupiah-dashboard-btn');
+      if (reloadRupiahDashboardBtn) {
+        reloadRupiahDashboardBtn.addEventListener('click', () => {
+          const rupiahFrame = document.getElementById('rupiah-dashboard-iframe');
+          if (rupiahFrame && rupiahFrame.dataset.src) {
+            rupiahFrame.src = rupiahFrame.dataset.src;
+            showToast('Reloading Rupiah 155-FX observatory...');
+          }
+        });
+      }
       initKenzaCursorAndParallax();
       initLiveDeskClockAndCalendar();
       initLanyardCard();
