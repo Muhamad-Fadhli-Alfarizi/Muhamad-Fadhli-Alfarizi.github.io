@@ -457,7 +457,11 @@
 
     /* Calm Surface Card Hover */
     .surface-card {
+      contain: layout style;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    @media (hover: none), (pointer: coarse) {
+      #cursor-dot, #cursor-ring { display: none !important; }
     }
     .surface-card:hover {
       transform: translateY(-2px);
@@ -1564,7 +1568,7 @@
           </div>
 
           <!-- 01: LIVE INTERACTIVE GLOBAL FX ARIMA-SPC SURVEILLANCE DASHBOARD -->
-          <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-4 sm:p-8 shadow-sm space-y-5 sm:space-y-6">
+          <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-3.5 sm:p-8 shadow-sm space-y-4 sm:space-y-6">
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2.5 text-xs">
@@ -1575,15 +1579,15 @@
                   </span>
                   <span class="text-pine-900/70 dark:text-mist/70">Interactive 3D Globe · Time Series &amp; Adaptive SPC · 150 Currencies</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" data-method-note="proj-fx-dashboard" data-cursor="architecture" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <button type="button" data-method-note="proj-fx-dashboard" data-cursor="architecture" class="method-note-btn inline-flex items-center justify-center text-center px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
                     Architecture notes
                   </button>
-                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center justify-center text-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
                     <span>GitHub</span>
                     <i data-lucide="github" class="w-3.5 h-3.5"></i>
                   </a>
-                  <a href="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
+                  <a href="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center text-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
                     <span>Open full dashboard</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                   </a>
@@ -1599,7 +1603,7 @@
                 </p>
               </div>
 
-              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
+              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-3.5 sm:pt-4 border-t border-pine/10 dark:border-verdigris/15 text-[11px] sm:text-xs">
                 <div>
                   <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Coverage &amp; Span</dt>
                   <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">150 currencies · 524d (2 yrs)</dd>
@@ -1620,26 +1624,26 @@
             </div>
 
             <!-- Interactive Live Embedded Dashboard Preview -->
-            <div class="rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#0B1222] shadow-md">
-              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
+            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#0B1222] shadow-md">
+              <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
                   </span>
-                  <span class="truncate text-mist/70 ml-1">muhamad-fadhli-alfarizi.github.io/world-currency-monitor</span>
+                  <span class="truncate text-mist/70 ml-1"><span class="hidden sm:inline">muhamad-fadhli-alfarizi.github.io</span>/world-currency-monitor</span>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button id="reload-fx-dashboard-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
-                    <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Reload</span>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <button id="reload-fx-dashboard-btn" type="button" aria-label="Reload dashboard preview" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i><span class="hidden sm:inline">Reload</span>
                   </button>
-                  <a href="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] hover:bg-alabaster transition">
+                  <a href="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] whitespace-nowrap hover:bg-alabaster transition">
                     <span>Full screen ↗</span>
                   </a>
                 </div>
               </div>
-              <div class="relative w-full h-[460px] sm:h-[620px] bg-[#030B12]" style="contain: layout paint style;">
+              <div class="relative w-full h-[430px] sm:h-[620px] bg-[#030B12]" style="contain: layout paint style;">
                 <div id="fx-dashboard-loader" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#030B12]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Loading World Currency Monitor...</span>
@@ -1652,11 +1656,15 @@
                   loading="lazy"
                 ></iframe>
               </div>
+              <div class="sm:hidden px-3 py-1.5 bg-pine-950/95 border-t border-verdigris/15 flex items-center justify-between text-[10px] font-mono-tabular text-mist/70">
+                <span>Interactive preview · drag globe</span>
+                <a href="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" class="text-verdigris font-semibold whitespace-nowrap">Open full view ↗</a>
+              </div>
             </div>
           </article>
 
           <!-- 02: LIVE INTERACTIVE DASHBOARD — RUPIAH PERFORMANCE AGAINST 155 GLOBAL CURRENCIES -->
-          <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-4 sm:p-8 shadow-sm space-y-5 sm:space-y-6">
+          <article class="surface-card rounded-2xl border border-pine/20 dark:border-verdigris/25 bg-white/95 dark:bg-pine-900 p-3.5 sm:p-8 shadow-sm space-y-4 sm:space-y-6">
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2.5 text-xs">
@@ -1670,19 +1678,19 @@
                   </span>
                   <span class="text-pine-900/70 dark:text-mist/70">2026 · 155 Currencies</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" data-method-note="proj-rupiah" data-cursor="method notes" class="method-note-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+                  <button type="button" data-method-note="proj-rupiah" data-cursor="method notes" class="method-note-btn inline-flex items-center justify-center text-center px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
                     Method notes
                   </button>
-                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/rupiah-sdr-observatory" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/rupiah-sdr-observatory" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center justify-center text-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
                     <span>GitHub</span>
                     <i data-lucide="github" class="w-3.5 h-3.5"></i>
                   </a>
-                  <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read article" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
+                  <a href="https://biastatistics.statistics.unpad.ac.id/?journal=biastatistics-special-issue&page=article&op=view&path%5B%5D=365" target="_blank" rel="noopener noreferrer" data-cursor="read article" class="inline-flex items-center justify-center text-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 hover:border-ochre dark:hover:border-ochre-300 transition">
                     <span>Journal article</span>
                     <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                   </a>
-                  <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
+                  <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="inline-flex items-center justify-center text-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition shadow-sm">
                     <span>Open full dashboard</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                   </a>
@@ -1698,7 +1706,7 @@
                 </p>
               </div>
 
-              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-pine/10 dark:border-verdigris/15 text-xs">
+              <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-3.5 sm:pt-4 border-t border-pine/10 dark:border-verdigris/15 text-[11px] sm:text-xs">
                 <div>
                   <dt class="font-mono-tabular text-[10px] uppercase text-pine-900/55 dark:text-mist/55">Coverage &amp; Benchmark</dt>
                   <dd class="font-semibold text-pine-950 dark:text-alabaster mt-0.5">155 currencies vs IMF SDR</dd>
@@ -1719,26 +1727,26 @@
             </div>
 
             <!-- Interactive Live Embedded Dashboard Preview -->
-            <div class="rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#04101A] shadow-md">
-              <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
+            <div class="-mx-2 sm:mx-0 rounded-xl sm:rounded-2xl overflow-hidden border border-pine/20 dark:border-verdigris/25 bg-[#04101A] shadow-md">
+              <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-pine-950 text-mist/85 border-b border-verdigris/20 text-[11px] font-mono-tabular">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
                   </span>
-                  <span class="truncate text-mist/70 ml-1">muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory</span>
+                  <span class="truncate text-mist/70 ml-1"><span class="hidden sm:inline">muhamad-fadhli-alfarizi.github.io</span>/rupiah-sdr-observatory</span>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button id="reload-rupiah-dashboard-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
-                    <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Reload</span>
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <button id="reload-rupiah-dashboard-btn" type="button" aria-label="Reload dashboard preview" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i><span class="hidden sm:inline">Reload</span>
                   </button>
-                  <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] hover:bg-alabaster transition">
+                  <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] whitespace-nowrap hover:bg-alabaster transition">
                     <span>Full screen ↗</span>
                   </a>
                 </div>
               </div>
-              <div class="relative w-full h-[520px] sm:h-[680px] bg-[#030B12]" style="contain: layout paint style;">
+              <div class="relative w-full h-[500px] sm:h-[680px] bg-[#030B12]" style="contain: layout paint style;">
                 <div id="rupiah-dashboard-loader" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs font-mono-tabular text-sky-200/75 bg-[#030B12]" aria-hidden="true">
                   <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                   <span>Loading Rupiah SDR Observatory...</span>
@@ -1750,6 +1758,10 @@
                   class="relative z-10 w-full h-full border-0"
                   loading="lazy"
                 ></iframe>
+              </div>
+              <div class="sm:hidden px-3 py-1.5 bg-pine-950/95 border-t border-verdigris/15 flex items-center justify-between text-[10px] font-mono-tabular text-mist/70">
+                <span>Interactive preview · drag globe</span>
+                <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" class="text-verdigris font-semibold whitespace-nowrap">Open full view ↗</a>
               </div>
             </div>
           </article>
@@ -2943,7 +2955,8 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
 
-      if (reduced || !dot || !ring) return;
+      const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (reduced || !isFinePointer || !dot || !ring) return;
 
       const parallaxEls = document.querySelectorAll('.hero-parallax');
       let tx = window.innerWidth / 2;
@@ -3111,7 +3124,7 @@
         }
       }
       updateClock();
-      setInterval(updateClock, 1000);
+      setInterval(updateClock, 15000);
     }
 
     const DASHBOARD_EMBEDS = {
@@ -3130,6 +3143,28 @@
     };
 
     let dashboardEmbedObserver = null;
+    let dashboardVisibilityObserver = null;
+    const dashboardEmbedVisibleMap = { fx: true, rupiah: true };
+
+    function postEmbedVisibility(iframe, visible) {
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.postMessage(
+          { type: 'portfolio-embed-visibility', visible: Boolean(visible && !document.hidden) },
+          '*'
+        );
+      } catch (_) {}
+    }
+
+    function onDashboardTabVisibilityChange() {
+      Object.keys(DASHBOARD_EMBEDS).forEach((key) => {
+        const iframe = document.getElementById(DASHBOARD_EMBEDS[key].iframeId);
+        if (iframe && iframe.getAttribute('src') && iframe.getAttribute('src') !== 'about:blank') {
+          postEmbedVisibility(iframe, dashboardEmbedVisibleMap[key]);
+        }
+      });
+    }
+    document.addEventListener('visibilitychange', onDashboardTabVisibilityChange);
 
     function loadDashboardEmbed(key) {
       const cfg = DASHBOARD_EMBEDS[key];
@@ -3147,6 +3182,10 @@
         dashboardEmbedObserver.disconnect();
         dashboardEmbedObserver = null;
       }
+      if (dashboardVisibilityObserver) {
+        dashboardVisibilityObserver.disconnect();
+        dashboardVisibilityObserver = null;
+      }
       // Load Project 01 immediately; stagger Project 02 via IntersectionObserver (280px preload margin)
       loadDashboardEmbed('fx');
       if ('IntersectionObserver' in window) {
@@ -3159,11 +3198,20 @@
           });
         }, { rootMargin: '280px 0px', threshold: 0.01 });
 
+        dashboardVisibilityObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const key = entry.target.dataset.embedKey;
+            if (key) dashboardEmbedVisibleMap[key] = entry.isIntersecting;
+            postEmbedVisibility(entry.target, entry.isIntersecting);
+          });
+        }, { rootMargin: '80px 0px', threshold: 0.01 });
+
         Object.keys(DASHBOARD_EMBEDS).forEach((key) => {
-          if (key === 'fx') return;
           const iframe = document.getElementById(DASHBOARD_EMBEDS[key].iframeId);
-          if (iframe && iframe.getAttribute('src') !== iframe.dataset.src) {
-            iframe.dataset.embedKey = key;
+          if (!iframe) return;
+          iframe.dataset.embedKey = key;
+          dashboardVisibilityObserver.observe(iframe);
+          if (key !== 'fx' && iframe.getAttribute('src') !== iframe.dataset.src) {
             dashboardEmbedObserver.observe(iframe);
           }
         });
@@ -3176,6 +3224,10 @@
       if (dashboardEmbedObserver) {
         dashboardEmbedObserver.disconnect();
         dashboardEmbedObserver = null;
+      }
+      if (dashboardVisibilityObserver) {
+        dashboardVisibilityObserver.disconnect();
+        dashboardVisibilityObserver = null;
       }
       Object.keys(DASHBOARD_EMBEDS).forEach((key) => {
         const cfg = DASHBOARD_EMBEDS[key];
@@ -4386,8 +4438,9 @@
         if (iframe) {
           iframe.addEventListener('load', () => {
             const currentSrc = iframe.getAttribute('src') || '';
-            if (currentSrc && currentSrc !== 'about:blank' && loader) {
-              loader.classList.add('hidden');
+            if (currentSrc && currentSrc !== 'about:blank') {
+              if (loader) loader.classList.add('hidden');
+              postEmbedVisibility(iframe, dashboardEmbedVisibleMap[key]);
             }
           });
         }
