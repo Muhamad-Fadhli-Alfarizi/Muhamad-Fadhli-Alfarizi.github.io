@@ -90,36 +90,34 @@
       background-size: 40px 40px;
     }
 
-    /* Two Soft Atmospheric Paper Discs (Subtle Studio Depth) */
+    /* Two Soft Atmospheric Paper Discs (Subtle Studio Depth — Pure Radial Gradient, Zero GPU Blur) */
     .paper-disc-1 {
       position: fixed;
-      top: -120px;
-      right: -80px;
-      width: 520px;
-      height: 520px;
+      top: -160px;
+      right: -120px;
+      width: 620px;
+      height: 620px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(94, 196, 180, 0.22) 0%, transparent 68%);
-      filter: blur(36px);
+      background: radial-gradient(circle, rgba(94, 196, 180, 0.20) 0%, rgba(94, 196, 180, 0.08) 38%, transparent 72%);
       pointer-events: none;
       z-index: -2;
     }
     .paper-disc-2 {
       position: fixed;
-      bottom: -140px;
-      left: -100px;
-      width: 480px;
-      height: 480px;
+      bottom: -180px;
+      left: -140px;
+      width: 580px;
+      height: 580px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(200, 125, 47, 0.13) 0%, transparent 68%);
-      filter: blur(36px);
+      background: radial-gradient(circle, rgba(200, 125, 47, 0.12) 0%, rgba(200, 125, 47, 0.05) 38%, transparent 72%);
       pointer-events: none;
       z-index: -2;
     }
     html.dark .paper-disc-1 {
-      background: radial-gradient(circle, rgba(94, 196, 180, 0.11) 0%, transparent 68%);
+      background: radial-gradient(circle, rgba(94, 196, 180, 0.11) 0%, rgba(94, 196, 180, 0.04) 40%, transparent 72%);
     }
     html.dark .paper-disc-2 {
-      background: radial-gradient(circle, rgba(200, 125, 47, 0.10) 0%, transparent 68%);
+      background: radial-gradient(circle, rgba(200, 125, 47, 0.09) 0%, rgba(200, 125, 47, 0.03) 40%, transparent 72%);
     }
 
     /* Top Reading Progress Bar (Kenza-inspired Ochre Hairline) */
@@ -1633,8 +1631,11 @@
                   <span class="truncate text-mist/70 ml-1">muhamad-fadhli-alfarizi.github.io/world-currency-monitor</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button id="reload-fx-dashboard-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
+                  <button id="reload-fx-dashboard-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
                     <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Reload</span>
+                  </button>
+                  <button id="stop-fx-dashboard-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-rose-400/35 hover:border-rose-300 text-[10px] text-rose-200 transition">
+                    <i data-lucide="square" class="w-2.5 h-2.5"></i><span>Stop</span>
                   </button>
                   <a href="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] hover:bg-alabaster transition">
                     <span>Full screen ↗</span>
@@ -1642,11 +1643,40 @@
                 </div>
               </div>
               <div class="relative w-full h-[460px] sm:h-[620px] bg-[#020617]">
+                <div id="fx-dashboard-facade" class="absolute inset-0 flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-gradient-to-br from-[#0A1614] via-[#0F2421] to-[#081311] text-alabaster">
+                  <div class="pointer-events-none absolute inset-0" style="background-image: radial-gradient(rgba(85,186,169,0.16) 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
+                  <div class="relative z-10 max-w-md space-y-4">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-verdigris/15 border border-verdigris/30 text-verdigris font-mono-tabular text-[11px] font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>On-Demand Live Preview · 150 Currencies</span>
+                    </div>
+                    <h4 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-alabaster">
+                      World Currency Monitor
+                    </h4>
+                    <p class="text-xs sm:text-sm text-mist/80 leading-relaxed">
+                      Load the interactive 3D globe &amp; 6-model forecast studio right here. Only one live dashboard runs at a time to keep scrolling smooth.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[11px] font-mono-tabular text-mist/85">
+                      <span class="px-2.5 py-1 rounded-md bg-pine-950/70 border border-verdigris/20">3D Globe</span>
+                      <span class="px-2.5 py-1 rounded-md bg-pine-950/70 border border-verdigris/20">524d History</span>
+                      <span class="px-2.5 py-1 rounded-md bg-pine-950/70 border border-verdigris/20">60-Origin CV</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                      <button id="launch-fx-dashboard-btn" type="button" data-cursor="launch" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-verdigris hover:bg-alabaster text-pine-950 transition shadow-md">
+                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                        <span>Launch Interactive Preview</span>
+                      </button>
+                      <a href="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-verdigris/30 hover:border-ochre-300 text-alabaster transition">
+                        <span>Open full screen ↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
                 <iframe
                   id="fx-dashboard-iframe"
                   data-src="https://muhamad-fadhli-alfarizi.github.io/world-currency-monitor/"
                   title="World Currency Monitor — 30-Day Forecast &amp; Stability Observatory (150 Currencies)"
-                  class="w-full h-full border-0"
+                  class="hidden w-full h-full border-0"
                   loading="lazy"
                 ></iframe>
               </div>
@@ -1728,8 +1758,11 @@
                   <span class="truncate text-mist/70 ml-1">muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <button id="reload-rupiah-dashboard-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
+                  <button id="reload-rupiah-dashboard-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-verdigris/25 hover:border-ochre-300 text-[10px] text-alabaster transition">
                     <i data-lucide="refresh-cw" class="w-3 h-3"></i><span>Reload</span>
+                  </button>
+                  <button id="stop-rupiah-dashboard-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-rose-400/35 hover:border-rose-300 text-[10px] text-rose-200 transition">
+                    <i data-lucide="square" class="w-2.5 h-2.5"></i><span>Stop</span>
                   </button>
                   <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="full screen" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-verdigris text-pine-950 font-bold text-[10px] hover:bg-alabaster transition">
                     <span>Full screen ↗</span>
@@ -1737,11 +1770,40 @@
                 </div>
               </div>
               <div class="relative w-full h-[520px] sm:h-[680px] bg-[#030B12]">
+                <div id="rupiah-dashboard-facade" class="absolute inset-0 flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-gradient-to-br from-[#04101A] via-[#082032] to-[#030B12] text-alabaster">
+                  <div class="pointer-events-none absolute inset-0" style="background-image: radial-gradient(rgba(56,189,248,0.15) 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
+                  <div class="relative z-10 max-w-md space-y-4">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/30 text-sky-200 font-mono-tabular text-[11px] font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                      <span>On-Demand Live Preview · 155 Currencies</span>
+                    </div>
+                    <h4 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-alabaster">
+                      Rupiah SDR Observatory (SNSA V 2026)
+                    </h4>
+                    <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+                      Load the interactive 155-currency oceanic globe and X̄ Control Chart timeline right here. Launching this automatically pauses any other embedded preview.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-[11px] font-mono-tabular text-sky-100/85">
+                      <span class="px-2.5 py-1 rounded-md bg-[#04101A]/80 border border-sky-300/20">155 FX vs IMF SDR</span>
+                      <span class="px-2.5 py-1 rounded-md bg-[#04101A]/80 border border-sky-300/20">61 Months</span>
+                      <span class="px-2.5 py-1 rounded-md bg-[#04101A]/80 border border-sky-300/20">L = 2 / L = 3</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                      <button id="launch-rupiah-dashboard-btn" type="button" data-cursor="launch" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-verdigris hover:bg-alabaster text-pine-950 transition shadow-md">
+                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                        <span>Launch Interactive Preview</span>
+                      </button>
+                      <a href="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-sky-300/30 hover:border-ochre-300 text-alabaster transition">
+                        <span>Open full screen ↗</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
                 <iframe
                   id="rupiah-dashboard-iframe"
                   data-src="https://muhamad-fadhli-alfarizi.github.io/rupiah-sdr-observatory/"
                   title="Rupiah SDR Observatory — 155 Global Currencies X̄ Control Chart Dashboard (SNSA V 2026)"
-                  class="w-full h-full border-0"
+                  class="hidden w-full h-full border-0"
                   loading="lazy"
                 ></iframe>
               </div>
@@ -2947,6 +3009,11 @@
       let active = false;
 
       let lastCursorTarget = null;
+      let rafId = null;
+      const scheduleTick = () => {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      };
+
       const syncCursorForTarget = (target) => {
         if (!target || !target.closest) {
           ring.textContent = '';
@@ -2984,6 +3051,7 @@
           dot.style.opacity = '1';
           ring.style.opacity = '1';
         }
+        scheduleTick();
         if (e.target !== lastCursorTarget) {
           lastCursorTarget = e.target;
           syncCursorForTarget(e.target);
@@ -3001,6 +3069,10 @@
       document.addEventListener('pointerleave', () => {
         active = false;
         lastCursorTarget = null;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
         dot.style.opacity = '0';
         ring.style.opacity = '0';
         syncCursorForTarget(null);
@@ -3014,23 +3086,29 @@
       });
 
       function tick() {
-        if (active) {
-          const dRx = tx - rx;
-          const dRy = ty - ry;
-          const dDx = tx - dx;
-          const dDy = ty - dy;
-          if (Math.abs(dRx) > 0.04 || Math.abs(dRy) > 0.04 || Math.abs(dDx) > 0.04 || Math.abs(dDy) > 0.04) {
-            rx += dRx * 0.16;
-            ry += dRy * 0.16;
-            dx += dDx * 0.42;
-            dy += dDy * 0.42;
-            ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) translate(-50%, -50%)`;
-            dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%)`;
-          }
+        rafId = null;
+        if (!active) return;
+        const dRx = tx - rx;
+        const dRy = ty - ry;
+        const dDx = tx - dx;
+        const dDy = ty - dy;
+        if (Math.abs(dRx) > 0.08 || Math.abs(dRy) > 0.08 || Math.abs(dDx) > 0.08 || Math.abs(dDy) > 0.08) {
+          rx += dRx * 0.16;
+          ry += dRy * 0.16;
+          dx += dDx * 0.42;
+          dy += dDy * 0.42;
+          ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) translate(-50%, -50%)`;
+          dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%)`;
+          scheduleTick();
+        } else {
+          rx = tx;
+          ry = ty;
+          dx = tx;
+          dy = ty;
+          ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0) translate(-50%, -50%)`;
+          dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) translate(-50%, -50%)`;
         }
-        requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
     }
 
     // Live SVG Desk Clock & Calendar (Real-Time Second Hand + Exact Column Alignment)
@@ -3090,6 +3168,65 @@
       }
       updateClock();
       setInterval(updateClock, 1000);
+    }
+
+    const DASHBOARD_EMBEDS = {
+      fx: {
+        label: 'World Currency Monitor',
+        iframeId: 'fx-dashboard-iframe',
+        facadeId: 'fx-dashboard-facade',
+        launchId: 'launch-fx-dashboard-btn',
+        reloadId: 'reload-fx-dashboard-btn',
+        stopId: 'stop-fx-dashboard-btn'
+      },
+      rupiah: {
+        label: 'Rupiah SDR Observatory',
+        iframeId: 'rupiah-dashboard-iframe',
+        facadeId: 'rupiah-dashboard-facade',
+        launchId: 'launch-rupiah-dashboard-btn',
+        reloadId: 'reload-rupiah-dashboard-btn',
+        stopId: 'stop-rupiah-dashboard-btn'
+      }
+    };
+
+    function unloadDashboardEmbed(key) {
+      const cfg = DASHBOARD_EMBEDS[key];
+      if (!cfg) return;
+      const iframe = document.getElementById(cfg.iframeId);
+      const facade = document.getElementById(cfg.facadeId);
+      const reloadBtn = document.getElementById(cfg.reloadId);
+      const stopBtn = document.getElementById(cfg.stopId);
+      if (iframe && iframe.getAttribute('src')) {
+        iframe.src = 'about:blank';
+        iframe.removeAttribute('src');
+      }
+      if (iframe) iframe.classList.add('hidden');
+      if (facade) facade.classList.remove('hidden');
+      if (reloadBtn) reloadBtn.classList.add('hidden');
+      if (stopBtn) stopBtn.classList.add('hidden');
+    }
+
+    function unloadAllDashboardEmbeds() {
+      Object.keys(DASHBOARD_EMBEDS).forEach(unloadDashboardEmbed);
+    }
+
+    function activateDashboardEmbed(key) {
+      const cfg = DASHBOARD_EMBEDS[key];
+      if (!cfg) return;
+      Object.keys(DASHBOARD_EMBEDS).forEach((otherKey) => {
+        if (otherKey !== key) unloadDashboardEmbed(otherKey);
+      });
+      const iframe = document.getElementById(cfg.iframeId);
+      const facade = document.getElementById(cfg.facadeId);
+      const reloadBtn = document.getElementById(cfg.reloadId);
+      const stopBtn = document.getElementById(cfg.stopId);
+      if (!iframe || !iframe.dataset.src) return;
+      iframe.src = iframe.dataset.src;
+      iframe.classList.remove('hidden');
+      if (facade) facade.classList.add('hidden');
+      if (reloadBtn) reloadBtn.classList.remove('hidden');
+      if (stopBtn) stopBtn.classList.remove('hidden');
+      showToast('Loading ' + cfg.label + '...');
     }
 
     // Interactive Analyst Desk: Floating Fanned Peek Popovers + Show-Only-Selected Full Section + Close Button
@@ -3465,13 +3602,8 @@
           }
         }
 
-        if (key === 'all' || key === 'projects') {
-          ['fx-dashboard-iframe', 'rupiah-dashboard-iframe'].forEach((frameId) => {
-            const frame = document.getElementById(frameId);
-            if (frame && !frame.getAttribute('src') && frame.dataset.src) {
-              frame.src = frame.dataset.src;
-            }
-          });
+        if (key !== 'all' && key !== 'projects') {
+          unloadAllDashboardEmbeds();
         }
 
         if (opts.scrollTarget) {
@@ -3486,6 +3618,7 @@
 
       function closeDeskPanels(scrollBackToDesk) {
         activeMode = null;
+        unloadAllDashboardEmbeds();
         stopPeekRotation();
         popover.classList.remove('peek-visible');
         activeBar.classList.add('hidden');
@@ -4283,27 +4416,30 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       document.getElementById('reload-repos-btn').addEventListener('click', loadGitHubRepos);
-      const reloadFxDashboardBtn = document.getElementById('reload-fx-dashboard-btn');
-      if (reloadFxDashboardBtn) {
-        reloadFxDashboardBtn.addEventListener('click', () => {
-          const fxFrame = document.getElementById('fx-dashboard-iframe');
-          if (fxFrame && fxFrame.dataset.src) {
-            fxFrame.src = fxFrame.dataset.src;
-            showToast('Reloading live FX dashboard...');
-          }
-        });
-      }
-
-      const reloadRupiahDashboardBtn = document.getElementById('reload-rupiah-dashboard-btn');
-      if (reloadRupiahDashboardBtn) {
-        reloadRupiahDashboardBtn.addEventListener('click', () => {
-          const rupiahFrame = document.getElementById('rupiah-dashboard-iframe');
-          if (rupiahFrame && rupiahFrame.dataset.src) {
-            rupiahFrame.src = rupiahFrame.dataset.src;
-            showToast('Reloading Rupiah 155-FX observatory...');
-          }
-        });
-      }
+      Object.keys(DASHBOARD_EMBEDS).forEach((key) => {
+        const cfg = DASHBOARD_EMBEDS[key];
+        const launchBtn = document.getElementById(cfg.launchId);
+        const stopBtn = document.getElementById(cfg.stopId);
+        const reloadBtn = document.getElementById(cfg.reloadId);
+        if (launchBtn) {
+          launchBtn.addEventListener('click', () => activateDashboardEmbed(key));
+        }
+        if (stopBtn) {
+          stopBtn.addEventListener('click', () => {
+            unloadDashboardEmbed(key);
+            showToast(cfg.label + ' preview paused');
+          });
+        }
+        if (reloadBtn) {
+          reloadBtn.addEventListener('click', () => {
+            const iframe = document.getElementById(cfg.iframeId);
+            if (iframe && !iframe.classList.contains('hidden') && iframe.dataset.src) {
+              iframe.src = iframe.dataset.src;
+              showToast('Reloading ' + cfg.label + '...');
+            }
+          });
+        }
+      });
       initKenzaCursorAndParallax();
       initLiveDeskClockAndCalendar();
       initLanyardCard();
