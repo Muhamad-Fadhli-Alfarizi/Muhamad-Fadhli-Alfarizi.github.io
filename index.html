@@ -1940,6 +1940,32 @@
               </div>
             </article>
 
+            <article class="surface-card rounded-2xl border border-pine/15 dark:border-verdigris/20 bg-white/95 dark:bg-pine-900 p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-mono-tabular text-ochre-600 dark:text-ochre-300 font-semibold">2026</span>
+                  <span class="text-pine-900/60 dark:text-mist/60">Spatial Observatory · Live</span>
+                </div>
+                <h3 class="font-display text-base font-bold text-pine-950 dark:text-alabaster">Jakarta Asset ROI — Property ROI Observatory</h3>
+                <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
+                  Zero-dependency interactive observatory covering 267 Jakarta kelurahan on a custom Canvas2D vector map (&ldquo;City Light&rdquo; UI), pairing Bank Indonesia SHPR &amp; LPS benchmarks with a 2,000-run Monte Carlo ROI calculator, DKI tax engine, and Global Moran&rsquo;s I / LISA spatial autocorrelation.
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">Canvas2D</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">Spatial Stats</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">Monte Carlo</span>
+                  <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-mist/75 dark:bg-pine-800">R · JS</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs font-semibold">
+                <div class="flex items-center gap-3">
+                  <button type="button" data-method-note="proj-jakarta-roi" class="method-note-btn text-pine-900/75 dark:text-mist/80 hover:text-ochre-600 dark:hover:text-ochre-300 transition">Notes</button>
+                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/mmm-roi-observatory" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="text-pine dark:text-verdigris hover:underline underline-offset-4">GitHub</a>
+                </div>
+                <a href="https://muhamad-fadhli-alfarizi.github.io/mmm-roi-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="text-pine dark:text-verdigris hover:underline underline-offset-4">Live app →</a>
+              </div>
+            </article>
+
             <div class="rounded-2xl border border-dashed border-pine/25 dark:border-verdigris/25 bg-white/50 dark:bg-pine-900/35 p-5 flex flex-col justify-between gap-3">
               <div class="space-y-1.5">
                 <div class="font-mono-tabular text-[11px] text-pine-900/60 dark:text-mist/60">To be added</div>
@@ -2642,6 +2668,18 @@
         ],
         link: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
         linkLabel: 'Open GitHub repository'
+      },
+      'proj-jakarta-roi': {
+        label: 'More Projects · Spatial Observatory (2026)',
+        title: 'Jakarta Asset ROI — Property ROI Observatory',
+        items: [
+          ['Data & honesty', 'Bank Indonesia SHPR TW II 2026, LPS deposit guarantee rate, Yahoo Finance IHSG/Gold, 267 DKI kelurahan boundaries (MIT), OSM MRT/LRT & arterial lines (ODbL 1.0), and 10 Wikimedia Commons landmark WebP photos; zero fabricated transaction/rent figures in production (total_sampel_valid = 0, optional local CSV upload + ?dev=1 test fixture).'],
+          ['ROI & Monte Carlo', 'Cash & KPR amortization, Perda DKI 1/2024 BPHTB/PBB & Permen ATR/BPN 33/2021 PPAT rules (config/tax.json), 2,000 deterministic Monte Carlo runs (P10/P50/P90) vs. Deposit, SBN, Gold, and IHSG.'],
+          ['Spatial analytics', 'Queen contiguity (261 mainland) + k-NN (6 Kep. Seribu) weights, Global Moran\'s I with permutation p-value, Local Moran (LISA HH/LL/HL/LH), spatial lag, and SCBD distance OLS / ΔR².'],
+          ['Architecture', 'Single-screen City Light UI (~901 KB local boot, 0 external CDN requests), custom Canvas2D vector map, inline SVG charts, self-hosted Geist & Geist Mono WOFF2.']
+        ],
+        link: 'https://muhamad-fadhli-alfarizi.github.io/mmm-roi-observatory/',
+        linkLabel: 'Open live observatory'
       }
     };
 
@@ -3265,13 +3303,13 @@
         barSub: 'Portfolio build, coursework archive, and live GitHub repositories',
         eyebrow: '✦ MORE PROJECTS & GITHUB.',
         peekTitle: 'Portfolio & GitHub',
-        peekSub: 'Web portfolio · live public repos',
+        peekSub: 'Jakarta Asset ROI · web portfolio · live repos',
         monitorHint: 'Station 2 · More Projects & GitHub',
         navHref: '#workspace',
         anchor: { left: '72%', top: '52%' },
         fanCards: [
           { tag: 'WEB', label: 'Portfolio Site', accent: 'pine' },
-          { tag: 'ARCHIVE', label: 'Coursework Slots', accent: 'ochre' },
+          { tag: 'SPATIAL · LIVE', label: 'Jakarta Asset ROI', accent: 'ochre' },
           { tag: 'LIVE API', label: 'Public Repos', accent: 'mist' }
         ]
       },
@@ -4079,8 +4117,9 @@
         const repos = await res.json();
         statusEl.textContent = 'GitHub API';
 
+        const excludedRepos = new Set([(GITHUB_USERNAME + '.github.io').toLowerCase(), 'mmm-roi-observatory']);
         const filtered = Array.isArray(repos)
-          ? repos.filter((r) => r.name.toLowerCase() !== (GITHUB_USERNAME + '.github.io').toLowerCase()).slice(0, 4)
+          ? repos.filter((r) => !excludedRepos.has(r.name.toLowerCase())).slice(0, 4)
           : [];
 
         if (filtered.length === 0) {
