@@ -1863,7 +1863,7 @@
                       IDR/USD Out-of-Control Signal Detection (ARIMA–Control Chart)
                     </h4>
                     <p class="text-xs text-pine-900/80 dark:text-mist/80 leading-relaxed">
-                      First-author study pairing <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ARIMA(0,1,3) with Drift</code> and a residual I-Chart (±2σ) across 148 daily IDR/USD observations—serving as the methodological paper behind the 150-currency World Currency Monitor dashboard above.
+                      First-author study pairing <code class="font-mono-tabular text-[11px] px-1 rounded bg-mist/70 dark:bg-pine-800">ARIMA(0,1,3) with Drift</code> and a residual I-Chart (±2σ) across 148 daily IDR/USD observations—detecting 9 date-mapped shocks with 12/12 diagnostic checks passed and 0.20% 1-step rolling OOS MAPE.
                     </p>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
@@ -1880,7 +1880,7 @@
                   <button type="button" data-open-arima-fig="ichart" data-cursor="enlarge" class="text-pine-900/75 dark:text-mist/80 hover:text-ochre-600 dark:hover:text-ochre-300 transition">Chart</button>
                   <a href="certificates/publications/arima-control-chart-idr-usd-sns-xiv-2026.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="text-pine dark:text-verdigris hover:underline underline-offset-4">PDF</a>
                 </div>
-                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="text-pine dark:text-verdigris hover:underline underline-offset-4">GitHub →</a>
+                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="text-pine dark:text-verdigris hover:underline underline-offset-4">GitHub →</a>
               </div>
             </article>
           </div>
@@ -2085,7 +2085,7 @@
               <div class="flex flex-wrap items-center gap-2 pt-2">
                 <button type="button" data-method-note="proj-arima-spc" class="method-note-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Method notes</button>
                 <button type="button" data-copy-citation="2" class="copy-citation-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">Copy APA</button>
-                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
+                <a href="https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pine/20 dark:border-verdigris/25 bg-white dark:bg-pine-900 hover:border-ochre transition">
                   <span>Code &amp; figures</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
                 <a href="certificates/publications/arima-control-chart-idr-usd-sns-xiv-2026.pdf" target="_blank" rel="noopener noreferrer" data-cursor="open pdf" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-pine hover:bg-pine-700 dark:bg-verdigris dark:hover:bg-alabaster text-alabaster dark:text-pine-950 transition">
@@ -2628,7 +2628,7 @@
           ['Residual I-Chart', '±2σ early-warning limits (−76.96 / +77.20 IDR) flagged 9 date-mapped shocks (5 appreciation Jan–Mar; 4 depreciation Apr–May); 0 breaches at Shewhart ±3σ (−115.50 / +115.74 IDR).'],
           ['Out-of-sample check', 'Chronological 118/30 holdout split: 1-step rolling ARIMA achieved 0.204% MAPE (RMSE Rp 48.16), beating Random Walk with Drift (Rp 51.20) and Naive RW (Rp 52.88).']
         ],
-        link: 'https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor',
+        link: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
         linkLabel: 'Open GitHub repository'
       }
     };
@@ -4199,7 +4199,7 @@
           desc: 'Dual control thresholds on verified white-noise ARIMA residuals: ±2σ Early Warning (−76.96 / +77.20 IDR) flags 9 shocks revealing a sharp directional shift (5 appreciation shocks Jan–Mar vs. 4 depreciation shocks Apr–May), while 0 points breach Shewhart ±3σ.',
           image: 'assets/projects/arima-control-chart/03_residual_ichart_dual_limits.png',
           imgBg: 'bg-white',
-          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor',
+          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
           linkLabel: 'Open GitHub repo',
           hint: 'Generated in R (300 DPI) · N = 148 daily obs'
         },
@@ -4210,7 +4210,7 @@
           desc: 'Driven by a statistically significant positive drift (+Rp 7.70/day, p = 0.0033), the model projects gradual depreciation from Rp 17,819 (May 28) across the Rp 18,000 threshold to Rp 18,063 by Day 30 with widening 80% and 95% I(1) prediction intervals.',
           image: 'assets/projects/arima-control-chart/04_forecast_30day.png',
           imgBg: 'bg-white',
-          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor',
+          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
           linkLabel: 'Open GitHub repo',
           hint: 'Box-Cox λ = 1.00 · In-sample MAPE = 0.17%'
         },
@@ -4221,7 +4221,7 @@
           desc: 'Strict zero-leakage holdout validation: under daily 1-step-ahead monitoring, ARIMA(0,1,3) with Drift achieves 0.204% MAPE (RMSE Rp 48.16), cutting RMSE by 6.0% vs. Random Walk with Drift (Rp 51.20) and 8.9% vs. Naive RW (Rp 52.88).',
           image: 'assets/projects/arima-control-chart/05_oos_backtest.png',
           imgBg: 'bg-white',
-          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor',
+          pdf: 'https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart',
           linkLabel: 'Open GitHub repo',
           hint: '4 of 9 depreciation shocks occurred in May holdout'
         }
