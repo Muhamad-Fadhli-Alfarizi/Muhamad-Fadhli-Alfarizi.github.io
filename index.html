@@ -1960,9 +1960,9 @@
               <div class="flex items-center justify-between gap-2 pt-3 border-t border-pine/10 dark:border-verdigris/15 text-xs font-semibold">
                 <div class="flex items-center gap-3">
                   <button type="button" data-method-note="proj-jakarta-roi" class="method-note-btn text-pine-900/75 dark:text-mist/80 hover:text-ochre-600 dark:hover:text-ochre-300 transition">Notes</button>
-                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/mmm-roi-observatory" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="text-pine dark:text-verdigris hover:underline underline-offset-4">GitHub</a>
+                  <a href="https://github.com/Muhamad-Fadhli-Alfarizi/jakarta-property-roi" target="_blank" rel="noopener noreferrer" data-cursor="open repo" class="text-pine dark:text-verdigris hover:underline underline-offset-4">GitHub</a>
                 </div>
-                <a href="https://muhamad-fadhli-alfarizi.github.io/mmm-roi-observatory/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="text-pine dark:text-verdigris hover:underline underline-offset-4">Live app →</a>
+                <a href="https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/" target="_blank" rel="noopener noreferrer" data-cursor="open app" class="text-pine dark:text-verdigris hover:underline underline-offset-4">Live app →</a>
               </div>
             </article>
 
@@ -2678,7 +2678,7 @@
           ['Spatial analytics', 'Queen contiguity (261 mainland) + k-NN (6 Kep. Seribu) weights, Global Moran\'s I with permutation p-value, Local Moran (LISA HH/LL/HL/LH), spatial lag, and SCBD distance OLS / ΔR².'],
           ['Architecture', 'Single-screen City Light UI (~901 KB local boot, 0 external CDN requests), custom Canvas2D vector map, inline SVG charts, self-hosted Geist & Geist Mono WOFF2.']
         ],
-        link: 'https://muhamad-fadhli-alfarizi.github.io/mmm-roi-observatory/',
+        link: 'https://muhamad-fadhli-alfarizi.github.io/jakarta-property-roi/',
         linkLabel: 'Open live observatory'
       }
     };
@@ -4117,7 +4117,7 @@
         const repos = await res.json();
         statusEl.textContent = 'GitHub API';
 
-        const excludedRepos = new Set([(GITHUB_USERNAME + '.github.io').toLowerCase(), 'mmm-roi-observatory']);
+        const excludedRepos = new Set([(GITHUB_USERNAME + '.github.io').toLowerCase(), 'jakarta-property-roi']);
         const filtered = Array.isArray(repos)
           ? repos.filter((r) => !excludedRepos.has(r.name.toLowerCase())).slice(0, 4)
           : [];
